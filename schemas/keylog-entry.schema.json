@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/keylog-entry.schema.json",
+  "title": "Synmesh Identity KeyLog Entry",
+  "description": "Append-only, hash-chained, JCS-canonicalized Ed25519 key lifecycle entry in state/keylog.jsonl.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "seq",
+    "op",
+    "did",
+    "timestamp",
+    "signerKey",
+    "signature"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonically increasing sequence number (0 for genesis)."
+    },
+    "prevHash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hex digest of the JCS-canonicalized previous entry (null only when seq == 0)."
+    },
+    "op": {
+      "type": "string",
+      "enum": ["genesis", "delegate_device", "revoke_device", "rotate_root"]
+    },
+    "did": {
+      "type": "string",
+      "pattern": "^(did:synmesh:[1-9A-HJ-NP-Za-km-z]{20,64}|did:key:z6Mk[1-9A-HJ-NP-Za-km-z]{40,64})$"
+    },
+    "legacyAliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional legacy Anamnesis peer_id or bare did:key values bound at genesis."
+    },
+    "rootPublicKey": {
+      "type": "string",
+      "description": "Base64url Ed25519 root public key (present on genesis and rotate_root)."
+    },
+    "recoveryCommitment": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 commitment to the pre-committed next recovery public key."
+    },
+    "device": {
+      "type": "object",
+      "required": ["deviceId", "label", "role", "signingKey", "encryptionKey"],
+      "properties": {
+        "deviceId": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "role": { "type": "string", "enum": ["admin", "companion", "seedbank"] },
+        "surface": { "type": "string", "enum": ["desktop", "mobile", "watch", "vr", "ar", "handheld", "server"] },
+        "signingKey": { "type": "string", "description": "Base64url Ed25519 device public key (hardware-keystore backed)." },
+        "encryptionKey": { "type": "string", "description": "Base64url X25519 public key for sealed Mailbox envelopes." },
+        "irohNodeId": { "type": "string" },
+        "wakeupPushUrl": { "type": "string", "format": "uri" }
+      },
+      "additionalProperties": false
+    },
+    "revokedDeviceId": {
+      "type": "string",
+      "description": "Target deviceId revoked by a revoke_device or rotate_root operation."
+    },
+    "reason": {
+      "type": "string",
+      "enum": ["user_removed", "lost_or_stolen", "superseded", "emergency_recovery"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signerKey": {
+      "type": "string",
+      "description": "Base64url Ed25519 public key that authorized this entry."
+    },
+    "signature": {
+      "type": "string",
+      "description": "Base64url Ed25519 signature over 'synmesh-sig-v1:' + JCS(entry without signature)."
+    }
+  },
+  "additionalProperties": false
+}

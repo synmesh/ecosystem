@@ -1,0 +1,15 @@
+# AGPL-3.0-or-later Section 7 Additional Permission for Mobile & Platform App Stores
+
+> **Summary (Plain English — Not Legal Advice):**  
+> **100% of this project's software remains strict Free and Open-Source Software under `AGPL-3.0-or-later`.** Nobody may create proprietary/closed-source forks, withhold modifications, or run closed network services. This narrow GNU AGPLv3 Section 7 permission exists **solely** so open-source builds can be distributed to everyday iPhone, iPad, Android, watch, and headset users through platform app stores (such as the Apple App Store) whose mandatory store delivery wrappers would otherwise conflict technically with Section 6 of the AGPLv3—**and it automatically terminates if Complete Corresponding Source Code is not published freely under `AGPL-3.0-or-later`.**
+
+---
+
+## Normative Additional Permission Text (Pursuant to GNU AGPLv3 Section 7)
+
+As a special additional permission under **Section 7 of the GNU Affero General Public License, version 3 (`AGPL-3.0-or-later`)**, the copyright holders of this Program grant you permission to convey executable object code of the Program (or a work based on the Program) through an operating-system or device application store (including, without limitation, the Apple App Store, TestFlight, Google Play, or console/XR platform storefronts) even where the store operator applies mandatory platform distribution encryption, code-signing wrappers, or standard storefront terms of service that you cannot alter, **strictly subject to all of the following conditions**:
+
+1. **100% Public `AGPL-3.0-or-later` Source Availability Mandatory:** Before or simultaneously with conveying any binary build through an application store, you **MUST** publish the **Complete Corresponding Source** for that exact binary build (including all modifications, build scripts, and interface definitions required by AGPLv3 Sections 1, 6, and 13) in a publicly accessible repository without paywall, NDA, or registration wall, licensed in full under **`AGPL-3.0-or-later`**, and prominently link that source repository in the application's store listing and in-app "About / Open Source" screen.
+2. **Zero Permission for Proprietary Forks or Closed Network Services:** This additional permission grants **zero** right to link the Program with proprietary application modules, withhold source code for any modification, remove AGPLv3 Section 13 remote-network source-offer functionality, or impose any further licensing restrictions of your own.
+3. **Automatic Termination on Non-Compliance:** If you distribute any binary through an application store without publishing its Complete Corresponding Source under `AGPL-3.0-or-later` as required in Condition 1, this additional permission never attaches (or terminates immediately pursuant to AGPLv3 Section 8), leaving the distribution a direct infringement of `AGPL-3.0-or-later`.
+4. **Removable by Downstream Pure-AGPL Recipients:** Consistent with GNU AGPLv3 Section 7, any recipient may optionally remove this additional permission when conveying their own modified copy outside platform storefronts with restrictions, keeping pure `AGPL-3.0-or-later`.

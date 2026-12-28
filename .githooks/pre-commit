@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# Auto-installed by: node scripts/sync-architecture-explorer.mjs --install-hook
+# Keeps design tokens & Architecture Explorer live telemetry synced on every commit.
+set -e
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+if [ -f "$REPO_ROOT/scripts/sync-design-tokens.mjs" ]; then
+  node "$REPO_ROOT/scripts/sync-design-tokens.mjs"
+  git -C "$REPO_ROOT" add docs/architecture-explorer/index.html themes/ 2>/dev/null || true
+fi

@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/flora-recipe.schema.json",
+  "title": "Integrum Deterministic Flora & Solarpunk Hybrid Recipe",
+  "description": "Compact (< 4 KB) deterministic procedural botanical, mycological, or solarpunk bio-hybrid flora recipe synced across Holovia, Anamnesis, and Synmesh CRDTs.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "archetype",
+    "species",
+    "seed"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._:-]{1,64}$"
+    },
+    "archetype": {
+      "type": "string",
+      "enum": [
+        "natural_botanical",
+        "bio_lamp_hybrid",
+        "algae_bioreactor",
+        "phyllotaxis_solar"
+      ],
+      "description": "Determines trunk/conduit meshing, painterly shader preset, and terminal organ attachments."
+    },
+    "species": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Canonical ProcThreeTree botanical/fungi/vine/rock preset name (e.g., 'English Oak', 'Cherry Bloom', 'Weeping Willow', 'Fly Agaric')."
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "heightMeters": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 65.0,
+      "default": 7.5
+    },
+    "growthStage": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 1.0,
+      "description": "Continuous sapling-to-mature age (0.05..1.0); may bind deterministically to Anamnesis FSRS mastery."
+    },
+    "dormantStarlight": {
+      "type": "boolean",
+      "default": false,
+      "description": "Serene non-punitive rest state entered after the 72-hour Anamnesis recovery buffer (never wilts or dies)."
+    },
+    "shaderPreset": {
+      "type": "string",
+      "enum": [
+        "lociPainterly",
+        "luminousHollowBiolum",
+        "bioLampHybrid",
+        "algaeBioreactor",
+        "phyllotaxisSolar",
+        "aurora",
+        "sakura",
+        "copper",
+        "realism"
+      ],
+      "default": "lociPainterly"
+    },
+    "foundationSkirtMeters": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 0.85,
+      "description": "Depth below local y=0 for structural manifold/root skirts on sloped terrain."
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Sparse overrides over upstream botanical rules (spread, bend, twist, droop, density, flare, leafSize, transmission).",
+      "additionalProperties": {
+        "type": ["number", "string", "boolean"]
+      }
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "barkHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "canopyShadowHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "canopyMidHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "canopyLightHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentGlowHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      },
+      "additionalProperties": false
+    },
+    "hybridConfig": {
+      "type": "object",
+      "properties": {
+        "organSlot": {
+          "type": "string",
+          "enum": ["none", "bio_lamp_pod", "spore_lantern", "bioreactor_flask", "solar_hex_petal", "solar_lotus_petal"]
+        },
+        "customOrganAsset": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "maxActiveLights": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 3
+        },
+        "lightRangeMeters": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 28.0,
+          "default": 9.5
+        },
+        "conduitFlowSpeed": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.65
+        },
+        "strutRadialSides": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 16,
+          "default": 6
+        },
+        "goldenAnglePhyllotaxis": {
+          "type": "boolean",
+          "default": true
+        },
+        "heliotropicTrack": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "telemetryBinding": {
+          "type": "string",
+          "enum": ["none", "give_back_bar", "seed_bank_health", "cairntag_air_quality", "fsrs_mastery"],
+          "default": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "branchSketch": {
+      "type": "object",
+      "description": "Resolution-independent 3D spline strokes (in units of specimen height) authored via 6DoF OpenXR VR controllers or 2D Studio.",
+      "properties": {
+        "trunk": { "$ref": "#/$defs/stroke" },
+        "branches": {
+          "type": "array",
+          "maxItems": 96,
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/stroke" },
+              {
+                "type": "object",
+                "required": ["id", "t"],
+                "properties": {
+                  "id": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+                  "parent": { "type": "integer", "minimum": 0, "maximum": 1000000, "default": 0 },
+                  "path": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": { "type": "integer", "minimum": 0, "maximum": 65535 }
+                  },
+                  "t": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "authoredSurface": {
+          "type": "string",
+          "enum": ["vr_6dof", "ar_6dof", "desktop_2d", "district_seed", "accessibility_slider_search"]
+        },
+        "authorDid": { "type": "string" },
+        "udcCode": { "type": "string", "maxLength": 32 },
+        "regionIso3166": { "type": "string", "maxLength": 12 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "stroke": {
+      "type": "object",
+      "required": ["points"],
+      "properties": {
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number", "minimum": -4.0, "maximum": 4.0 }
+          }
+        },
+        "width": { "type": "number", "minimum": 0.2, "maximum": 3.0, "default": 1.0 },
+        "taper": { "type": "number", "minimum": 0.01, "maximum": 0.8, "default": 0.06 },
+        "shoots": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "reach": { "type": "number", "minimum": 0.2, "maximum": 2.0, "default": 1.0 },
+        "foliage": { "type": "number", "minimum": 0.0, "maximum": 2.0 },
+        "variation": { "type": "integer", "minimum": 0, "maximum": 1000000, "default": 0 }
+      }
+    }
+  },
+  "additionalProperties": false
+}

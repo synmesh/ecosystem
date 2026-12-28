@@ -1,0 +1,70 @@
+name: Validate Ecosystem Schemas & Links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate JSON Schemas, Design Tokens & Markdown Links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync Design Tokens & Validate Architecture Explorer
+        run: |
+          node scripts/sync-design-tokens.mjs
+          node -e "const fs=require('fs'), vm=require('vm'); const h=fs.readFileSync('docs/architecture-explorer/index.html','utf8'); const m=h.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/); if(!m) throw new Error('Inline script missing'); new vm.Script(m[1], { filename: 'docs/architecture-explorer/index.html' }); console.log('OK: Architecture Explorer inline JS parses cleanly.');"
+
+      - name: Validate JSON files & Draft 2020-12 Schemas
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re
+
+          with open("DESIGN_TOKENS.json", encoding="utf-8") as f:
+              tokens = json.load(f)
+          assert "palette" in tokens and "themes" in tokens["palette"], "Invalid DESIGN_TOKENS.json"
+          print("OK: DESIGN_TOKENS.json")
+
+          schemas = sorted(glob.glob("schemas/*.schema.json"))
+          assert len(schemas) >= 7, f"Expected >= 7 schemas, found {len(schemas)}"
+          for path in schemas:
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+              assert data.get("$schema") == "https://json-schema.org/draft/2020-12/schema", path
+              assert "$id" in data and "title" in data, path
+              print(f"OK: {path} ({data['$id']})")
+
+          md_files = sorted(set(
+              glob.glob("*.md")
+              + glob.glob("specs/*.md")
+              + glob.glob("docs/**/*.md", recursive=True)
+              + glob.glob("themes/*.md")
+          ))
+          link_re = re.compile(r"\[[^\]]+\]\((?!https?://|mailto:|#)([^)#]+)(?:#[^)]*)?\)")
+          missing = []
+          for md in md_files:
+              base = os.path.dirname(md)
+              with open(md, encoding="utf-8") as f:
+                  text = f.read()
+              for target in link_re.findall(text):
+                  resolved = os.path.normpath(os.path.join(base, target))
+                  if not os.path.exists(resolved):
+                      missing.append(f"{md} -> {target} (expected {resolved})")
+                  if "_private" in resolved.split(os.sep):
+                      missing.append(f"{md} leaks link to _private: {target}")
+          if missing:
+              raise SystemExit("Broken or private links found:\n  " + "\n  ".join(missing))
+          print(f"OK: Verified relative links across {len(md_files)} markdown documents.")
+          PY

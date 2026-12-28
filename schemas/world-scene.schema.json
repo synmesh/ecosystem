@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/world-scene.schema.json",
+  "title": "Integrum Unified World Studio Scene (Loro CRDT JSON Projection)",
+  "description": "Unified spatial scene graph shared across Holovia Homes, Neighborhoods, Anamnesis Loci tiles, and 1-click zero-lock-in external exports (.glb, Godot .tscn, Blender, WebXR, SVG battlemaps, and 3D-printable .stl dioramas).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "metadata",
+    "atmosphere",
+    "terrain",
+    "structures",
+    "flora",
+    "anchorsAndLogic"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "title", "kind", "license"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._:-]{1,80}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "holovia_home",
+            "holovia_neighborhood",
+            "anamnesis_locus",
+            "standalone_scene"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "default": "CC-BY-SA-4.0",
+          "description": "100% creator-chosen license (e.g. CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, All Rights Reserved)."
+        },
+        "boundsRadiusMeters": {
+          "type": "number",
+          "minimum": 4.0,
+          "maximum": 2000.0,
+          "default": 62.0
+        },
+        "authorDids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "udcCode": {
+          "type": "string",
+          "maxLength": 32
+        }
+      },
+      "additionalProperties": false
+    },
+    "atmosphere": {
+      "type": "object",
+      "properties": {
+        "skyPreset": {
+          "type": "string",
+          "enum": ["dream_nebula", "solarpunk_dawn", "twilight_meadow", "clear_day"],
+          "default": "dream_nebula"
+        },
+        "sunDirection": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "windVectorXZ": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "fogColorHex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#0d0b1e"
+        },
+        "fogDensity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.25,
+          "default": 0.004
+        },
+        "accentPrimaryHex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#17e8e2"
+        },
+        "accentSecondaryHex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#f42eb1"
+        },
+        "soundscapeId": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "additionalProperties": false
+    },
+    "terrain": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647,
+          "default": 420811
+        },
+        "baseElevationMeters": {
+          "type": "number",
+          "default": 0.0
+        },
+        "sculptPatches": {
+          "type": "array",
+          "maxItems": 512,
+          "items": {
+            "type": "object",
+            "required": ["id", "x", "z", "radiusMeters", "deltaHeightMeters"],
+            "properties": {
+              "id": { "type": "string" },
+              "x": { "type": "number" },
+              "z": { "type": "number" },
+              "radiusMeters": { "type": "number", "minimum": 0.5, "maximum": 120.0 },
+              "deltaHeightMeters": { "type": "number", "minimum": -30.0, "maximum": 30.0 },
+              "falloff": { "type": "number", "minimum": 0.1, "maximum": 4.0, "default": 1.6 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "trails": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "required": ["id", "pointsXZ"],
+            "properties": {
+              "id": { "type": "string" },
+              "widthMeters": { "type": "number", "minimum": 0.4, "maximum": 16.0, "default": 2.4 },
+              "style": {
+                "type": "string",
+                "enum": ["warm_stone", "moss_paver", "timber_boardwalk", "prism_glass"],
+                "default": "warm_stone"
+              },
+              "pointsXZ": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number" }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "waterBodies": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "required": ["id", "center", "radiusMeters"],
+            "properties": {
+              "id": { "type": "string" },
+              "center": { "$ref": "#/$defs/vec3" },
+              "radiusMeters": { "type": "number", "minimum": 0.5, "maximum": 200.0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "structures": {
+      "type": "array",
+      "description": "Modular buildings, Home furniture, Mailboxes, Bulletin Boards, and Meshroom photogrammetry .glb scans.",
+      "items": {
+        "type": "object",
+        "required": ["id", "assetId", "position"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["architecture", "furniture", "mailbox", "bulletin_board", "photogrammetry_scan", "trophy"],
+            "default": "architecture"
+          },
+          "assetId": { "type": "string", "maxLength": 128 },
+          "contentSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "position": { "$ref": "#/$defs/vec3" },
+          "rotationEulerRad": { "$ref": "#/$defs/vec3" },
+          "scale": { "$ref": "#/$defs/vec3" },
+          "foundationSkirtMeters": { "type": "number", "minimum": 0.0, "maximum": 5.0, "default": 1.0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "flora": {
+      "type": "array",
+      "description": "Placed procedural natural & solarpunk bio-hybrid flora instances referencing or embedding < 4 KB FloraRecipes.",
+      "items": {
+        "type": "object",
+        "required": ["id", "position", "recipe"],
+        "properties": {
+          "id": { "type": "string" },
+          "position": { "$ref": "#/$defs/vec3" },
+          "yawRad": { "type": "number", "default": 0.0 },
+          "scale": { "type": "number", "minimum": 0.02, "maximum": 10.0, "default": 1.0 },
+          "groundedToTerrain": { "type": "boolean", "default": true },
+          "recipe": {
+            "type": "object",
+            "description": "Embedded deterministic FloraRecipe (validated against flora-recipe.schema.json)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "anchorsAndLogic": {
+      "type": "array",
+      "description": "Portals, Anamnesis Flashcard/Memory-Palace anchors, course lab benches, and safe deterministic timer/state blueprints.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "position"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["portal_spawner", "flashcard_totem", "memory_palace_locus", "course_lab_bench", "blueprint_trigger", "spawn_point"]
+          },
+          "label": { "type": "string", "maxLength": 120 },
+          "position": { "$ref": "#/$defs/vec3" },
+          "targetUri": { "type": "string", "maxLength": 256 },
+          "blueprint": {
+            "type": "object",
+            "description": "Budget-capped deterministic state/timer/signal definition."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  },
+  "additionalProperties": false
+}

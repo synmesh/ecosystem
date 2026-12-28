@@ -1,0 +1,505 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://integrum.org/schemas/world3d-parametric.schema.json",
+  "title": "Integrum 3D World Parametric-First Genome, Kinematic Portals & Epistemic Provenance Schema (syn.world3d.parametric.v1)",
+  "description": "Dual-licensed CC0-1.0 OR AGPL-3.0-or-later. Encodes the 3-rung parametric-first hierarchy (Rung 1 continuous JSON equations like Flora Studio trees -> Rung 2 non-parametric .glb/.spz attachments ONLY when fit_rmse_mm > threshold -> Rung 3 faithful real-world weathering/damage residuals at weathering_weight=1.0), procedural KinematicDoorPortal interactivity coupled to interior scans and privacy scopes, modular OSM brand:wikidata signage, and 4-tier epistemic provenance for data-sparse cities (e.g. Pyongyang) and deep wilderness.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/WorldCellSeamlessManifest" },
+    { "$ref": "#/$defs/SignageBrandKit" },
+    { "$ref": "#/$defs/SignInstance" },
+    { "$ref": "#/$defs/BuildingParametricInstance" },
+    { "$ref": "#/$defs/WildernessBiomeSynthesisCell" }
+  ],
+  "$defs": {
+    "EpistemicProvenance": {
+      "type": "object",
+      "required": ["tier", "confidence", "source_modalities"],
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "type": "string",
+          "description": "Drives subtle, non-immersion-breaking visual cues (seamless silhouette afar; clean matte architectural finish & blank plaques close up for inferred tiers; zero hallucinated cracks or AI text).",
+          "enum": [
+            "tier3_ground_verified",
+            "tier2_single_view_extrapolated",
+            "tier1_aerial_and_map_prior",
+            "tier0_unmapped_void"
+          ]
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "source_modalities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "walk_360_video",
+              "panoramax_stac",
+              "tourist_geotag_cc",
+              "drone_oblique",
+              "balloon_kap",
+              "lidar_dsm",
+              "satellite_ortho",
+              "gedi_canopy_height",
+              "osm_tags",
+              "gbif_inaturalist_prior"
+            ]
+          }
+        },
+        "observation_epoch_utc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Pose6DoF": {
+      "type": "object",
+      "required": ["translation_m", "rotation_quat_xyzw"],
+      "additionalProperties": false,
+      "properties": {
+        "translation_m": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation_quat_xyzw": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "scale_xyz": {
+          "type": "array",
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "KinematicDoorPortal": {
+      "type": "object",
+      "description": "Procedurally inferred door mechanics (<300 B) coupled to walkable interior sub-cells. Exports 1:1 to OpenUSD UsdPhysics, Godot HingeJoint3D/SliderJoint3D, and WebXR physics.",
+      "required": ["portal_id", "opening_size_m", "pose_6dof_m", "joint_kind", "privacy_scope"],
+      "additionalProperties": false,
+      "properties": {
+        "portal_id": { "type": "string", "minLength": 1 },
+        "opening_size_m": {
+          "type": "array",
+          "description": "[width_m, height_m, frame_depth_m]",
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "pose_6dof_m": { "$ref": "#/$defs/Pose6DoF" },
+        "joint_kind": {
+          "type": "string",
+          "enum": [
+            "hinge_revolute",
+            "sliding_prismatic",
+            "revolving_continuous",
+            "rollup_shutter"
+          ]
+        },
+        "hinge_edge": { "type": "string", "enum": ["left", "right", "top", "center"] },
+        "swing_direction": { "type": "string", "enum": ["inward", "outward", "bidirectional", "none"] },
+        "angle_limits_deg": {
+          "type": "array",
+          "items": { "type": "number", "minimum": -180, "maximum": 180 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "slide_stroke_m": { "type": "number", "minimum": 0, "maximum": 10 },
+        "proximity_auto_open_radius_m": { "type": "number", "minimum": 0, "maximum": 8 },
+        "closer_damping_nm_s": { "type": "number", "minimum": 0 },
+        "mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+        "interior_cell_cid": {
+          "type": ["string", "null"],
+          "description": "When null (tier0_unmapped_void), door remains physically latched so players never swing it into an empty void."
+        },
+        "privacy_scope": {
+          "type": "string",
+          "enum": ["public_commons", "local_vault_nosync"]
+        },
+        "qnh_floor_elevation_m": { "type": "number" }
+      }
+    },
+    "NonParametricAttachment": {
+      "type": "object",
+      "description": "Rung 2 fallback emitted ONLY when continuous parametric equations exceed fit_rmse_mm tolerance (e.g., hand-carved temple dragon pillars, irregular sculptures, bespoke reliefs).",
+      "required": ["attachment_id", "reason", "fit_rmse_mm", "asset_cid", "asset_format", "pose_6dof_m"],
+      "additionalProperties": false,
+      "properties": {
+        "attachment_id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "fit_rmse_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "asset_cid": { "type": "string", "minLength": 1 },
+        "asset_format": { "type": "string", "enum": ["glb_meshopt", "spz_2dgs"] },
+        "pose_6dof_m": { "$ref": "#/$defs/Pose6DoF" }
+      }
+    },
+    "SignExtrusionProfile": {
+      "type": "object",
+      "required": ["profile_id", "kind", "depth_mm"],
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "channel_letters",
+            "vacuum_lightbox",
+            "exposed_neon_spline",
+            "pylon_totem",
+            "cast_heritage_bracket",
+            "flat_vinyl"
+          ]
+        },
+        "depth_mm": { "type": "number", "minimum": 0, "maximum": 2000 },
+        "bevel_mm": { "type": "number", "minimum": 0, "maximum": 200 },
+        "halo_standoff_mm": { "type": "number", "minimum": 0, "maximum": 500 },
+        "return_material_id": { "type": "string" }
+      }
+    },
+    "SignGlyphVector": {
+      "type": "object",
+      "required": ["part_id", "format", "cid"],
+      "additionalProperties": false,
+      "properties": {
+        "part_id": { "type": "string", "minLength": 1 },
+        "format": { "type": "string", "enum": ["svg_bezier", "msdf_atlas"] },
+        "locale": { "type": "string" },
+        "cid": { "type": "string", "minLength": 1 },
+        "aspect_ratio": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "SignageBrandKit": {
+      "type": "object",
+      "required": ["schema_type", "kit_id", "quorum_captures", "glyph_vectors", "profiles"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_type": { "const": "syn.signage.kit.v1" },
+        "kit_id": { "type": "string", "minLength": 1 },
+        "brand_wikidata": { "type": "string", "pattern": "^Q[0-9]+$" },
+        "quorum_captures": { "type": "integer", "minimum": 1 },
+        "canonical_promoted": { "type": "boolean", "default": false },
+        "trademark_safe_alias_kit_id": { "type": "string" },
+        "glyph_vectors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SignGlyphVector" }
+        },
+        "profiles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SignExtrusionProfile" }
+        }
+      }
+    },
+    "SignInstance": {
+      "type": "object",
+      "required": ["schema_type", "instance_id", "kit_id", "slots"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_type": { "const": "syn.signage.instance.v1" },
+        "instance_id": { "type": "string", "minLength": 1 },
+        "kit_id": { "type": "string", "minLength": 1 },
+        "osm_element_id": { "type": "string" },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["part_id", "profile_id", "pose_6dof_m"],
+            "additionalProperties": false,
+            "properties": {
+              "part_id": { "type": "string", "minLength": 1 },
+              "profile_id": { "type": "string", "minLength": 1 },
+              "pose_6dof_m": { "$ref": "#/$defs/Pose6DoF" },
+              "cabinet_color_hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+              "i18n_text_slot": { "type": "string" },
+              "emissive_kelvin": { "type": "number", "minimum": 1000, "maximum": 12000 },
+              "emissive_nits": { "type": "number", "minimum": 0 },
+              "wear_residual_mask_cid": { "type": "string" }
+            }
+          }
+        },
+        "observation_epoch_utc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "DamageAnomalyPatch": {
+      "type": "object",
+      "required": ["patch_id", "damage_class", "uv_bounds", "displacement_mm_range", "observation_epoch_utc"],
+      "additionalProperties": false,
+      "properties": {
+        "patch_id": { "type": "string", "minLength": 1 },
+        "damage_class": {
+          "type": "string",
+          "enum": ["crack", "spall", "rust_runoff", "tile_loss", "settlement_sag", "patch_repair", "custom_fixture"]
+        },
+        "uv_bounds": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "displacement_mm_range": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "pbr_delta_ktx2_cid": { "type": "string" },
+        "observation_epoch_utc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "BuildingParametricInstance": {
+      "type": "object",
+      "required": [
+        "schema_type",
+        "building_id",
+        "provenance",
+        "parametric_genome",
+        "kinematic_portals",
+        "non_parametric_attachments",
+        "real_world_fidelity_residuals"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_type": { "const": "syn.building.parametric.v1" },
+        "building_id": { "type": "string", "minLength": 1 },
+        "osm_way_id": { "type": "integer", "minimum": 1 },
+        "provenance": { "$ref": "#/$defs/EpistemicProvenance" },
+        "parametric_genome": {
+          "type": "object",
+          "description": "Rung 1 continuous building equation (<1-6 KB JSON), extending Flora Studio's parametric philosophy to architecture.",
+          "required": ["footprint_polygon_m", "floor_count", "floor_heights_m", "roof_recipe", "facade_bay_equations"],
+          "additionalProperties": false,
+          "properties": {
+            "footprint_polygon_m": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "floor_count": { "type": "integer", "minimum": 1 },
+            "floor_heights_m": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "number", "exclusiveMinimum": 0 }
+            },
+            "arcade_inset_depth_m": { "type": "number", "minimum": 0, "default": 0 },
+            "roof_recipe": {
+              "type": "object",
+              "required": ["shape", "height_m"],
+              "additionalProperties": false,
+              "properties": {
+                "shape": { "type": "string", "enum": ["flat", "gabled", "hipped", "mansard", "curved_vault", "stepped"] },
+                "height_m": { "type": "number", "minimum": 0 },
+                "overhang_m": { "type": "number", "minimum": 0 },
+                "ridge_azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+                "roof_albedo_hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+              }
+            },
+            "facade_bay_equations": {
+              "type": "object",
+              "required": ["bay_pitch_m", "window_recipe"],
+              "additionalProperties": false,
+              "properties": {
+                "bay_pitch_m": { "type": "number", "exclusiveMinimum": 0 },
+                "wall_material_id": { "type": "string" },
+                "cornice_profile_bezier": { "type": "array", "items": { "type": "number" } },
+                "window_recipe": {
+                  "type": "object",
+                  "required": ["width_m", "height_m", "recess_mm", "mullion_cols_rows"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "width_m": { "type": "number", "exclusiveMinimum": 0 },
+                    "height_m": { "type": "number", "exclusiveMinimum": 0 },
+                    "recess_mm": { "type": "number", "minimum": 0 },
+                    "mullion_cols_rows": {
+                      "type": "array",
+                      "items": { "type": "integer", "minimum": 1 },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "arch_radius_m": { "type": "number", "minimum": 0 },
+                    "frame_depth_mm": { "type": "number", "minimum": 0 }
+                  }
+                },
+                "balcony_recipe": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "projection_m": { "type": "number", "minimum": 0 },
+                    "railing_height_m": { "type": "number", "minimum": 0 },
+                    "cage_grid_mm": { "type": "number", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "kinematic_portals": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/KinematicDoorPortal" }
+        },
+        "non_parametric_attachments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/NonParametricAttachment" }
+        },
+        "real_world_fidelity_residuals": {
+          "type": "object",
+          "description": "Rung 3 faithful Delta = ObservedReality - ParametricGenome (default weathering_weight=1.0 on ground-verified tier3; 0.0 on tier1 aerial/map priors so fake cracks are never invented).",
+          "required": ["weathering_weight_default", "damage_anomaly_patches"],
+          "additionalProperties": false,
+          "properties": {
+            "weathering_weight_default": { "type": "number", "minimum": 0, "maximum": 1, "default": 1.0 },
+            "patina_uv2_ktx2_cid": { "type": "string" },
+            "damage_anomaly_patches": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/DamageAnomalyPatch" }
+            },
+            "residual_2dgs_spz_cid": { "type": "string" }
+          }
+        }
+      }
+    },
+    "LodLightRadianceProxy": {
+      "type": "object",
+      "description": "Hybrid lighting & filmmaking proxy (<100 KB total): pairs a coarse ~8k-12k anisotropic .spz radiance cloud (<0.35 ms GPU true-parallax reflections in eyes/glass/wet asphalt/chrome) with <2 KB parametric analytic emitters from streetlamps and neon/channel signs for dynamic day-to-night relighting.",
+      "required": ["coarse_spz_cid", "splat_count", "parametric_analytic_emitters", "sky_sh_bands_l2"],
+      "additionalProperties": false,
+      "properties": {
+        "coarse_spz_cid": { "type": "string", "minLength": 1 },
+        "splat_count": { "type": "integer", "minimum": 1000, "maximum": 25000 },
+        "parametric_analytic_emitters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_ref", "kelvin", "lumens"],
+            "additionalProperties": false,
+            "properties": {
+              "source_ref": { "type": "string", "description": "prop_recipe.json lamp or syn.signage.v1 neon/channel emitter ID" },
+              "kelvin": { "type": "number", "minimum": 1000, "maximum": 12000 },
+              "lumens": { "type": "number", "minimum": 0 },
+              "cone_deg": { "type": "number", "minimum": 1, "maximum": 360 }
+            }
+          }
+        },
+        "sky_sh_bands_l2": {
+          "type": "array",
+          "description": "9 RGB L2 spherical harmonics coefficients (27 floats) for sky-dome ambient irradiance.",
+          "items": { "type": "number" },
+          "minItems": 27,
+          "maxItems": 27
+        }
+      }
+    },
+    "BotanicalSpeciesInference": {
+      "type": "object",
+      "description": "5-rung species accuracy cascade connecting community botanists expanding Flora Studio recipes, city tree cadastres, Pl@ntNet/BioCLIP visual ID, Sentinel-2 phenology + Tallo crown allometry, and micro-habitat niche priors.",
+      "required": ["inference_rung", "flora_recipe_id", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "inference_rung": {
+          "type": "string",
+          "enum": [
+            "community_botanist_verified",
+            "municipal_cadastre_or_osm_taxon",
+            "ground_visual_bark_leaf_id",
+            "multispectral_phenology_allometry",
+            "ecological_niche_guild_prior"
+          ]
+        },
+        "species_wikidata": { "type": "string", "pattern": "^Q[0-9]+$" },
+        "scientific_name": { "type": "string" },
+        "flora_recipe_id": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "botanist_contributor_did": { "type": "string" }
+      }
+    },
+    "WorldCellSeamlessManifest": {
+      "type": "object",
+      "description": "Continuous 6-band orbital-to-store-interior cell manifest (10,000 km -> 10 cm) using f64 ECEF centers converted to Camera-Relative RTE f32 coordinates for zero float jitter and zero loading screens.",
+      "required": ["schema_type", "geohash7", "zoom_band", "ecef_center_f64_m"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_type": { "const": "syn.world3d.cell.v1" },
+        "geohash7": { "type": "string", "minLength": 5, "maxLength": 9 },
+        "zoom_band": {
+          "type": "string",
+          "enum": [
+            "band0_orbital",
+            "band1_metro",
+            "band2_district",
+            "band3_block",
+            "band4_sidewalk",
+            "band5_interior"
+          ]
+        },
+        "ecef_center_f64_m": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "lod_light_proxy": { "$ref": "#/$defs/LodLightRadianceProxy" },
+        "botanical_specimens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["specimen_id", "pose_6dof_m", "height_m", "species"],
+            "additionalProperties": false,
+            "properties": {
+              "specimen_id": { "type": "string", "minLength": 1 },
+              "pose_6dof_m": { "$ref": "#/$defs/Pose6DoF" },
+              "height_m": { "type": "number", "exclusiveMinimum": 0 },
+              "species": { "$ref": "#/$defs/BotanicalSpeciesInference" }
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "zoom_band": { "enum": ["band3_block", "band4_sidewalk", "band5_interior"] }
+        }
+      },
+      "then": {
+        "required": ["lod_light_proxy"]
+      }
+    },
+    "WildernessBiomeSynthesisCell": {
+      "type": "object",
+      "description": "Deterministic tier1 prior cell driving Flora Studio's 2,277+ parametric plant recipes via the 5-rung BotanicalSpeciesInference cascade from DEM slope, canopy-height rasters, WorldCover, GBIF/iNaturalist priors, and OSM trail splines until hikers upload ground scans.",
+      "required": ["schema_type", "geohash7", "provenance", "dem_cid", "canopy_height_raster_cid", "species_mix"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_type": { "const": "syn.world3d.wilderness_prior.v1" },
+        "geohash7": { "type": "string", "minLength": 5, "maxLength": 9 },
+        "provenance": { "$ref": "#/$defs/EpistemicProvenance" },
+        "dem_cid": { "type": "string", "minLength": 1 },
+        "canopy_height_raster_cid": { "type": "string", "minLength": 1 },
+        "trail_spline_cids": { "type": "array", "items": { "type": "string" } },
+        "species_mix": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["species", "weight", "height_range_m"],
+            "additionalProperties": false,
+            "properties": {
+              "species": { "$ref": "#/$defs/BotanicalSpeciesInference" },
+              "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "height_range_m": {
+                "type": "array",
+                "items": { "type": "number", "exclusiveMinimum": 0 },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

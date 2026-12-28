@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/cairntag-community-log.schema.json",
+  "title": "CairnTag Anyone-Writable Community Log Ring Buffer (cairntag.org:log)",
+  "description": "Logical representation of the world-writable 100-byte visitor-signed slots behind an OTP-locked NDEF header on NTAG215 (3 slots) or NTAG216 (7 slots).",
+  "type": "object",
+  "required": ["tagId", "uidHex", "slotCapacity", "slots"],
+  "properties": {
+    "tagId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{3,24}$"
+    },
+    "uidHex": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{14}$"
+    },
+    "slotCapacity": {
+      "type": "integer",
+      "enum": [3, 7]
+    },
+    "slots": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["dayUtc", "status", "activityFlags", "visitorPubKey", "sig"],
+        "properties": {
+          "dayUtc": {
+            "type": "integer",
+            "minimum": 20000,
+            "maximum": 65535,
+            "description": "uint16 UTC days since 1970-01-01 (2 bytes on chip)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "wet_or_muddy",
+              "snow_or_ice",
+              "blocked_or_hazard",
+              "tag_damaged",
+              "cache_stocked",
+              "cache_empty"
+            ],
+            "description": "Constrained 1-byte enum on chip — prevents free-text graffiti, slurs, XSS, and phishing links."
+          },
+          "activityFlags": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255,
+            "description": "1-byte bitmask for cartridge / party check-in state."
+          },
+          "visitorPubKey": {
+            "type": "string",
+            "description": "32-byte Ed25519 visitor device/root public key (matches friends.json offline; anonymous to strangers)."
+          },
+          "sig": {
+            "type": "string",
+            "description": "64-byte Ed25519 signature over 'cairntag-log-v1:' || uid_7b || tagId || raw_slot[0..36]."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

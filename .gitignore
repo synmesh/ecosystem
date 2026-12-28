@@ -1,0 +1,20 @@
+# Private founder pre-launch strategy, domain worksheets & real seed coordinates
+/_private/
+founding_seed_log.csv
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Node build outputs (if any local tooling is added)
+**/node_modules/
+
+# Local secrets & runtime state
+*.key
+*.pem
+*.sock
+runtime.lock

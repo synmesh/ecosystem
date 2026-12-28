@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/mailbox-envelope.schema.json",
+  "title": "Synmesh Mailbox Item & E2EE Wire Envelope",
+  "description": "Defines both the local decrypted Vault record (state/mailbox.jsonl) and the sealed E2EE wire envelope.",
+  "oneOf": [
+    { "$ref": "#/$defs/localMailboxItem" },
+    { "$ref": "#/$defs/sealedWireEnvelope" }
+  ],
+  "$defs": {
+    "localMailboxItem": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "id",
+        "kind",
+        "fromDid",
+        "toDid",
+        "body",
+        "createdAt",
+        "signerDeviceId",
+        "signature"
+      ],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "id": { "type": "string", "pattern": "^mail_[A-Za-z0-9_-]{8,64}$" },
+        "kind": { "type": "string", "enum": ["dm", "npc", "newsletter", "system"] },
+        "fromDid": { "type": "string" },
+        "fromName": { "type": "string", "maxLength": 64 },
+        "toDid": { "type": "string" },
+        "neighborhoodId": { "type": ["string", "null"] },
+        "subject": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 32768 },
+        "attachment": {
+          "type": ["object", "null"],
+          "required": ["type", "uri"],
+          "properties": {
+            "type": { "type": "string", "enum": ["route", "portal", "course", "pack", "stamp", "file"] },
+            "uri": { "type": "string" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          },
+          "additionalProperties": false
+        },
+        "client": { "type": "string" },
+        "capId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "readAt": { "type": ["string", "null"], "format": "date-time" },
+        "signerDeviceId": { "type": "string" },
+        "signature": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "sealedWireEnvelope": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "envelopeId",
+        "recipientBlindTag",
+        "cipherSuite",
+        "ephemeralPublicKey",
+        "nonce",
+        "ciphertext",
+        "expiresAt"
+      ],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "envelopeId": { "type": "string" },
+        "recipientBlindTag": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{48}$",
+          "description": "Blinded dropbox routing tag so Freenet / LXMF relays learn zero sender/recipient DIDs."
+        },
+        "cipherSuite": {
+          "type": "string",
+          "enum": ["X25519-XChaCha20Poly1305-v1", "MLS-128-DHKEMX25519-ChaCha20Poly1305"]
+        },
+        "ephemeralPublicKey": { "type": "string" },
+        "nonce": { "type": "string" },
+        "ciphertext": {
+          "type": "string",
+          "description": "Base64url ciphertext encapsulating a JCS-signed localMailboxItem."
+        },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

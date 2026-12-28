@@ -1,0 +1,49 @@
+{
+  // Auto-generated from DESIGN_TOKENS.json (v1.1.0)
+  "layer": "top",
+  "position": "top",
+  "height": 46,
+  "margin-top": 10,
+  "margin-left": 14,
+  "margin-right": 14,
+  "spacing": 8,
+  "modules-left": ["custom/integrum", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["pulseaudio", "network", "battery", "tray"],
+
+  "custom/integrum": {
+    "format": "✦ Integrum",
+    "tooltip-format": "Integrum OS · Synmesh Local Vault Ready"
+  },
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "all-outputs": true,
+    "persistent-workspaces": {
+      "*": 4
+    }
+  },
+  "hyprland/window": {
+    "max-length": 48,
+    "separate-outputs": true
+  },
+  "clock": {
+    "format": "{:%a %b %d  ·  %H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+  "pulseaudio": {
+    "format": "🔊 {volume}%",
+    "format-muted": "🔇 Muted"
+  },
+  "network": {
+    "format-wifi": "🛜 {essid}",
+    "format-ethernet": "⛓ LAN",
+    "format-disconnected": "📡 Offline Mesh"
+  },
+  "battery": {
+    "format": "⚡ {capacity}%"
+  },
+  "tray": {
+    "spacing": 8
+  }
+}

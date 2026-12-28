@@ -1,0 +1,167 @@
+{
+  "$schema": "https://integrum.org/schemas/design-tokens.v1.json",
+  "version": "1.1.0",
+  "name": "Integrum Ecosystem Design Tokens",
+  "aesthetic": "Retro-futuristic cozy solarpunk with a cyberpunk edge — Hyprland-inspired dynamic tiling, luminous 45deg gradient active borders, Kawase frosted glass & springy bezier motion",
+  "palette": {
+    "brand": {
+      "cyan": {
+        "dark": "#17e8e2",
+        "light": "#009c98",
+        "role": "Primary accent, bioluminescence, study/learn energy, active tile border lead"
+      },
+      "magenta": {
+        "dark": "#f42eb1",
+        "light": "#d61c96",
+        "role": "Secondary accent, craft energy, neon balcony strips, active tile border tail"
+      },
+      "purple": {
+        "dark": "#cc00ff",
+        "light": "#9300cc",
+        "role": "Cosmic nebula, magic/portal glow, gradient bridge accent"
+      },
+      "ink": {
+        "dark": "#07060d",
+        "light": "#1a1228",
+        "role": "Crisp anime character outlines, deep contrast"
+      }
+    },
+    "themes": {
+      "dark": {
+        "bg": "#080711",
+        "surface": "rgba(12, 10, 24, 0.80)",
+        "waybarSurface": "rgba(10, 8, 21, 0.78)",
+        "card": "rgba(18, 14, 34, 0.78)",
+        "cardActive": "rgba(22, 18, 42, 0.86)",
+        "cardSolid": "#161229",
+        "border": "rgba(154, 134, 224, 0.20)",
+        "borderInactive": "rgba(154, 134, 224, 0.18)",
+        "borderGlow": "rgba(23, 232, 226, 0.52)",
+        "text": "#f3f1fa",
+        "muted": "#a59ec2",
+        "accent": "#17e8e2",
+        "accentStrong": "#cc00ff",
+        "accentPink": "#f42eb1",
+        "accentSoft": "rgba(23, 232, 226, 0.13)",
+        "accentText": "#07060d",
+        "hover": "rgba(154, 134, 224, 0.14)",
+        "ok": "#38e8b0",
+        "warn": "#ffd166",
+        "err": "#ff6b9d",
+        "gradBrand": "linear-gradient(135deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%)",
+        "gradBar": "linear-gradient(90deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%)",
+        "gradBorderActive": "linear-gradient(45deg, rgba(23, 232, 226, 0.96) 0%, rgba(204, 0, 255, 0.92) 52%, rgba(244, 46, 177, 0.96) 100%)",
+        "shadowCard": "0 12px 32px rgba(0, 0, 0, 0.42)",
+        "shadowTileActive": "0 16px 38px rgba(0, 0, 0, 0.50), 0 0 22px rgba(23, 232, 226, 0.16)"
+      },
+      "light": {
+        "bg": "#f6f3fc",
+        "surface": "rgba(255, 255, 255, 0.84)",
+        "waybarSurface": "rgba(255, 255, 255, 0.82)",
+        "card": "rgba(255, 255, 255, 0.88)",
+        "cardActive": "rgba(255, 255, 255, 0.95)",
+        "cardSolid": "#ffffff",
+        "border": "rgba(126, 98, 196, 0.22)",
+        "borderInactive": "rgba(126, 98, 196, 0.18)",
+        "borderGlow": "rgba(147, 0, 204, 0.46)",
+        "text": "#1c1429",
+        "muted": "#655a7d",
+        "accent": "#8f00cc",
+        "accentStrong": "#d61c96",
+        "accentPink": "#d61c96",
+        "accentSoft": "rgba(143, 0, 204, 0.10)",
+        "accentText": "#ffffff",
+        "hover": "rgba(143, 0, 204, 0.08)",
+        "ok": "#0e8f65",
+        "warn": "#b36b00",
+        "err": "#cf235c",
+        "gradBrand": "linear-gradient(135deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%)",
+        "gradBar": "linear-gradient(90deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%)",
+        "gradBorderActive": "linear-gradient(45deg, rgba(0, 168, 163, 0.94) 0%, rgba(147, 0, 204, 0.90) 52%, rgba(214, 28, 150, 0.94) 100%)",
+        "shadowCard": "0 8px 24px rgba(45, 24, 92, 0.08)",
+        "shadowTileActive": "0 12px 28px rgba(45, 24, 92, 0.13), 0 0 18px rgba(147, 0, 204, 0.12)"
+      },
+      "arPassthrough": {
+        "surface": "rgba(8, 7, 17, 0.62)",
+        "card": "rgba(14, 11, 26, 0.72)",
+        "border": "rgba(23, 232, 226, 0.35)",
+        "text": "#f3f1fa",
+        "highContrastOutline": "#07060d",
+        "note": "High-legibility translucent HUD over real-world camera/optical passthrough; never occlude >30% of central FOV."
+      }
+    }
+  },
+  "typography": {
+    "sans": "\"Inter\", \"Plus Jakarta Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "lineHeight": 1.58,
+    "scale": {
+      "xs": "0.75rem",
+      "sm": "0.85rem",
+      "base": "1.0rem",
+      "lg": "1.15rem",
+      "xl": "1.4rem",
+      "2xl": "1.85rem"
+    }
+  },
+  "radii": {
+    "sm": "7px",
+    "md": "9px",
+    "tile": "12px",
+    "lg": "14px",
+    "pill": "999px"
+  },
+  "tiling": {
+    "layoutDefault": "dwindle",
+    "gapsInPx": 10,
+    "gapsOutPx": 14,
+    "borderSizePx": 2,
+    "borderAngleDeg": 45,
+    "roundingPx": 12,
+    "inactiveOpacity": 0.94,
+    "activeOpacity": 1.0,
+    "waybar": {
+      "floating": true,
+      "marginTopPx": 10,
+      "marginSidePx": 14,
+      "heightPx": 46,
+      "moduleGapPx": 8,
+      "workspacePillRadiusPx": 999
+    },
+    "blur": {
+      "algorithm": "kawase",
+      "size": 7,
+      "passes": 3,
+      "vibrancy": 0.22,
+      "cssBackdrop": "blur(16px) saturate(145%)"
+    }
+  },
+  "surfaces": {
+    "backdropBlurPx": 16,
+    "backdropSaturatePct": 145,
+    "cardPadding": "1.2rem",
+    "cardMarginBottom": "0.95rem"
+  },
+  "motion": {
+    "hoverLiftPx": -2,
+    "transitionFastMs": 140,
+    "transitionBaseMs": 190,
+    "tileReflowMs": 260,
+    "hyprCurve": "cubic-bezier(0.05, 0.9, 0.1, 1.05)",
+    "materialization": {
+      "rule": "No-fog: tiles and spatial objects glide and settle into place with springy deceleration",
+      "durationMs": 550,
+      "easing": "cubic-bezier(0.05, 0.9, 0.1, 1.05)"
+    }
+  },
+  "shaders3D": {
+    "environmentRoughnessRange": [0.85, 1.0],
+    "characterShading": "2-3 band cel/toon with crisp #000000 ink outline",
+    "builtinShaders": ["HoloviaToon", "HoloviaPainterly", "HoloviaHolo", "HoloviaFoliage", "HoloviaWater"],
+    "scaleMeters": {
+      "unit": "1m = 1.0",
+      "playerEyeHeight": 1.55,
+      "capsuleHeight": 1.75
+    }
+  }
+}

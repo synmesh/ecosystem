@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/waypoint-manifest.schema.json",
+  "title": "Reticulum & Freenet Composable Waypoint Manifest",
+  "description": "Off-grid-first physical waypoint record (state/waypoints.jsonl, Reticulum RNS/LXMF, and Freenet syn.waypoint.v1) keyed by a 128-bit cryptographic waypointHash, independent of DNS or web servers.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "waypointHash",
+    "uidHex",
+    "ownerDid",
+    "seq",
+    "status",
+    "regionCode",
+    "lockMode",
+    "updatedAt",
+    "signerDeviceId",
+    "signature"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "waypointHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "Canonical 128-bit (16-byte / 32 lowercase hex) Reticulum-compatible cryptographic waypoint address: SHA256('cairntag-anchor-v1:' || owner_pk || uid_7b || geohash6 || nonce)[0..16]."
+    },
+    "uidHex": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{14}$",
+      "description": "7-byte ISO 14443A / 15693 factory silicon UID read directly from the NFC IC."
+    },
+    "uidLineage": {
+      "type": "array",
+      "description": "Owner-signed replacement chain transferring history onto a new NFC chip UID while revoking damaged/scraped-off old silicon.",
+      "items": {
+        "type": "object",
+        "required": ["previousUidHex", "newUidHex", "replacedAt", "reason", "signerDeviceId", "signature"],
+        "properties": {
+          "previousUidHex": { "type": "string", "pattern": "^[0-9A-Fa-f]{14}$" },
+          "newUidHex": { "type": "string", "pattern": "^[0-9A-Fa-f]{14}$" },
+          "replacedAt": { "type": "string", "format": "date-time" },
+          "reason": { "type": "string", "maxLength": 64 },
+          "signerDeviceId": { "type": "string" },
+          "signature": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "humanLabel": {
+      "type": ["string", "null"],
+      "maxLength": 64,
+      "description": "Optional human/display label or Founder serial (e.g., '1', 'Oak Bridge'). Display metadata only — never required for uniqueness."
+    },
+    "onboardingShortCode": {
+      "type": ["string", "null"],
+      "maxLength": 24,
+      "description": "Optional legacy/stranger QR onboarding flyer code if printed on the coin lid; ignored by native mesh clients and handhelds."
+    },
+    "ownerDid": {
+      "type": "string",
+      "description": "did:synmesh (or legacy did:key) of the primary steward."
+    },
+    "coStewardDids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "genesisProof": {
+      "type": "object",
+      "required": ["geohash6", "nonceHex"],
+      "properties": {
+        "geohash6": { "type": "string", "pattern": "^[0-9bcdefghjkmnpqrstuvwxyz]{4,6}$" },
+        "nonceHex": { "type": "string", "pattern": "^[0-9a-f]{32}$" }
+      },
+      "additionalProperties": false
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "needs_check", "missing", "relocation_quarantine", "retired"]
+    },
+    "replacedByHash": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "regionCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+    },
+    "lockMode": {
+      "type": "string",
+      "enum": [
+        "unsealed",
+        "locked_ro_mini",
+        "locked_ro",
+        "community_log",
+        "riscv_harvester",
+        "ntag424_dna",
+        "pwd_steward",
+        "st25dv_dyn"
+      ]
+    },
+    "title": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "maxLength": 120 }
+    },
+    "spotNote": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "maxLength": 280 }
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "elevM": { "type": "number" },
+        "geohash": {
+          "type": "string",
+          "pattern": "^[0-9bcdefghjkmnpqrstuvwxyz]{4,9}$"
+        },
+        "coordCommitment": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "accessibility": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["wheelchair", "step_free", "paved", "sheltered", "tactile"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "facets": {
+      "type": "object",
+      "description": "Composable multi-app facet map synced over Reticulum & Freenet (org.cairn.game, org.anamnesis.loci, org.synmesh.weather, org.synmesh.civic, org.synmesh.openfind, org.synmesh.positioning).",
+      "properties": {
+        "org.synmesh.positioning": {
+          "type": "object",
+          "description": "Satellite-free terrestrial positioning & ranging anchor metadata (CairnGrid).",
+          "required": ["isFixedRigid", "horizontalSigmaCm", "verticalSigmaCm", "rangingModalities"],
+          "properties": {
+            "isFixedRigid": {
+              "type": "boolean",
+              "description": "True only for rigidly mounted, non-moving anchors eligible for trilateration."
+            },
+            "horizontalSigmaCm": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "description": "1-sigma horizontal coordinate survey uncertainty in centimeters."
+            },
+            "verticalSigmaCm": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "description": "1-sigma vertical elevation uncertainty in centimeters."
+            },
+            "antennaHeightCm": {
+              "type": "integer",
+              "minimum": -1000,
+              "maximum": 50000,
+              "description": "RF antenna phase-center offset above the anchor surface/ground in centimeters."
+            },
+            "txPowerDbmAt1m": {
+              "type": "integer",
+              "minimum": -120,
+              "maximum": 30,
+              "description": "Calibrated reference received power at 1 meter (dBm) for coarse RSSI/CPA fallback."
+            },
+            "rangingModalities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "nfc_point_fix",
+                  "ble_rssi_cpa",
+                  "ble6_channel_sounding",
+                  "wifi_ftm_80211mc",
+                  "uwb_802154z",
+                  "subghz_ranging",
+                  "baro_qnh_reference"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signerDeviceId": {
+      "type": "string"
+    },
+    "signature": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

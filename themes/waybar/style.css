@@ -1,0 +1,85 @@
+/* =============================================================================
+ * Integrum Floating Waybar Island Theme (Auto-Generated from DESIGN_TOKENS.json)
+ * Regenerate via: node scripts/sync-design-tokens.mjs
+ * ============================================================================= */
+
+* {
+  font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(10, 8, 21, 0.78);
+  color: #f3f1fa;
+  border-radius: 12px;
+  border: 2px solid rgba(23, 232, 226, 0.34);
+  box-shadow: 0 10px 28px rgba(7, 6, 13, 0.52);
+}
+
+#custom-integrum {
+  margin: 5px 4px 5px 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  color: #07060d;
+  font-weight: 800;
+  background: linear-gradient(135deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%);
+}
+
+#workspaces {
+  margin: 5px 2px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: rgba(21, 17, 38, 0.72);
+  border: 1px solid rgba(154, 134, 224, 0.18);
+}
+
+#workspaces button {
+  padding: 2px 10px;
+  margin: 0 2px;
+  border-radius: 999px;
+  color: #a59ec2;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 140ms ease;
+}
+
+#workspaces button:hover {
+  color: #f3f1fa;
+  background: rgba(154, 134, 224, 0.14);
+}
+
+#workspaces button.active {
+  color: #f3f1fa;
+  background: linear-gradient(135deg, rgba(23, 232, 226, 0.22), rgba(204, 0, 255, 0.26));
+  border-color: #17e8e2;
+  box-shadow: 0 0 12px rgba(23, 232, 226, 0.25);
+}
+
+#window {
+  color: #a59ec2;
+  padding: 0 8px;
+  font-weight: 500;
+}
+
+#clock,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+  margin: 5px 3px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: rgba(21, 17, 38, 0.75);
+  border: 1px solid rgba(154, 134, 224, 0.18);
+  color: #f3f1fa;
+}
+
+#clock {
+  border-color: rgba(23, 232, 226, 0.36);
+}
+
+#tray {
+  margin-right: 8px;
+}

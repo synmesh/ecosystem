@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/portal-ticket.schema.json",
+  "title": "Signed Portal & Party Handoff Ticket",
+  "description": "Short-lived, JCS-canonicalized Ed25519-signed party handoff ticket passed via ?ticket=<base64url>.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "ticketId",
+    "targetAppId",
+    "hostDid",
+    "signerDeviceId",
+    "sessionId",
+    "rendezvous",
+    "party",
+    "issuedAt",
+    "expiresAt",
+    "signature"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "ticketId": {
+      "type": "string",
+      "pattern": "^ptk_[A-Za-z0-9_-]{8,64}$"
+    },
+    "targetAppId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+){2,}$"
+    },
+    "hostDid": {
+      "type": "string"
+    },
+    "signerDeviceId": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 64
+    },
+    "rendezvous": {
+      "type": "object",
+      "required": ["transport", "peerAddr"],
+      "properties": {
+        "transport": { "type": "string", "enum": ["iroh", "webrtc", "custom"] },
+        "peerAddr": { "type": "string" },
+        "relayUrl": { "type": "string" },
+        "fallbackWebRtc": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "party": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["did", "displayName"],
+        "properties": {
+          "did": { "type": "string" },
+          "displayName": { "type": "string", "maxLength": 64 },
+          "avatarUri": { "type": "string" },
+          "guestPass": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      }
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "neighborhoodId": { "type": "string" },
+        "returnUri": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
