@@ -2,7 +2,7 @@
 
 > **Status:** Pre-Code Ecosystem Specification  
 > **Core Principle:** Every achievement—whether a real-world `CairnTag` country stamp, a cross-app fitness milestone, an `Anamnesis` study badge, or a classic video-game trophy—is computed **locally, retroactively, and offline-safe** from append-only events in **the Vault**.  
-> **Related Specs:** [UNIFIED_ACTIVITY_AND_PROFILES.md](./UNIFIED_ACTIVITY_AND_PROFILES.md) · [ECOSYSTEM_MAP.md](../../ECOSYSTEM_MAP.md) · [CairnTag Launch Card & Seeding](https://codeberg.org/synmesh/cairntag/src/branch/main/LAUNCH_CARD_AND_SEEDING.md)
+> **Related Specs:** [UNIFIED_ACTIVITY_AND_PROFILES.md](./UNIFIED_ACTIVITY_AND_PROFILES.md) · [ECOSYSTEM_MAP.md](../../ECOSYSTEM_MAP.md) · [CairnTag Launch Card & Seeding](https://github.com/synmesh/cairntag/blob/main/LAUNCH_CARD_AND_SEEDING.md)
 
 ---
 

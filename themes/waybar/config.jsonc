@@ -1,18 +1,18 @@
 {
-  // Auto-generated from DESIGN_TOKENS.json (v1.1.0)
+  // Auto-generated from DESIGN_TOKENS.json (v1.2.1)
   "layer": "top",
   "position": "top",
-  "height": 46,
-  "margin-top": 10,
-  "margin-left": 14,
-  "margin-right": 14,
-  "spacing": 8,
+  "height": 40,
+  "margin-top": 12,
+  "margin-left": 20,
+  "margin-right": 20,
+  "spacing": 6,
   "modules-left": ["custom/integrum", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
   "modules-right": ["pulseaudio", "network", "battery", "tray"],
 
   "custom/integrum": {
-    "format": "✦ Integrum",
+    "format": ">_ integrum",
     "tooltip-format": "Integrum OS · Synmesh Local Vault Ready"
   },
   "hyprland/workspaces": {
@@ -28,20 +28,20 @@
     "separate-outputs": true
   },
   "clock": {
-    "format": "{:%a %b %d  ·  %H:%M}",
+    "format": "{:%a %b %d  ::  %H:%M}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
   "pulseaudio": {
-    "format": "🔊 {volume}%",
-    "format-muted": "🔇 Muted"
+    "format": "VOL {volume}%",
+    "format-muted": "VOL muted"
   },
   "network": {
-    "format-wifi": "🛜 {essid}",
-    "format-ethernet": "⛓ LAN",
-    "format-disconnected": "📡 Offline Mesh"
+    "format-wifi": "NET {essid}",
+    "format-ethernet": "ETH lan",
+    "format-disconnected": "MESH offline"
   },
   "battery": {
-    "format": "⚡ {capacity}%"
+    "format": "BAT {capacity}%"
   },
   "tray": {
     "spacing": 8

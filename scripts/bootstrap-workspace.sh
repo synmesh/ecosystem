@@ -1,29 +1,20 @@
 #!/usr/bin/env sh
-# bootstrap-workspace.sh — Clone all 5 synmesh org repos side-by-side in one parent folder.
+# bootstrap-workspace.sh — Clone all 6 synmesh org repos side-by-side in one parent folder.
 #
 # Usage:
-#   ./ecosystem/scripts/bootstrap-workspace.sh                   # canonical Codeberg HTTPS
-#   ./ecosystem/scripts/bootstrap-workspace.sh --mirror github   # GitHub mirror HTTPS
-#   ./ecosystem/scripts/bootstrap-workspace.sh --ssh             # Codeberg SSH
+#   ./ecosystem/scripts/bootstrap-workspace.sh          # GitHub HTTPS
+#   ./ecosystem/scripts/bootstrap-workspace.sh --ssh    # GitHub SSH
 set -e
 
-BASE_URL="https://codeberg.org/synmesh"
+BASE_URL="https://github.com/synmesh"
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --mirror)
-      shift
-      if [ "$1" = "github" ]; then
-        BASE_URL="https://github.com/synmesh"
-      else
-        BASE_URL="https://codeberg.org/synmesh"
-      fi
-      ;;
     --ssh)
-      BASE_URL="git@codeberg.org:synmesh"
+      BASE_URL="git@github.com:synmesh"
       ;;
     --help|-h)
-      echo "Usage: $0 [--mirror github|codeberg] [--ssh]"
+      echo "Usage: $0 [--ssh]"
       exit 0
       ;;
     *)
@@ -41,7 +32,7 @@ WORKSPACE_DIR="$(CDPATH= cd -- "$ECOSYSTEM_DIR/.." && pwd)"
 echo "Bootstrapping synmesh workspace in: $WORKSPACE_DIR"
 echo "Source forge: $BASE_URL"
 
-for repo in ecosystem core Anamnesis cairntag holovia-studios; do
+for repo in ecosystem core Anamnesis cairntag Umbau Stramin; do
   TARGET="$WORKSPACE_DIR/$repo"
   if [ -d "$TARGET/.git" ]; then
     echo "  • $repo already exists (skipping clone)"

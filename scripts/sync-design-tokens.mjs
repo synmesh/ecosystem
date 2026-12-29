@@ -22,6 +22,9 @@ const ROOT = path.resolve(__dirname, '..');
 const ANAMNESIS_DIR = process.env.ANAMNESIS_DIR
   ? path.resolve(process.env.ANAMNESIS_DIR)
   : path.resolve(ROOT, '..', 'Anamnesis');
+const STRAMIN_DIR = process.env.STRAMIN_DIR
+  ? path.resolve(process.env.STRAMIN_DIR)
+  : path.resolve(ROOT, '..', 'Stramin');
 
 const tokensPath = path.join(ROOT, 'DESIGN_TOKENS.json');
 const tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf8'));
@@ -56,7 +59,12 @@ const errHex = stripHash(dark.err);
 
 // In Hyprland, `gaps_in` is applied to each side of a tile (so visual gap = 2 * gaps_in).
 const hyprGapsIn = Math.max(2, Math.round(tiling.gapsInPx / 2));
-const hyprSpring = parseBezierNumbers(motion.hyprCurve);
+const hyprCurve = parseBezierNumbers(motion.hyprCurve);
+const hyprQuick = parseBezierNumbers(motion.quickCurve || 'cubic-bezier(0.15, 0, 0.1, 1)');
+const hyprEaseInOut = parseBezierNumbers(motion.easeInOutCurve || 'cubic-bezier(0.65, 0.05, 0.36, 1)');
+const shadowRange = tiling.shadow?.range ?? 4;
+const shadowPower = tiling.shadow?.renderPower ?? 3;
+const shadowColor = tiling.shadow?.color ?? 'rgba(1a1a1aee)';
 
 const hyprlandConf = `# =============================================================================
 # Integrum Ecosystem — Official Hyprland Theme & Tiling Preset (Auto-Generated)
@@ -83,9 +91,10 @@ general {
     gaps_out = ${tiling.gapsOutPx}
     border_size = ${tiling.borderSizePx}
 
-    # Signature 45deg luminous active gradient ring (Cyan -> Cosmic Purple -> Hot Magenta)
-    col.active_border = rgba(${cyanHex}f5) rgba(${purpleHex}eb) rgba(${magentaHex}f5) ${tiling.borderAngleDeg}deg
-    col.inactive_border = rgba(9a86e030)
+    # Signature 45deg active gradient ring ONLY on the focused window
+    col.active_border = rgba(${cyanHex}ee) rgba(${purpleHex}e0) rgba(${magentaHex}ee) ${tiling.borderAngleDeg}deg
+    # Literal Hyprland default neutral inactive border
+    col.inactive_border = rgba(595959aa)
 
     layout = ${tiling.layoutDefault}
 
@@ -103,13 +112,12 @@ decoration {
 
     shadow {
         enabled = true
-        range = 28
-        render_power = 3
-        color = rgba(${inkHex}99)
-        color_inactive = rgba(${inkHex}55)
+        range = ${shadowRange}
+        render_power = ${shadowPower}
+        color = ${shadowColor}
     }
 
-    # Multi-pass Kawase frosted-glass blur
+    # Subtle Hyprland-default 1-pass blur
     blur {
         enabled = true
         size = ${tiling.blur.size}
@@ -124,17 +132,24 @@ decoration {
 animations {
     enabled = true
 
-    # Signature springy No-Fog Materialization curve
-    bezier = integrumSpring, ${hyprSpring}
-    bezier = integrumSoft, 0.22, 1.0, 0.36, 1.0
+    # Hyprland modern default bezier curves
+    bezier = easeOutQuint, ${hyprCurve}
+    bezier = easeInOutCubic, ${hyprEaseInOut}
+    bezier = linear, 0, 0, 1, 1
+    bezier = almostLinear, 0.5, 0.5, 0.75, 1.0
+    bezier = quick, ${hyprQuick}
 
-    animation = windows, 1, 4, integrumSpring, popin 82%
-    animation = windowsIn, 1, 4, integrumSpring, popin 82%
-    animation = windowsOut, 1, 3, integrumSoft, popin 88%
-    animation = windowsMove, 1, 4, integrumSpring, slide
-    animation = border, 1, 5, integrumSoft
-    animation = fade, 1, 4, integrumSoft
-    animation = workspaces, 1, 5, integrumSpring, slidefade 16%
+    animation = global, 1, 10, default
+    animation = border, 1, 5.39, easeOutQuint
+    animation = windows, 1, 4.79, easeOutQuint
+    animation = windowsIn, 1, 4.1, easeOutQuint, popin 87%
+    animation = windowsOut, 1, 1.49, linear, popin 87%
+    animation = fadeIn, 1, 1.73, almostLinear
+    animation = fadeOut, 1, 1.46, almostLinear
+    animation = fade, 1, 3.03, quick
+    animation = workspaces, 1, 1.94, almostLinear, fade
+    animation = workspacesIn, 1, 1.21, almostLinear, fade
+    animation = workspacesOut, 1, 1.94, almostLinear, fade
 }
 
 dwindle {
@@ -153,7 +168,7 @@ misc {
     background_color = $integrum_bg
 }
 
-# Frosted blur on floating Waybar top island
+# Subtle frosted blur on floating Waybar top island
 layerrule = blur, waybar
 layerrule = ignorezero, waybar
 `;
@@ -172,7 +187,7 @@ const waybarConfig = `{
   "modules-right": ["pulseaudio", "network", "battery", "tray"],
 
   "custom/integrum": {
-    "format": "✦ Integrum",
+    "format": ">_ integrum",
     "tooltip-format": "Integrum OS · Synmesh Local Vault Ready"
   },
   "hyprland/workspaces": {
@@ -188,20 +203,20 @@ const waybarConfig = `{
     "separate-outputs": true
   },
   "clock": {
-    "format": "{:%a %b %d  ·  %H:%M}",
+    "format": "{:%a %b %d  ::  %H:%M}",
     "tooltip-format": "<big>{:%Y %B}</big>\\n<tt><small>{calendar}</small></tt>"
   },
   "pulseaudio": {
-    "format": "🔊 {volume}%",
-    "format-muted": "🔇 Muted"
+    "format": "VOL {volume}%",
+    "format-muted": "VOL muted"
   },
   "network": {
-    "format-wifi": "🛜 {essid}",
-    "format-ethernet": "⛓ LAN",
-    "format-disconnected": "📡 Offline Mesh"
+    "format-wifi": "NET {essid}",
+    "format-ethernet": "ETH lan",
+    "format-disconnected": "MESH offline"
   },
   "battery": {
-    "format": "⚡ {capacity}%"
+    "format": "BAT {capacity}%"
   },
   "tray": {
     "spacing": 8
@@ -211,13 +226,14 @@ const waybarConfig = `{
 
 const waybarCss = `/* =============================================================================
  * Integrum Floating Waybar Island Theme (Auto-Generated from DESIGN_TOKENS.json)
+ * Arch Hyprland terminal monospace, zero emojis, colorful border outline.
  * Regenerate via: node scripts/sync-design-tokens.mjs
  * ============================================================================= */
 
 * {
-  font-family: ${tokens.typography.sans};
-  font-size: 13px;
-  font-weight: 600;
+  font-family: ${tokens.typography.terminal || tokens.typography.mono};
+  font-size: 12.5px;
+  font-weight: 500;
   min-height: 0;
 }
 
@@ -225,30 +241,31 @@ window#waybar {
   background: ${dark.waybarSurface};
   color: ${dark.text};
   border-radius: ${tiling.roundingPx}px;
-  border: ${tiling.borderSizePx}px solid rgba(23, 232, 226, 0.34);
-  box-shadow: 0 10px 28px rgba(7, 6, 13, 0.52);
+  border: 1.5px solid rgba(23, 232, 226, 0.45);
+  box-shadow: ${dark.shadowCard};
 }
 
 #custom-integrum {
   margin: 5px 4px 5px 8px;
-  padding: 2px 12px;
+  padding: 2px 10px;
   border-radius: 999px;
-  color: ${dark.accentText};
-  font-weight: 800;
-  background: linear-gradient(135deg, ${brand.cyan.dark} 0%, ${brand.purple.dark} 55%, ${brand.magenta.dark} 100%);
+  color: ${dark.text};
+  font-weight: 650;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid ${dark.border};
 }
 
 #workspaces {
   margin: 5px 2px;
-  padding: 2px 4px;
+  padding: 2px 3px;
   border-radius: 999px;
-  background: rgba(21, 17, 38, 0.72);
-  border: 1px solid ${dark.borderInactive};
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid ${dark.border};
 }
 
 #workspaces button {
   padding: 2px 10px;
-  margin: 0 2px;
+  margin: 0 1px;
   border-radius: 999px;
   color: ${dark.muted};
   background: transparent;
@@ -263,9 +280,9 @@ window#waybar {
 
 #workspaces button.active {
   color: ${dark.text};
-  background: linear-gradient(135deg, rgba(23, 232, 226, 0.22), rgba(204, 0, 255, 0.26));
-  border-color: ${brand.cyan.dark};
-  box-shadow: 0 0 12px rgba(23, 232, 226, 0.25);
+  background: ${dark.surfaceElevated};
+  border-color: rgba(23, 232, 226, 0.72);
+  font-weight: 600;
 }
 
 #window {
@@ -279,16 +296,12 @@ window#waybar {
 #network,
 #battery,
 #tray {
-  margin: 5px 3px;
-  padding: 2px 11px;
+  margin: 5px 2px;
+  padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(21, 17, 38, 0.75);
-  border: 1px solid ${dark.borderInactive};
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid ${dark.border};
   color: ${dark.text};
-}
-
-#clock {
-  border-color: rgba(23, 232, 226, 0.36);
 }
 
 #tray {
@@ -312,12 +325,14 @@ const cssTokens = `/* ==========================================================
   --ink: ${brand.ink.dark};
   --bg: ${dark.bg};
   --surface: ${dark.surface};
+  --surface-elevated: ${dark.surfaceElevated};
   --waybar-surface: ${dark.waybarSurface};
   --card: ${dark.card};
   --card-active: ${dark.cardActive};
   --card-solid: ${dark.cardSolid};
   --border: ${dark.border};
   --border-inactive: ${dark.borderInactive};
+  --border-hover: ${dark.borderHover};
   --border-glow: ${dark.borderGlow};
   --text: ${dark.text};
   --muted: ${dark.muted};
@@ -336,7 +351,7 @@ const cssTokens = `/* ==========================================================
   --shadow-card: ${dark.shadowCard};
   --shadow-tile-active: ${dark.shadowTileActive};
 
-  /* Hyprland Tiling & Motion Geometry */
+  /* Hyprland-Default Tiling & Motion Geometry */
   --tile-gap-in: ${tiling.gapsInPx}px;
   --tile-gap-out: ${tiling.gapsOutPx}px;
   --tile-border-size: ${tiling.borderSizePx}px;
@@ -347,8 +362,13 @@ const cssTokens = `/* ==========================================================
   --radius-pill: ${tokens.radii.pill};
   --tile-blur: ${tiling.blur.cssBackdrop};
   --hypr-ease: ${motion.hyprCurve};
+  --hypr-quick: ${motion.quickCurve || 'cubic-bezier(0.15, 0, 0.1, 1)'};
+  --font-terminal: ${tokens.typography.terminal || tokens.typography.mono};
   --font-sans: ${tokens.typography.sans};
   --font-mono: ${tokens.typography.mono};
+  --font-prose: ${tokens.typography.prose || tokens.typography.sans};
+  --panel-outline-rest: ${tokens.neonBudget?.panelOutlineRestOpacity ?? 0.42};
+  --waybar-outline-rest: ${tokens.neonBudget?.waybarOutlineRestOpacity ?? 0.65};
 }
 
 :root[data-theme="light"] {
@@ -360,12 +380,14 @@ const cssTokens = `/* ==========================================================
   --ink: ${brand.ink.light};
   --bg: ${light.bg};
   --surface: ${light.surface};
+  --surface-elevated: ${light.surfaceElevated};
   --waybar-surface: ${light.waybarSurface};
   --card: ${light.card};
   --card-active: ${light.cardActive};
   --card-solid: ${light.cardSolid};
   --border: ${light.border};
   --border-inactive: ${light.borderInactive};
+  --border-hover: ${light.borderHover};
   --border-glow: ${light.borderGlow};
   --text: ${light.text};
   --muted: ${light.muted};
@@ -385,7 +407,7 @@ const cssTokens = `/* ==========================================================
   --shadow-tile-active: ${light.shadowTileActive};
 }
 
-/* Signature Hyprland Tile Ring (zero interior alpha bleed on frosted glass!) */
+/* Signature Hyprland 2px 45deg Panel Outline (subtle at rest, full on hover/focus/active) */
 :where(.hypr-tile) {
   position: relative;
   background: var(--card);
@@ -398,7 +420,7 @@ const cssTokens = `/* ==========================================================
     transform ${motion.transitionBaseMs}ms var(--hypr-ease),
     box-shadow ${motion.transitionBaseMs}ms var(--hypr-ease),
     background-color ${motion.transitionBaseMs}ms ease,
-    border-color ${motion.transitionBaseMs}ms ease;
+    border-color ${motion.transitionFastMs}ms ease;
 }
 
 .hypr-tile::after {
@@ -413,9 +435,9 @@ const cssTokens = `/* ==========================================================
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0;
+  opacity: var(--panel-outline-rest, 0.42);
   pointer-events: none;
-  transition: opacity ${motion.transitionBaseMs}ms var(--hypr-ease);
+  transition: opacity ${motion.transitionFastMs}ms var(--hypr-quick);
 }
 
 .hypr-tile:hover::after,
@@ -429,13 +451,127 @@ const cssTokens = `/* ==========================================================
   background: var(--card-active);
   box-shadow: var(--shadow-tile-active);
 }
+
+/* =============================================================================
+ * Zero-Specificity Universal App Defaults (:where() = 0,0,0 specificity)
+ * Every app inherits the polished default theme & adapts automatically when
+ * users rice any token, while app-specific classes can override effortlessly.
+ * ============================================================================= */
+
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(html, body) {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "liga" 1, "calt" 1;
+  line-height: ${tokens.typography.lineHeight || 1.55};
+}
+
+:where(.ig-waybar) {
+  position: relative;
+  background: var(--waybar-surface);
+  backdrop-filter: var(--tile-blur);
+  -webkit-backdrop-filter: var(--tile-blur);
+  border: 1px solid var(--border);
+  border-radius: var(--tile-radius);
+  box-shadow: var(--shadow-card);
+}
+
+:where(.ig-waybar)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: var(--tile-border-size);
+  background: var(--grad-border-active);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--waybar-outline-rest, 0.65);
+  pointer-events: none;
+  transition: opacity ${motion.transitionFastMs}ms var(--hypr-quick);
+}
+
+:where(.ig-waybar:hover)::after,
+:where(.ig-waybar:focus-within)::after {
+  opacity: 1;
+}
+
+:where(button, .ig-btn) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition:
+    border-color ${motion.transitionFastMs}ms ease,
+    background-color ${motion.transitionFastMs}ms ease,
+    color ${motion.transitionFastMs}ms ease;
+}
+
+:where(button:hover, .ig-btn:hover) {
+  border-color: var(--border-hover);
+  background: var(--hover);
+}
+
+:where(button.is-active, .ig-btn.is-active) {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Single solid-accent primary CTA per view (forbidGradientButtons & forbidNeonOuterGlow) */
+:where(button.primary, .ig-btn-primary) {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+:where(button.primary:hover, .ig-btn-primary:hover) {
+  background: var(--accent);
+  color: var(--accent-text);
+  filter: brightness(1.06);
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  transition: border-color ${motion.transitionFastMs}ms ease;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus, select:focus, textarea:focus) {
+  outline: none;
+  border-color: var(--accent);
+}
 `;
 
 function writeOut(relPath, content) {
   const full = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, content, 'utf8');
-  console.log(`  ✓ ${relPath}`);
+  console.log(`  [ok] ${relPath}`);
 }
 
 console.log(`Syncing Integrum Design Tokens (v${tokens.version})...`);
@@ -465,6 +601,8 @@ public enum IntegrumDesignTokens {
     public enum DarkTheme {
         public static let bgHex = "${dark.bg}"
         public static let cardSolidHex = "${dark.cardSolid}"
+        public static let surfaceElevatedHex = "${dark.surfaceElevated}"
+        public static let borderInactiveRgba = "${dark.borderInactive}"
         public static let textHex = "${dark.text}"
         public static let mutedHex = "${dark.muted}"
         public static let okHex = "${dark.ok}"
@@ -485,13 +623,20 @@ public enum IntegrumDesignTokens {
         public static let pillRadiusPt: CGFloat = 999
     }
 
+    public enum Typography {
+        /// Arch Hyprland terminal monospace design (prefer JetBrainsMono Nerd Font / JetBrains Mono)
+        public static let preferredFamily = "JetBrainsMono Nerd Font"
+        public static let fallbackFamily = "JetBrains Mono"
+        public static let design: Font.Design = .monospaced
+    }
+
     public enum Motion {
         public static let fastSec: Double = ${(motion.transitionFastMs / 1000).toFixed(3)}
         public static let baseSec: Double = ${(motion.transitionBaseMs / 1000).toFixed(3)}
         public static let materializationSec: Double = ${(motion.materialization.durationMs / 1000).toFixed(3)}
-        /// Signature springy No-Fog Materialization curve: ${motion.hyprCurve}
-        public static var hyprSpring: Animation {
-            .timingCurve(${hyprSpring}, duration: materializationSec)
+        /// Hyprland-default easeOutQuint curve: ${motion.hyprCurve}
+        public static var hyprEaseOutQuint: Animation {
+            .timingCurve(${hyprCurve}, duration: materializationSec)
         }
     }
 }
@@ -518,6 +663,8 @@ object IntegrumDesignTokens {
     object DarkThemeArgb {
         const val BG: Long = 0xFF${bgHex.toUpperCase()}
         const val CARD_SOLID: Long = 0xFF${stripHash(dark.cardSolid).toUpperCase()}
+        const val SURFACE_ELEVATED: Long = 0xFF${stripHash(dark.surfaceElevated).toUpperCase()}
+        const val BORDER_INACTIVE: Long = 0x73595959
         const val TEXT: Long = 0xFF${textHex.toUpperCase()}
         const val MUTED: Long = 0xFF${mutedHex.toUpperCase()}
         const val OK: Long = 0xFF${okHex.toUpperCase()}
@@ -533,6 +680,12 @@ object IntegrumDesignTokens {
         const val PILL_RADIUS_DP: Int = 999
     }
 
+    object Typography {
+        const val PREFERRED_FAMILY: String = "JetBrainsMono Nerd Font"
+        const val FALLBACK_FAMILY: String = "JetBrains Mono"
+        const val USE_MONOSPACE: Boolean = true
+    }
+
     object MotionMs {
         const val FAST_MS: Int = ${motion.transitionFastMs}
         const val BASE_MS: Int = ${motion.transitionBaseMs}
@@ -545,35 +698,61 @@ object IntegrumDesignTokens {
 writeOut('themes/swift/IntegrumDesignTokens.swift', swiftTokens);
 writeOut('themes/kotlin/IntegrumDesignTokens.kt', kotlinTokens);
 
-// Auto-sync embedded fallback tokens inside docs/architecture-explorer/index.html
-const explorerPath = path.join(ROOT, 'docs', 'architecture-explorer', 'index.html');
-if (fs.existsSync(explorerPath)) {
-  const startMarker = '/* @generated-tokens-start */';
-  const endMarker = '/* @generated-tokens-end */';
-  const html = fs.readFileSync(explorerPath, 'utf8');
-  const sIdx = html.indexOf(startMarker);
-  const eIdx = html.indexOf(endMarker);
-  if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
-    const updated =
-      html.slice(0, sIdx + startMarker.length) +
-      '\n' +
-      cssTokens.trim() +
-      '\n    ' +
-      html.slice(eIdx);
-    fs.writeFileSync(explorerPath, updated, 'utf8');
-    console.log('  ✓ docs/architecture-explorer/index.html (embedded token block)');
+// Auto-sync embedded fallback tokens inside standalone HTML studios/explorers
+const embeddedHtmlTargets = [
+  'docs/architecture-explorer/index.html',
+];
+for (const relHtml of embeddedHtmlTargets) {
+  const htmlPath = path.join(ROOT, relHtml);
+  if (fs.existsSync(htmlPath)) {
+    const startMarker = '/* @generated-tokens-start */';
+    const endMarker = '/* @generated-tokens-end */';
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    const sIdx = html.indexOf(startMarker);
+    const eIdx = html.indexOf(endMarker);
+    if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
+      const updated =
+        html.slice(0, sIdx + startMarker.length) +
+        '\n' +
+        cssTokens.trim() +
+        '\n    ' +
+        html.slice(eIdx);
+      fs.writeFileSync(htmlPath, updated, 'utf8');
+      console.log(`  [ok] ${relHtml} (embedded token block)`);
+    }
   }
+}
+
+// Auto-sync tokens, shared schema & rebuild flagship sibling Stramin studio when checked out
+const straminBuildPath = path.join(STRAMIN_DIR, 'scripts', 'build.mjs');
+if (fs.existsSync(straminBuildPath)) {
+  const straminTokensDir = path.join(STRAMIN_DIR, 'tokens');
+  fs.mkdirSync(straminTokensDir, { recursive: true });
+  fs.writeFileSync(path.join(straminTokensDir, 'integrum-tokens.css'), cssTokens, 'utf8');
+  console.log('  [ok] Stramin/tokens/integrum-tokens.css');
+
+  const srcMockupSchema = path.join(ROOT, 'schemas', 'ui-flow-mockup.schema.json');
+  const straminSchemaDir = path.join(STRAMIN_DIR, 'schemas');
+  if (fs.existsSync(srcMockupSchema) && fs.existsSync(straminSchemaDir)) {
+    fs.copyFileSync(srcMockupSchema, path.join(straminSchemaDir, 'ui-flow-mockup.schema.json'));
+    console.log('  [ok] Stramin/schemas/ui-flow-mockup.schema.json');
+  }
+
+  const { buildStramin } = await import(straminBuildPath);
+  buildStramin();
+} else {
+  console.log('  • Sibling Stramin repo not found at ' + STRAMIN_DIR + ' (skipping Stramin token sync & build)');
 }
 
 // Keep Anamnesis embedded ecosystem mirror in sync when sibling Anamnesis repo is checked out
 const mirrorDir = path.join(ANAMNESIS_DIR, 'docs', 'ecosystem');
 if (fs.existsSync(mirrorDir)) {
   fs.copyFileSync(tokensPath, path.join(mirrorDir, 'DESIGN_TOKENS.json'));
-  console.log('  ✓ Anamnesis/docs/ecosystem/DESIGN_TOKENS.json');
+  console.log('  [ok] Anamnesis/docs/ecosystem/DESIGN_TOKENS.json');
   const dsPath = path.join(ROOT, 'DESIGN_SYSTEM.md');
   if (fs.existsSync(dsPath)) {
     fs.copyFileSync(dsPath, path.join(mirrorDir, 'DESIGN_SYSTEM.md'));
-    console.log('  ✓ Anamnesis/docs/ecosystem/DESIGN_SYSTEM.md');
+    console.log('  [ok] Anamnesis/docs/ecosystem/DESIGN_SYSTEM.md');
   }
 } else {
   console.log('  • Sibling Anamnesis repo not found at ' + ANAMNESIS_DIR + ' (skipping mirror copy)');

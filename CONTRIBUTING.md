@@ -2,7 +2,7 @@
 
 Thank you for helping build free, local-first, human-authored technology for everyone!
 
-> **Git Workflow & 5-Repo Map:** See [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md) for our Codeberg-primary (`https://codeberg.org/synmesh`) + GitHub-mirror workflow, branching rules, and local multi-repo setup.
+> **Git Workflow & 5-Repo Map:** See [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md) for our Codeberg-primary (`https://github.com/synmesh`) + GitHub-mirror workflow, branching rules, and local multi-repo setup.
 
 ---
 
@@ -17,7 +17,7 @@ Thank you for helping build free, local-first, human-authored technology for eve
 
 By submitting a contribution to any repository in the `synmesh` org, you confirm that you have the right to contribute the work and agree to license it under the ecosystem's open licenses:
 
-* **All Software, Libraries, Mobile/Desktop Apps & Firmware (`core`, `Anamnesis`, `holovia-studios`, `cairntag/qr-sheet-studio`):**
+* **All Software, Libraries, Mobile/Desktop Apps & Firmware (`core`, `Anamnesis`, `Umbau`, `cairntag/qr-sheet-studio`):**
   * Licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** ([`LICENSE`](./LICENSE)), **together with the narrow copyleft-preserving [App Store Section 7 Additional Permission](./APP_STORE_ADDITIONAL_PERMISSION.md)** so 100%-open-source builds (whose full `AGPL-3.0-or-later` source is published publicly) can also reach everyday users on platform app stores without surrendering copyleft protection.
 * **Open Hardware Schematics, PCBs & Mechanical CAD (`cairntag`):**
   * Licensed under **`CERN-OHL-S-2.0`** (CERN Open Hardware Licence Version 2 — Strongly Reciprocal).

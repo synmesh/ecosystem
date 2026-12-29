@@ -1,100 +1,137 @@
 {
   "$schema": "https://integrum.org/schemas/design-tokens.v1.json",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "name": "Integrum Ecosystem Design Tokens",
-  "aesthetic": "Retro-futuristic cozy solarpunk with a cyberpunk edge — Hyprland-inspired dynamic tiling, luminous 45deg gradient active borders, Kawase frosted glass & springy bezier motion",
+  "aesthetic": "Hyprland-default Arch terminal minimalism (~95% calm neutral obsidian/graphite, Arch Hyprland monospace typography, zero emojis — emoticons & ASCII art welcome) with colorful 2px 45deg cyan->purple->magenta Hyprland outlines around panels",
+  "neonBudget": {
+    "neutralSurfaceTargetPct": 95,
+    "neonAccentMaxPct": 5,
+    "activeBorderScope": "panel-outlines-resting-subtle-full-on-hover-focus-active",
+    "panelOutlineRestOpacity": 0.42,
+    "waybarOutlineRestOpacity": 0.65,
+    "panelOutlineActiveOpacity": 1.0,
+    "maxPrimaryCtasPerView": 1,
+    "forbidGradientButtons": true,
+    "forbidNeonOuterGlow": true,
+    "forbidMultiCornerAuroraBlobs": true,
+    "allowedNeonSites": [
+      "2px 45deg cyan->purple->magenta Hyprland panel/tile outlines (subtle 0.42 at rest, 1.0 on hover/focus/active; 0.65->1.0 on floating Waybar)",
+      "at most 1 solid-accent primary CTA per view",
+      "thin active tab or workspace indicator",
+      "progress bar / slider fill",
+      "focused text input hairline",
+      "live status indicator dot",
+      "3D/AR gaze reticle"
+    ]
+  },
+  "iconography": {
+    "scope": "ui-chrome-only",
+    "forbidEmojis": true,
+    "preserveContentEmojis": true,
+    "allowEmoticons": true,
+    "allowAsciiArt": true,
+    "style": "UI chrome only: use plain ASCII tags, terminal glyphs (>_ [ok] [!] [x] ::), emoticons (:), ^_^, o_o), ASCII art, or custom human-drawn SVG/vector art — never Unicode color emojis in app chrome. Always preserve emojis verbatim inside user-authored, archived, or imported content."
+  },
   "palette": {
     "brand": {
       "cyan": {
         "dark": "#17e8e2",
         "light": "#009c98",
-        "role": "Primary accent, bioluminescence, study/learn energy, active tile border lead"
+        "role": "Rare primary signal: focused tile border lead, single primary CTA fill, focused input hairline, progress fill"
       },
       "magenta": {
         "dark": "#f42eb1",
         "light": "#d61c96",
-        "role": "Secondary accent, craft energy, neon balcony strips, active tile border tail"
+        "role": "Rare secondary signal: focused tile border tail, active craft/portal cue"
       },
       "purple": {
         "dark": "#cc00ff",
         "light": "#9300cc",
-        "role": "Cosmic nebula, magic/portal glow, gradient bridge accent"
+        "role": "Rare bridge signal: center stop on the focused tile 2px 45deg border only"
       },
       "ink": {
         "dark": "#07060d",
-        "light": "#1a1228",
-        "role": "Crisp anime character outlines, deep contrast"
+        "light": "#14161f",
+        "role": "High-contrast dark text on solid neon CTAs and crisp anime character outlines"
       }
     },
     "themes": {
       "dark": {
-        "bg": "#080711",
-        "surface": "rgba(12, 10, 24, 0.80)",
-        "waybarSurface": "rgba(10, 8, 21, 0.78)",
-        "card": "rgba(18, 14, 34, 0.78)",
-        "cardActive": "rgba(22, 18, 42, 0.86)",
-        "cardSolid": "#161229",
-        "border": "rgba(154, 134, 224, 0.20)",
-        "borderInactive": "rgba(154, 134, 224, 0.18)",
-        "borderGlow": "rgba(23, 232, 226, 0.52)",
-        "text": "#f3f1fa",
-        "muted": "#a59ec2",
+        "bg": "#0b0c10",
+        "surface": "rgba(17, 18, 23, 0.88)",
+        "surfaceElevated": "#1c1f27",
+        "waybarSurface": "rgba(14, 15, 20, 0.86)",
+        "card": "rgba(20, 22, 28, 0.90)",
+        "cardActive": "rgba(24, 26, 34, 0.96)",
+        "cardSolid": "#14161c",
+        "border": "rgba(255, 255, 255, 0.10)",
+        "borderInactive": "rgba(89, 89, 89, 0.45)",
+        "borderHover": "rgba(255, 255, 255, 0.22)",
+        "borderGlow": "rgba(23, 232, 226, 0.55)",
+        "text": "#f0f2f7",
+        "muted": "#8f95a6",
         "accent": "#17e8e2",
         "accentStrong": "#cc00ff",
         "accentPink": "#f42eb1",
-        "accentSoft": "rgba(23, 232, 226, 0.13)",
+        "accentSoft": "rgba(23, 232, 226, 0.10)",
         "accentText": "#07060d",
-        "hover": "rgba(154, 134, 224, 0.14)",
+        "hover": "rgba(255, 255, 255, 0.06)",
         "ok": "#38e8b0",
         "warn": "#ffd166",
         "err": "#ff6b9d",
         "gradBrand": "linear-gradient(135deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%)",
         "gradBar": "linear-gradient(90deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%)",
-        "gradBorderActive": "linear-gradient(45deg, rgba(23, 232, 226, 0.96) 0%, rgba(204, 0, 255, 0.92) 52%, rgba(244, 46, 177, 0.96) 100%)",
-        "shadowCard": "0 12px 32px rgba(0, 0, 0, 0.42)",
-        "shadowTileActive": "0 16px 38px rgba(0, 0, 0, 0.50), 0 0 22px rgba(23, 232, 226, 0.16)"
+        "gradBorderActive": "linear-gradient(45deg, rgba(23, 232, 226, 0.93) 0%, rgba(204, 0, 255, 0.88) 52%, rgba(244, 46, 177, 0.93) 100%)",
+        "shadowCard": "0 4px 16px rgba(0, 0, 0, 0.36)",
+        "shadowTileActive": "0 8px 24px rgba(0, 0, 0, 0.48)"
       },
       "light": {
-        "bg": "#f6f3fc",
-        "surface": "rgba(255, 255, 255, 0.84)",
-        "waybarSurface": "rgba(255, 255, 255, 0.82)",
-        "card": "rgba(255, 255, 255, 0.88)",
-        "cardActive": "rgba(255, 255, 255, 0.95)",
+        "bg": "#f4f5f8",
+        "surface": "rgba(255, 255, 255, 0.90)",
+        "surfaceElevated": "#eceef3",
+        "waybarSurface": "rgba(255, 255, 255, 0.88)",
+        "card": "rgba(255, 255, 255, 0.94)",
+        "cardActive": "#ffffff",
         "cardSolid": "#ffffff",
-        "border": "rgba(126, 98, 196, 0.22)",
-        "borderInactive": "rgba(126, 98, 196, 0.18)",
-        "borderGlow": "rgba(147, 0, 204, 0.46)",
-        "text": "#1c1429",
-        "muted": "#655a7d",
+        "border": "rgba(15, 18, 28, 0.10)",
+        "borderInactive": "rgba(15, 18, 28, 0.14)",
+        "borderHover": "rgba(15, 18, 28, 0.26)",
+        "borderGlow": "rgba(147, 0, 204, 0.50)",
+        "text": "#14161f",
+        "muted": "#5e6478",
         "accent": "#8f00cc",
         "accentStrong": "#d61c96",
         "accentPink": "#d61c96",
-        "accentSoft": "rgba(143, 0, 204, 0.10)",
+        "accentSoft": "rgba(143, 0, 204, 0.08)",
         "accentText": "#ffffff",
-        "hover": "rgba(143, 0, 204, 0.08)",
+        "hover": "rgba(15, 18, 28, 0.05)",
         "ok": "#0e8f65",
         "warn": "#b36b00",
         "err": "#cf235c",
-        "gradBrand": "linear-gradient(135deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%)",
-        "gradBar": "linear-gradient(90deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%)",
-        "gradBorderActive": "linear-gradient(45deg, rgba(0, 168, 163, 0.94) 0%, rgba(147, 0, 204, 0.90) 52%, rgba(214, 28, 150, 0.94) 100%)",
-        "shadowCard": "0 8px 24px rgba(45, 24, 92, 0.08)",
-        "shadowTileActive": "0 12px 28px rgba(45, 24, 92, 0.13), 0 0 18px rgba(147, 0, 204, 0.12)"
+        "gradBrand": "linear-gradient(135deg, #009c98 0%, #9300cc 55%, #d61c96 100%)",
+        "gradBar": "linear-gradient(90deg, #009c98 0%, #9300cc 55%, #d61c96 100%)",
+        "gradBorderActive": "linear-gradient(45deg, rgba(0, 156, 152, 0.92) 0%, rgba(147, 0, 204, 0.88) 52%, rgba(214, 28, 150, 0.92) 100%)",
+        "shadowCard": "0 2px 10px rgba(15, 18, 28, 0.06)",
+        "shadowTileActive": "0 6px 20px rgba(15, 18, 28, 0.10)"
       },
       "arPassthrough": {
-        "surface": "rgba(8, 7, 17, 0.62)",
-        "card": "rgba(14, 11, 26, 0.72)",
-        "border": "rgba(23, 232, 226, 0.35)",
-        "text": "#f3f1fa",
+        "surface": "rgba(11, 12, 16, 0.66)",
+        "card": "rgba(17, 18, 23, 0.76)",
+        "border": "rgba(255, 255, 255, 0.18)",
+        "borderActive": "rgba(23, 232, 226, 0.72)",
+        "text": "#f0f2f7",
         "highContrastOutline": "#07060d",
-        "note": "High-legibility translucent HUD over real-world camera/optical passthrough; never occlude >30% of central FOV."
+        "note": "High-legibility neutral translucent HUD over real-world camera/optical passthrough; never occlude >30% of central FOV."
       }
     }
   },
   "typography": {
-    "sans": "\"Inter\", \"Plus Jakarta Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-    "mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
-    "lineHeight": 1.58,
+    "terminal": "\"JetBrainsMono Nerd Font\", \"JetBrains Mono\", \"FiraCode Nerd Font\", \"Fira Code\", \"Iosevka\", \"SF Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"DejaVu Sans Mono\", monospace",
+    "sans": "\"JetBrainsMono Nerd Font\", \"JetBrains Mono\", \"FiraCode Nerd Font\", \"Fira Code\", \"Iosevka\", \"SF Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"DejaVu Sans Mono\", monospace",
+    "mono": "\"JetBrainsMono Nerd Font\", \"JetBrains Mono\", \"FiraCode Nerd Font\", \"Fira Code\", \"Iosevka\", \"SF Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"DejaVu Sans Mono\", monospace",
+    "prose": "\"Inter\", \"Plus Jakarta Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "tabularNums": true,
+    "lineHeight": 1.55,
     "scale": {
       "xs": "0.75rem",
       "sm": "0.85rem",
@@ -105,53 +142,61 @@
     }
   },
   "radii": {
-    "sm": "7px",
-    "md": "9px",
-    "tile": "12px",
-    "lg": "14px",
+    "sm": "6px",
+    "md": "8px",
+    "tile": "10px",
+    "lg": "12px",
     "pill": "999px"
   },
   "tiling": {
     "layoutDefault": "dwindle",
     "gapsInPx": 10,
-    "gapsOutPx": 14,
+    "gapsOutPx": 20,
     "borderSizePx": 2,
     "borderAngleDeg": 45,
-    "roundingPx": 12,
-    "inactiveOpacity": 0.94,
+    "roundingPx": 10,
+    "inactiveOpacity": 1.0,
     "activeOpacity": 1.0,
+    "shadow": {
+      "enabled": true,
+      "range": 4,
+      "renderPower": 3,
+      "color": "rgba(1a1a1aee)"
+    },
     "waybar": {
       "floating": true,
-      "marginTopPx": 10,
-      "marginSidePx": 14,
-      "heightPx": 46,
-      "moduleGapPx": 8,
+      "marginTopPx": 12,
+      "marginSidePx": 20,
+      "heightPx": 40,
+      "moduleGapPx": 6,
       "workspacePillRadiusPx": 999
     },
     "blur": {
       "algorithm": "kawase",
-      "size": 7,
-      "passes": 3,
-      "vibrancy": 0.22,
-      "cssBackdrop": "blur(16px) saturate(145%)"
+      "size": 3,
+      "passes": 1,
+      "vibrancy": 0.1696,
+      "cssBackdrop": "blur(10px) saturate(112%)"
     }
   },
   "surfaces": {
-    "backdropBlurPx": 16,
-    "backdropSaturatePct": 145,
-    "cardPadding": "1.2rem",
-    "cardMarginBottom": "0.95rem"
+    "backdropBlurPx": 10,
+    "backdropSaturatePct": 112,
+    "cardPadding": "1.1rem",
+    "cardMarginBottom": "0.75rem"
   },
   "motion": {
-    "hoverLiftPx": -2,
-    "transitionFastMs": 140,
-    "transitionBaseMs": 190,
-    "tileReflowMs": 260,
-    "hyprCurve": "cubic-bezier(0.05, 0.9, 0.1, 1.05)",
+    "hoverLiftPx": -1,
+    "transitionFastMs": 120,
+    "transitionBaseMs": 180,
+    "tileReflowMs": 240,
+    "hyprCurve": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "quickCurve": "cubic-bezier(0.15, 0, 0.1, 1)",
+    "easeInOutCurve": "cubic-bezier(0.65, 0.05, 0.36, 1)",
     "materialization": {
-      "rule": "No-fog: tiles and spatial objects glide and settle into place with springy deceleration",
-      "durationMs": 550,
-      "easing": "cubic-bezier(0.05, 0.9, 0.1, 1.05)"
+      "rule": "No-fog: tiles and spatial objects glide and settle crisply with easeOutQuint deceleration",
+      "durationMs": 380,
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
     }
   },
   "shaders3D": {

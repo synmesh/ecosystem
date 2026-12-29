@@ -52,6 +52,7 @@ jobs:
               + glob.glob("specs/*.md")
               + glob.glob("docs/**/*.md", recursive=True)
               + glob.glob("themes/*.md")
+              + glob.glob("mockup-studio/*.md")
           ))
           link_re = re.compile(r"\[[^\]]+\]\((?!https?://|mailto:|#)([^)#]+)(?:#[^)]*)?\)")
           missing = []

@@ -1,5 +1,5 @@
 // =============================================================================
-// IntegrumDesignTokens.swift — Auto-Generated from DESIGN_TOKENS.json (v1.1.0)
+// IntegrumDesignTokens.swift — Auto-Generated from DESIGN_TOKENS.json (v1.2.1)
 // Regenerate via: node scripts/sync-design-tokens.mjs
 // Never hardcode ad-hoc hex colors, radii, or easing curves in iOS / watchOS views.
 // =============================================================================
@@ -7,7 +7,7 @@
 import SwiftUI
 
 public enum IntegrumDesignTokens {
-    public static let version = "1.1.0"
+    public static let version = "1.2.1"
 
     public enum Brand {
         public static let cyanDark = Color(red: 0x17 / 255.0, green: 0xe8 / 255.0, blue: 0xe2 / 255.0)
@@ -17,10 +17,12 @@ public enum IntegrumDesignTokens {
     }
 
     public enum DarkTheme {
-        public static let bgHex = "#080711"
-        public static let cardSolidHex = "#161229"
-        public static let textHex = "#f3f1fa"
-        public static let mutedHex = "#a59ec2"
+        public static let bgHex = "#0b0c10"
+        public static let cardSolidHex = "#14161c"
+        public static let surfaceElevatedHex = "#1c1f27"
+        public static let borderInactiveRgba = "rgba(89, 89, 89, 0.45)"
+        public static let textHex = "#f0f2f7"
+        public static let mutedHex = "#8f95a6"
         public static let okHex = "#38e8b0"
         public static let warnHex = "#ffd166"
         public static let errHex = "#ff6b9d"
@@ -32,20 +34,27 @@ public enum IntegrumDesignTokens {
     }
 
     public enum Geometry {
-        public static let tileRadiusPt: CGFloat = 12
+        public static let tileRadiusPt: CGFloat = 10
         public static let gapsInPt: CGFloat = 10
-        public static let gapsOutPt: CGFloat = 14
+        public static let gapsOutPt: CGFloat = 20
         public static let activeBorderWidthPt: CGFloat = 2
         public static let pillRadiusPt: CGFloat = 999
     }
 
+    public enum Typography {
+        /// Arch Hyprland terminal monospace design (prefer JetBrainsMono Nerd Font / JetBrains Mono)
+        public static let preferredFamily = "JetBrainsMono Nerd Font"
+        public static let fallbackFamily = "JetBrains Mono"
+        public static let design: Font.Design = .monospaced
+    }
+
     public enum Motion {
-        public static let fastSec: Double = 0.140
-        public static let baseSec: Double = 0.190
-        public static let materializationSec: Double = 0.550
-        /// Signature springy No-Fog Materialization curve: cubic-bezier(0.05, 0.9, 0.1, 1.05)
-        public static var hyprSpring: Animation {
-            .timingCurve(0.05, 0.9, 0.1, 1.05, duration: materializationSec)
+        public static let fastSec: Double = 0.120
+        public static let baseSec: Double = 0.180
+        public static let materializationSec: Double = 0.380
+        /// Hyprland-default easeOutQuint curve: cubic-bezier(0.23, 1, 0.32, 1)
+        public static var hyprEaseOutQuint: Animation {
+            .timingCurve(0.23, 1, 0.32, 1, duration: materializationSec)
         }
     }
 }

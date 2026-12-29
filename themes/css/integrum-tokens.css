@@ -1,6 +1,6 @@
 /* =============================================================================
  * integrum-tokens.css — Shared CSS Variables & Hyprland Tile Primitives
- * Auto-generated from DESIGN_TOKENS.json (v1.1.0)
+ * Auto-generated from DESIGN_TOKENS.json (v1.2.1)
  * Regenerate via: node scripts/sync-design-tokens.mjs
  * ============================================================================= */
 
@@ -12,45 +12,52 @@
   --pink: #f42eb1;
   --purple: #cc00ff;
   --ink: #07060d;
-  --bg: #080711;
-  --surface: rgba(12, 10, 24, 0.80);
-  --waybar-surface: rgba(10, 8, 21, 0.78);
-  --card: rgba(18, 14, 34, 0.78);
-  --card-active: rgba(22, 18, 42, 0.86);
-  --card-solid: #161229;
-  --border: rgba(154, 134, 224, 0.20);
-  --border-inactive: rgba(154, 134, 224, 0.18);
-  --border-glow: rgba(23, 232, 226, 0.52);
-  --text: #f3f1fa;
-  --muted: #a59ec2;
+  --bg: #0b0c10;
+  --surface: rgba(17, 18, 23, 0.88);
+  --surface-elevated: #1c1f27;
+  --waybar-surface: rgba(14, 15, 20, 0.86);
+  --card: rgba(20, 22, 28, 0.90);
+  --card-active: rgba(24, 26, 34, 0.96);
+  --card-solid: #14161c;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-inactive: rgba(89, 89, 89, 0.45);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --border-glow: rgba(23, 232, 226, 0.55);
+  --text: #f0f2f7;
+  --muted: #8f95a6;
   --accent: #17e8e2;
   --accent-strong: #cc00ff;
   --accent-pink: #f42eb1;
-  --accent-soft: rgba(23, 232, 226, 0.13);
+  --accent-soft: rgba(23, 232, 226, 0.10);
   --accent-text: #07060d;
-  --hover: rgba(154, 134, 224, 0.14);
+  --hover: rgba(255, 255, 255, 0.06);
   --ok: #38e8b0;
   --warn: #ffd166;
   --err: #ff6b9d;
   --grad-brand: linear-gradient(135deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%);
   --grad-bar: linear-gradient(90deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%);
-  --grad-border-active: linear-gradient(45deg, rgba(23, 232, 226, 0.96) 0%, rgba(204, 0, 255, 0.92) 52%, rgba(244, 46, 177, 0.96) 100%);
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --shadow-tile-active: 0 16px 38px rgba(0, 0, 0, 0.50), 0 0 22px rgba(23, 232, 226, 0.16);
+  --grad-border-active: linear-gradient(45deg, rgba(23, 232, 226, 0.93) 0%, rgba(204, 0, 255, 0.88) 52%, rgba(244, 46, 177, 0.93) 100%);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --shadow-tile-active: 0 8px 24px rgba(0, 0, 0, 0.48);
 
-  /* Hyprland Tiling & Motion Geometry */
+  /* Hyprland-Default Tiling & Motion Geometry */
   --tile-gap-in: 10px;
-  --tile-gap-out: 14px;
+  --tile-gap-out: 20px;
   --tile-border-size: 2px;
-  --tile-radius: 12px;
-  --radius-sm: 7px;
-  --radius-md: 9px;
-  --radius-lg: 14px;
+  --tile-radius: 10px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
-  --tile-blur: blur(16px) saturate(145%);
-  --hypr-ease: cubic-bezier(0.05, 0.9, 0.1, 1.05);
-  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tile-blur: blur(10px) saturate(112%);
+  --hypr-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --hypr-quick: cubic-bezier(0.15, 0, 0.1, 1);
+  --font-terminal: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", "Fira Code", "Iosevka", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
+  --font-sans: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", "Fira Code", "Iosevka", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
+  --font-mono: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", "Fira Code", "Iosevka", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
+  --font-prose: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --panel-outline-rest: 0.42;
+  --waybar-outline-rest: 0.65;
 }
 
 :root[data-theme="light"] {
@@ -59,35 +66,37 @@
   --magenta: #d61c96;
   --pink: #d61c96;
   --purple: #9300cc;
-  --ink: #1a1228;
-  --bg: #f6f3fc;
-  --surface: rgba(255, 255, 255, 0.84);
-  --waybar-surface: rgba(255, 255, 255, 0.82);
-  --card: rgba(255, 255, 255, 0.88);
-  --card-active: rgba(255, 255, 255, 0.95);
+  --ink: #14161f;
+  --bg: #f4f5f8;
+  --surface: rgba(255, 255, 255, 0.90);
+  --surface-elevated: #eceef3;
+  --waybar-surface: rgba(255, 255, 255, 0.88);
+  --card: rgba(255, 255, 255, 0.94);
+  --card-active: #ffffff;
   --card-solid: #ffffff;
-  --border: rgba(126, 98, 196, 0.22);
-  --border-inactive: rgba(126, 98, 196, 0.18);
-  --border-glow: rgba(147, 0, 204, 0.46);
-  --text: #1c1429;
-  --muted: #655a7d;
+  --border: rgba(15, 18, 28, 0.10);
+  --border-inactive: rgba(15, 18, 28, 0.14);
+  --border-hover: rgba(15, 18, 28, 0.26);
+  --border-glow: rgba(147, 0, 204, 0.50);
+  --text: #14161f;
+  --muted: #5e6478;
   --accent: #8f00cc;
   --accent-strong: #d61c96;
   --accent-pink: #d61c96;
-  --accent-soft: rgba(143, 0, 204, 0.10);
+  --accent-soft: rgba(143, 0, 204, 0.08);
   --accent-text: #ffffff;
-  --hover: rgba(143, 0, 204, 0.08);
+  --hover: rgba(15, 18, 28, 0.05);
   --ok: #0e8f65;
   --warn: #b36b00;
   --err: #cf235c;
-  --grad-brand: linear-gradient(135deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%);
-  --grad-bar: linear-gradient(90deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%);
-  --grad-border-active: linear-gradient(45deg, rgba(0, 168, 163, 0.94) 0%, rgba(147, 0, 204, 0.90) 52%, rgba(214, 28, 150, 0.94) 100%);
-  --shadow-card: 0 8px 24px rgba(45, 24, 92, 0.08);
-  --shadow-tile-active: 0 12px 28px rgba(45, 24, 92, 0.13), 0 0 18px rgba(147, 0, 204, 0.12);
+  --grad-brand: linear-gradient(135deg, #009c98 0%, #9300cc 55%, #d61c96 100%);
+  --grad-bar: linear-gradient(90deg, #009c98 0%, #9300cc 55%, #d61c96 100%);
+  --grad-border-active: linear-gradient(45deg, rgba(0, 156, 152, 0.92) 0%, rgba(147, 0, 204, 0.88) 52%, rgba(214, 28, 150, 0.92) 100%);
+  --shadow-card: 0 2px 10px rgba(15, 18, 28, 0.06);
+  --shadow-tile-active: 0 6px 20px rgba(15, 18, 28, 0.10);
 }
 
-/* Signature Hyprland Tile Ring (zero interior alpha bleed on frosted glass!) */
+/* Signature Hyprland 2px 45deg Panel Outline (subtle at rest, full on hover/focus/active) */
 :where(.hypr-tile) {
   position: relative;
   background: var(--card);
@@ -97,10 +106,10 @@
   border-radius: var(--tile-radius);
   box-shadow: var(--shadow-card);
   transition:
-    transform 190ms var(--hypr-ease),
-    box-shadow 190ms var(--hypr-ease),
-    background-color 190ms ease,
-    border-color 190ms ease;
+    transform 180ms var(--hypr-ease),
+    box-shadow 180ms var(--hypr-ease),
+    background-color 180ms ease,
+    border-color 120ms ease;
 }
 
 .hypr-tile::after {
@@ -115,9 +124,9 @@
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0;
+  opacity: var(--panel-outline-rest, 0.42);
   pointer-events: none;
-  transition: opacity 190ms var(--hypr-ease);
+  transition: opacity 120ms var(--hypr-quick);
 }
 
 .hypr-tile:hover::after,
@@ -130,4 +139,118 @@
 .hypr-tile.tile-active {
   background: var(--card-active);
   box-shadow: var(--shadow-tile-active);
+}
+
+/* =============================================================================
+ * Zero-Specificity Universal App Defaults (:where() = 0,0,0 specificity)
+ * Every app inherits the polished default theme & adapts automatically when
+ * users rice any token, while app-specific classes can override effortlessly.
+ * ============================================================================= */
+
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(html, body) {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "liga" 1, "calt" 1;
+  line-height: 1.55;
+}
+
+:where(.ig-waybar) {
+  position: relative;
+  background: var(--waybar-surface);
+  backdrop-filter: var(--tile-blur);
+  -webkit-backdrop-filter: var(--tile-blur);
+  border: 1px solid var(--border);
+  border-radius: var(--tile-radius);
+  box-shadow: var(--shadow-card);
+}
+
+:where(.ig-waybar)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: var(--tile-border-size);
+  background: var(--grad-border-active);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--waybar-outline-rest, 0.65);
+  pointer-events: none;
+  transition: opacity 120ms var(--hypr-quick);
+}
+
+:where(.ig-waybar:hover)::after,
+:where(.ig-waybar:focus-within)::after {
+  opacity: 1;
+}
+
+:where(button, .ig-btn) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+:where(button:hover, .ig-btn:hover) {
+  border-color: var(--border-hover);
+  background: var(--hover);
+}
+
+:where(button.is-active, .ig-btn.is-active) {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Single solid-accent primary CTA per view (forbidGradientButtons & forbidNeonOuterGlow) */
+:where(button.primary, .ig-btn-primary) {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+:where(button.primary:hover, .ig-btn-primary:hover) {
+  background: var(--accent);
+  color: var(--accent-text);
+  filter: brightness(1.06);
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  transition: border-color 120ms ease;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus, select:focus, textarea:focus) {
+  outline: none;
+  border-color: var(--accent);
 }

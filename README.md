@@ -4,21 +4,22 @@
 
 One portable self-certifying identity (**`did:synmesh`**), one local-first data store (**the Vault**), one encrypted P2P/mesh transport runtime (**Synmesh**), one modular 3D open metaverse (**Holovia**), and open physical world anchors (**CairnTag**)—working seamlessly across **Desktop, Mobile, Watch, AR, VR, and off-grid handhelds** with **zero corporate servers**.
 
-> **Canonical Host:** [Codeberg (`codeberg.org/synmesh`)](https://codeberg.org/synmesh) · Automated mirrors & cross-platform Windows/macOS/Linux CI run on [GitHub (`github.com/synmesh`)](https://github.com/synmesh). See [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md).
+> **Canonical Host:** [Codeberg (`github.com/synmesh`)](https://github.com/synmesh) · Automated mirrors & cross-platform Windows/macOS/Linux CI run on [GitHub (`github.com/synmesh`)](https://github.com/synmesh). See [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md).
 
 ---
 
-## 1. The 5-Repository Ecosystem (Clone Only What You Need!)
+## 1. The 6-Repository Ecosystem (Clone Only What You Need!)
 
 | Repository | Language / License | What Lives There | Start Here If You Want To... |
 | :--- | :--- | :--- | :--- |
-| **[`ecosystem`](https://codeberg.org/synmesh/ecosystem)** *(this repo)* | Docs, JSON Schema, HTML · `CC-BY-SA-4.0` / `AGPL-3.0-or-later` | Normative [`specs/`](./specs/README.md), [`schemas/`](./schemas/), [`DESIGN_TOKENS.json`](./DESIGN_TOKENS.json), [`themes/`](./themes/), interactive [Architecture Explorer](./docs/architecture-explorer/index.html), domain & vision docs. | Understand the architecture, review protocol specs, customize themes, or plan new features. |
-| **[`core`](https://codeberg.org/synmesh/core)** | Rust (`#![no_std]` + std) · Swift · Kotlin · `AGPL-3.0-or-later` | Shared 8-crate Cargo workspace (`cairntag-core`, `synmesh-*`, `cairntag-edge`, `cairnengine-core`, `cairn-mobile-ffi`) + `mobile/{ios,android}`. | Hack on cryptography, Reticulum/Freenet/`iroh` networking, offline OSM geo, or mobile NFC FFI. |
-| **[`Anamnesis`](https://codeberg.org/synmesh/Anamnesis)** | Rust · Tauri/Svelte · Godot 4 · `AGPL-3.0-or-later` | Shipping `v1.2+` desktop app, browser extension & *Loci* spatial client: FSRS study, UDC library, local AI, *Give Back* flame. | Build the flagship desktop/spatial learning app or submit art, audio, and lore (no Git needed!). |
-| **[`cairntag`](https://codeberg.org/synmesh/cairntag)** | Open Hardware · HTML/JS · `CERN-OHL-S-2.0` / `AGPL-3.0-or-later` | Passive NFC/QR coins, solar `TrailHead`/`BaseCamp` mesh specs, `CairnCompass`/`Explorer` guides, `qr-sheet-studio/`, seed templates. | Build hardware, seed physical `CairnTag` markers, or print weatherproof QR sticker sheets. |
-| **[`holovia-studios`](https://codeberg.org/synmesh/holovia-studios)** | JS/Vite · Three.js · WASM · `AGPL-3.0-or-later` | Clean-room `character-studio/` (parametric VRM 1.0 avatars + hair + patterns) & `flora-studio/` (2,277 Solarpunk flora + VR splines). | Build web/3D character sculpting, botanical shaders, or zero-lock-in world exporters. |
+| **[`ecosystem`](https://github.com/synmesh/ecosystem)** *(this repo)* | Docs, JSON Schema, HTML/JS · `CC-BY-SA-4.0` / `AGPL-3.0-or-later` | Normative [`specs/`](./specs/README.md), [`schemas/`](./schemas/), [`DESIGN_TOKENS.json`](./DESIGN_TOKENS.json), [`themes/`](./themes/), interactive [Architecture Explorer](./docs/architecture-explorer/index.html), domain & vision docs. | Understand the architecture, review protocol specs, or customize themes. |
+| **[`core`](https://github.com/synmesh/core)** | Rust (`#![no_std]` + std) · Swift · Kotlin · `AGPL-3.0-or-later` | Shared 8-crate Cargo workspace (`cairntag-core`, `synmesh-*`, `cairntag-edge`, `cairnengine-core`, `cairn-mobile-ffi`) + `mobile/{ios,android}`. | Hack on cryptography, Reticulum/Freenet/`iroh` networking, offline OSM geo, or mobile NFC FFI. |
+| **[`Anamnesis`](https://github.com/synmesh/Anamnesis)** | Rust · Tauri/Svelte · Godot 4 · `AGPL-3.0-or-later` | Shipping `v1.2+` desktop app, browser extension & *Loci* spatial client: FSRS study, UDC library, local AI, *Give Back* flame. | Build the flagship desktop/spatial learning app or submit art, audio, and lore (no Git needed!). |
+| **[`cairntag`](https://github.com/synmesh/cairntag)** | Open Hardware · HTML/JS · `CERN-OHL-S-2.0` / `AGPL-3.0-or-later` | Passive NFC/QR coins, solar `TrailHead`/`BaseCamp` mesh specs, `CairnCompass`/`Explorer` guides, `qr-sheet-studio/`, seed templates. | Build hardware, seed physical `CairnTag` markers, or print weatherproof QR sticker sheets. |
+| **[`Umbau`](https://github.com/synmesh/Umbau)** | JS/Vite · Three.js · WASM · `AGPL-3.0-or-later` | Flagship unified parametric 3D studio (`character-studio/` VRM 1.0 avatars + hair + patterns, `flora-studio/` 2,277 Solarpunk flora + VR splines, future architecture/world/physics). | Build parametric 3D creation, shaders, rigging, botanical/world tools, or zero-lock-in exporters. |
+| **[`Stramin`](https://github.com/synmesh/Stramin)** | HTML/JS · Zero-Dep Single-File Build · `AGPL-3.0-or-later` | Flagship open design studio (logos, UI/UX flows, responsive websites & print) with per-element progressive depth, Freenet `.html` & Reticulum `.mu` compilers. | Design logos, app screens, or offline-first decentralized websites (`dist/index.html`). |
 
-*(Want all 5 repos cloned side-by-side in one folder? Run `./scripts/bootstrap-workspace.sh`.)*
+*(Want all 6 repos cloned side-by-side in one folder? Run `./scripts/bootstrap-workspace.sh`.)*
 
 ---
 
@@ -47,6 +48,7 @@ flowchart LR
         ANAM["Anamnesis — FSRS Study, UDC Library & Open Tool Polish"]
         CAIRN_E["CairnEngine — Composable GPS Game Toolkit & Cartridges"]
         CAIRN_T["CairnTag — Passive NFC/QR Coins, Solar Mesh & Handhelds"]
+        STRAMIN["Stramin — Logos, UI/UX Mockups, Sites & Print Studio"]
     end
 
     VAULT --> SYNMESH
@@ -56,6 +58,7 @@ flowchart LR
     CAIRN_T <--> SYNMESH
     CAIRN_T <--> CAIRN_E
     CAIRN_T <--> ANAM
+    SYNMESH <--> STRAMIN
     HOLOVIA <-->|"Party Portals (synmesh://)"| CAIRN_E
     HOLOVIA <-->|"Reading Nook"| ANAM
 ```
@@ -73,6 +76,7 @@ ecosystem/
 ├── LICENSE · APP_STORE_ADDITIONAL_PERMISSION.md
 ├── DESIGN_TOKENS.json · DESIGN_SYSTEM.md  ← Single source of truth for visuals across all apps
 ├── themes/                                ← Generated CSS, Hyprland, Waybar, SwiftUI & Compose tokens
+├── mockup-studio/                         ← Pointer/redirect to flagship sibling repo `Stramin`
 ├── schemas/                               ← Draft 2020-12 JSON Schemas (machine-checkable contracts)
 ├── specs/                                 ← Normative Core Protocol v1.0 (01–05, Portals, SDK Guide)
 ├── docs/
@@ -82,7 +86,7 @@ ecosystem/
 └── scripts/
     ├── sync-design-tokens.mjs             ← Regenerates themes/ + Explorer telemetry
     ├── sync-architecture-explorer.mjs     ← Live crate/snippet scanner (--install-hook)
-    ├── bootstrap-workspace.sh             ← Clones all 5 sibling repos in one command
+    ├── bootstrap-workspace.sh             ← Clones all 6 sibling repos in one command
     └── switch-anamnesis-deps.mjs          ← Toggles Anamnesis core deps (local path ↔ Codeberg tag)
 ```
 
@@ -91,19 +95,19 @@ ecosystem/
 ## 4. Pick Your Lane (Where to Start in 5 Minutes)
 
 ### 🎮 A. Plug a Game or App into Portals, Avatars & the Vault
-* Read **[THIRD_PARTY_SDK_GUIDE.md](./specs/THIRD_PARTY_SDK_GUIDE.md)**, **[PORTAL_AND_HANDOFF_SPEC.md](./specs/PORTAL_AND_HANDOFF_SPEC.md)**, **[WORLD_STUDIO_SPEC.md](./docs/domains/WORLD_STUDIO_SPEC.md)**, and the studio specs in **[holovia-studios](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/)**.
+* Read **[THIRD_PARTY_SDK_GUIDE.md](./specs/THIRD_PARTY_SDK_GUIDE.md)**, **[PORTAL_AND_HANDOFF_SPEC.md](./specs/PORTAL_AND_HANDOFF_SPEC.md)**, **[WORLD_STUDIO_SPEC.md](./docs/domains/WORLD_STUDIO_SPEC.md)**, and the studio specs in **[Umbau](https://github.com/synmesh/Umbau/tree/main/docs/)**.
 * Validate your manifest, tickets, world scenes, and flora recipes against [`schemas/app-manifest.schema.json`](./schemas/app-manifest.schema.json), [`schemas/portal-ticket.schema.json`](./schemas/portal-ticket.schema.json), [`schemas/world-scene.schema.json`](./schemas/world-scene.schema.json), and [`schemas/flora-recipe.schema.json`](./schemas/flora-recipe.schema.json).
 * Drop [`ECOSYSTEM_AGENT_CONTEXT.md`](./docs/domains/ECOSYSTEM_AGENT_CONTEXT.md) and [`DESIGN_TOKENS.json`](./DESIGN_TOKENS.json) into your repo so everything shares one design language and zero-login UX.
 
 ### 🔐 B. Hack on Rust P2P Networking, Cryptography & `Synmesh`
-* Clone **[`synmesh/core`](https://codeberg.org/synmesh/core)** and start at **[specs/README.md](./specs/README.md)**:
+* Clone **[`synmesh/core`](https://github.com/synmesh/core)** and start at **[specs/README.md](./specs/README.md)**:
   1. **[01 — Zero-Server Identity, Device Delegation & Lockout Prevention](./specs/01-identity-recovery-and-keys.md)**
   2. **[02 — Standalone Synmesh Runtime & Capability Security](./specs/02-standalone-synmesh-and-ipc.md)**
   3. **[03 — Vault CRDT Merge Semantics & Anti-Abuse](./specs/03-vault-sync-and-anti-abuse.md)**
 
 ### 🧭 C. Build Open Hardware, RISC-V Systems, Mesh Nodes, or Place `CairnTag` Markers
 * Read **[HARDWARE_ROADMAP_AND_OPENNESS.md](./docs/domains/HARDWARE_ROADMAP_AND_OPENNESS.md)** for the 9-rung RISC-V hardware suite.
-* Clone **[`synmesh/cairntag`](https://codeberg.org/synmesh/cairntag)** for `FIXED_TIERS_SPEC.md`, `HANDHELD_DEVICES_SPEC.md`, `EXPLORER_GEN1_BUILD_GUIDE.md`, and `qr-sheet-studio/`.
+* Clone **[`synmesh/cairntag`](https://github.com/synmesh/cairntag)** for `FIXED_TIERS_SPEC.md`, `HANDHELD_DEVICES_SPEC.md`, `EXPLORER_GEN1_BUILD_GUIDE.md`, and `qr-sheet-studio/`.
 * Read **[04 — CairnTag NFC Security & Offline Keys](./specs/04-cairntag-nfc-security.md)** and **[05 — Waypoints, ID Preflight & Web Handoff](./specs/05-waypoints-and-web-handoff.md)**.
 
 ### 🌐 D. Build `Holovia` (Modular Metaverse) & Unified Activity Profiles

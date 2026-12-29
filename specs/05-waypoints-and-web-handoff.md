@@ -2,7 +2,7 @@
 
 > **Core Architecture ("Decentralized-First, Graceful Internet Fallback"):**
 > * **Sovereign Data From Day 1:** Every waypoint's canonical ecosystem identity is a **128-bit (`16-byte`) Reticulum-compatible cryptographic hash** (`waypointHash`) paired with a signed `WaypointManifest`. Because payloads are self-certifying (`Ed25519`-signed), they are 100% transport-agnostic—working identically over **Reticulum**, **Freenet**, **`iroh` P2P**, or **HTTPS fallback** with zero data migration as the mesh grows from a single founder seed node on Day 1 to full community mesh coverage over time.
-> * **`cairntag.org/<id>` Delivers Real `< 10s` Magic (Not an App-Download Wall):** For a stranger tapping or scanning a `CairnTag` without an app installed, `cairntag.org/<id>` is the **initial magic hook** and **universal fallback**—rendering the live Spot Card, 5-locale UI, and 1-tap `Log visit` / `Still here` / `Claim stamp` reward in `< 10 seconds` with zero account wall (per [`../CairnTag/LAUNCH_CARD_AND_SEEDING.md`](https://codeberg.org/synmesh/cairntag/src/branch/main/LAUNCH_CARD_AND_SEEDING.md)).
+> * **`cairntag.org/<id>` Delivers Real `< 10s` Magic (Not an App-Download Wall):** For a stranger tapping or scanning a `CairnTag` without an app installed, `cairntag.org/<id>` is the **initial magic hook** and **universal fallback**—rendering the live Spot Card, 5-locale UI, and 1-tap `Log visit` / `Still here` / `Claim stamp` reward in `< 10 seconds` with zero account wall (per [`../CairnTag/LAUNCH_CARD_AND_SEEDING.md`](https://github.com/synmesh/cairntag/blob/main/LAUNCH_CARD_AND_SEEDING.md)).
 
 ---
 

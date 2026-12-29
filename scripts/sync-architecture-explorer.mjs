@@ -29,6 +29,12 @@ const CORE_DIR = process.env.SYNMESH_CORE_DIR
 const ANAMNESIS_DIR = process.env.ANAMNESIS_DIR
   ? path.resolve(process.env.ANAMNESIS_DIR)
   : path.resolve(ROOT, '..', 'Anamnesis');
+const STRAMIN_DIR = process.env.STRAMIN_DIR
+  ? path.resolve(process.env.STRAMIN_DIR)
+  : path.resolve(ROOT, '..', 'Stramin');
+const UMBAU_DIR = process.env.UMBAU_DIR
+  ? path.resolve(process.env.UMBAU_DIR)
+  : path.resolve(ROOT, '..', 'Umbau');
 
 function resolveWorkspacePath(relPath) {
   if (relPath.startsWith('crates/') || relPath.startsWith('mobile/')) {
@@ -36,6 +42,12 @@ function resolveWorkspacePath(relPath) {
   }
   if (relPath.startsWith('Anamnesis/')) {
     return path.join(ANAMNESIS_DIR, relPath.slice('Anamnesis/'.length));
+  }
+  if (relPath.startsWith('Stramin/')) {
+    return path.join(STRAMIN_DIR, relPath.slice('Stramin/'.length));
+  }
+  if (relPath.startsWith('Umbau/')) {
+    return path.join(UMBAU_DIR, relPath.slice('Umbau/'.length));
   }
   return path.join(ROOT, relPath);
 }
@@ -280,12 +292,45 @@ const SNIPPET_SPECS = {
       '// [PLAIN ENGLISH] Parametric-first buildings/props/signs (files only when non-parametric!),\n' +
       '// procedural KinematicDoorPortal mechanics (walkable interiors or latched voids) & 4-tier priors!',
   },
+  'svc-tok-stud': {
+    relPath: 'scripts/sync-design-tokens.mjs',
+    anchor: 'const brand = tokens.palette.brand;',
+    maxLines: 14,
+    headerComment:
+      '// [PLAIN ENGLISH] Single-source DESIGN_TOKENS.json compiler generating CSS, Hyprland,\n' +
+      '// Waybar, SwiftUI, Compose, Stramin tokens & Architecture Explorer live telemetry!',
+  },
+  'app-stramin': {
+    relPath: 'Stramin/src/core/engine.js',
+    anchor: 'function auditMockupBoard(doc, opts)',
+    maxLines: 16,
+    headerComment:
+      '// [PLAIN ENGLISH] Flagship Stramin studio (logos, vector, UI/UX, sites & print) with Layer-1\n' +
+      '// depth, Booleans, Synmesh LLM syn.i18n.v1 translation, Kanban links & Freenet/Reticulum export!',
+  },
+  'app-umbau': {
+    relPath: 'Umbau/flora-studio/src/index.js',
+    anchor: "export { simulateGrowth } from './growth.js'",
+    maxLines: 14,
+    headerComment:
+      '// [PLAIN ENGLISH] Flagship Umbau parametric 3D studio (Characters, Flora, Worlds & Architecture)\n' +
+      '// with Layer-1 drag-and-drop simplicity and per-element progressive physical/material depth!',
+  },
+  'app-workspace': {
+    relPath: 'schemas/project-workspace.schema.json',
+    anchor: '"rollupPolicy": {',
+    maxLines: 14,
+    headerComment:
+      '// [PLAIN ENGLISH] Org/Department-owned Loro CRDT workspace bundle (Action Sheet <-> Board <->\n' +
+      '// Timeline) with dynamic parent rollups & deterministic critical-path math (no AI summaries).',
+  },
 };
 
 // Planned crate/module watch paths: auto-flips node status from "next" -> "built" on disk arrival!
 const AUTO_BUILT_WATCHERS = {
   'svc-llm': ['crates/synmesh-llm', 'crates/synmesh-translate'],
   'app-holovia': ['crates/holovia-core', 'holovia/src'],
+  'app-workspace': ['crates/synmesh-workspace', 'workspace-hub/src'],
   'app-navigator': ['crates/cairn-router', 'crates/cairnengine-router'],
   'app-mimesis-w3d': ['crates/cairn-world3d', 'crates/mimesis-core'],
 };
@@ -369,7 +414,12 @@ export function syncArchitectureExplorer({ silent = false } = {}) {
   };
 
   let snippetFailures = 0;
+  let snippetChecked = 0;
   for (const [nodeId, spec] of Object.entries(SNIPPET_SPECS)) {
+    if (spec.relPath.startsWith('Stramin/') && !fs.existsSync(resolveWorkspacePath(spec.relPath))) {
+      continue;
+    }
+    snippetChecked++;
     const res = extractSnippet(spec);
     if (!res.ok) {
       snippetFailures++;
@@ -436,7 +486,7 @@ export function syncArchitectureExplorer({ silent = false } = {}) {
 
   if (!silent) {
     console.log(
-      `  ✓ docs/architecture-explorer/index.html (live telemetry: ${members.length} crates · ${rootRs} .rs · ${rootLoc.toLocaleString('en-US')} LOC · ${rootTests} root #[test] · ${anamnesisInfo?.testFnCount || 0} Anamnesis #[test] · ${Object.keys(SNIPPET_SPECS).length - snippetFailures}/${Object.keys(SNIPPET_SPECS).length} live snippets)`
+      `  ✓ docs/architecture-explorer/index.html (live telemetry: ${members.length} crates · ${rootRs} .rs · ${rootLoc.toLocaleString('en-US')} LOC · ${rootTests} root #[test] · ${anamnesisInfo?.testFnCount || 0} Anamnesis #[test] · ${snippetChecked - snippetFailures}/${snippetChecked} live snippets)`
     );
   }
   if (snippetFailures > 0) {

@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/org-keylog-entry.schema.json",
+  "title": "Synmesh Organization Identity KeyLog Entry",
+  "description": "Append-only, hash-chained, JCS-canonicalized multi-steward Ed25519 organization lifecycle entry in state/org-keylog.jsonl.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "seq",
+    "op",
+    "orgDid",
+    "timestamp",
+    "coSignatures"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonically increasing sequence number (0 for org_genesis)."
+    },
+    "prevHash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hex digest of the JCS-canonicalized previous entry (null only when seq == 0)."
+    },
+    "op": {
+      "type": "string",
+      "enum": [
+        "org_genesis",
+        "update_stewards",
+        "delegate_department",
+        "revoke_department",
+        "bind_seedbank",
+        "revoke_seedbank"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "org"
+    },
+    "orgDid": {
+      "type": "string",
+      "pattern": "^did:synmesh:[1-9A-HJ-NP-Za-km-z]{20,64}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Human-readable organization name (set at org_genesis)."
+    },
+    "handle": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,47}$",
+      "description": "Optional short human handle (e.g., atu1005, integrum)."
+    },
+    "orgEncryptionKey": {
+      "type": "string",
+      "description": "Optional base64url X25519 public key for org-wide sealed intake."
+    },
+    "onboardingPrompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "default": "What should people call you?",
+      "description": "Optional leader-customized display-name prompt shown to brand-new members with no Vault profile yet."
+    },
+    "holoviaSpace": {
+      "type": "object",
+      "properties": {
+        "worldTemplateId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "spatialCallBridge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enables the unified Holovia 2D<->3D video/spatial call bridge so VR/AR, desktop, and mobile members share the same meeting space."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Full-featured 3D Holovia spatial space configuration shared by every unified Neighborhood/Org."
+    },
+    "threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Minimum distinct active steward signatures required for high-trust org mutations (k-of-n)."
+    },
+    "stewards": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^did:synmesh:[1-9A-HJ-NP-Za-km-z]{20,64}$"
+      },
+      "description": "Active steward member DIDs (present on org_genesis and update_stewards)."
+    },
+    "department": {
+      "type": "object",
+      "required": ["deptId", "name", "leads", "mlsGroupId", "scopes"],
+      "properties": {
+        "deptId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "parentDeptId": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "leads": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^did:synmesh:[1-9A-HJ-NP-Za-km-z]{20,64}$"
+          }
+        },
+        "mlsGroupId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "Compartmented RFC 9420 MLS encryption group identifier for this department."
+        },
+        "intakePublicKey": {
+          "type": ["string", "null"],
+          "description": "Optional base64url X25519 public key for sealed syn.form.v1 petitions/RSVPs."
+        },
+        "browserPreview": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, DepartmentInvite links open a lightweight read/claim browser preview before requiring native app install (continuity handoff). Keep false for sensitive committees requiring full native MLS E2EE prior to viewing content."
+        },
+        "scopes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "members.invite",
+              "workspace.manage",
+              "site.publish",
+              "form.intake",
+              "emoji.publish",
+              "asset.sign",
+              "comm.moderate"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "revokedDeptId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "seedbank": {
+      "type": "object",
+      "required": ["peerId", "label", "storageQuotaMb"],
+      "properties": {
+        "peerId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "irohNodeId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "storageQuotaMb": {
+          "type": "integer",
+          "minimum": 64
+        }
+      },
+      "additionalProperties": false
+    },
+    "revokedSeedbankPeerId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "coSignatures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["signerDid", "signerDeviceId", "signerKey", "signature"],
+        "properties": {
+          "signerDid": {
+            "type": "string",
+            "pattern": "^did:synmesh:[1-9A-HJ-NP-Za-km-z]{20,64}$"
+          },
+          "signerDeviceId": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 64
+          },
+          "signerKey": {
+            "type": "string",
+            "description": "Base64url Ed25519 device public key from signerDid's personal keylog.jsonl."
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64url Ed25519 signature over 'synmesh-sig-v1:' + JCS(entry without coSignatures)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

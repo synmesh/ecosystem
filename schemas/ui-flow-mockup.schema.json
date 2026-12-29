@@ -1,0 +1,573 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/ui-flow-mockup.schema.json",
+  "title": "Integrum UI & UX Flow Mockup Board",
+  "description": "Local-first, human-authored multi-surface UI layout, composable/freeform block definitions, and UX flow specification emitted by Integrum Mockup Studio (Open Canva Slice v2) for unambiguous human-to-code handoff under AGENTS.md Rule #1.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "targetRepo",
+    "theme",
+    "humanApproval",
+    "frames",
+    "flows"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "targetRepo": {
+      "type": "string",
+      "enum": [
+        "core/mobile",
+        "Anamnesis",
+        "cairntag",
+        "Umbau",
+        "ecosystem",
+        "third-party"
+      ]
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["dark", "light"]
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "humanApproval": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["draft", "approved"]
+        },
+        "approvedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "approvedAt": {
+          "type": "string"
+        },
+        "designNotes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "additionalProperties": false
+    },
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "panX": { "type": "number" },
+        "panY": { "type": "number" },
+        "zoom": { "type": "number", "minimum": 0.2, "maximum": 2.5 },
+        "showGrid": { "type": "boolean" },
+        "showColGrid": { "type": "boolean" },
+        "showArSafeZones": { "type": "boolean" },
+        "showFlowArrows": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "siteStyles": {
+      "type": "object",
+      "properties": {
+        "fontPairing": {
+          "type": "string",
+          "enum": ["terminal", "modern_geo", "editorial", "humanist", "grotesk_mono"]
+        },
+        "typeScale": {
+          "type": "string",
+          "enum": ["compact", "balanced", "editorial"]
+        },
+        "sectionGapPx": { "type": "number", "minimum": 0, "maximum": 48 },
+        "contentMaxWidthPx": { "type": "number", "minimum": 640, "maximum": 1440 }
+      },
+      "additionalProperties": false
+    },
+    "customStencils": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/customStencilDef" }
+    },
+    "customRowElements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/customRowElementDef" }
+    },
+    "masterBlocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/masterBlockDef" }
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/boardAsset" }
+    },
+    "collections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/contentCollection" }
+    },
+    "brandPalette": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 32 }
+    },
+    "defaultLocale": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "synmeshLinks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/synmeshLink" }
+    },
+    "customCss": {
+      "type": "string",
+      "maxLength": 32000
+    },
+    "frames": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/surfaceFrame" }
+    },
+    "flows": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/flowEdge" }
+    },
+    "sketches": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sketchStroke" }
+    }
+  },
+  "$defs": {
+    "boardAsset": {
+      "type": "object",
+      "required": ["id", "name", "kind", "mime", "dataUrl"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "kind": { "type": "string", "enum": ["svg", "raster"] },
+        "mime": { "type": "string", "maxLength": 80 },
+        "dataUrl": { "type": "string" },
+        "width": { "type": "number", "minimum": 1 },
+        "height": { "type": "number", "minimum": 1 },
+        "category": { "type": "string", "enum": ["logo", "icon", "photo", "graphic"] },
+        "vectorDoc": { "type": "object" },
+        "synmeshLinks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/synmeshLink" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "synmeshLink": {
+      "type": "object",
+      "required": ["id", "targetApp", "refUri", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetApp": {
+          "type": "string",
+          "enum": ["kanban", "anamnesis", "cairntag", "holovia", "stramin", "custom"]
+        },
+        "refUri": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "review", "done", "linked"]
+        },
+        "notes": { "type": "string", "maxLength": 1000 }
+      },
+      "additionalProperties": false
+    },
+    "pageVariant": {
+      "type": "object",
+      "required": ["id", "name", "width", "height"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "width": { "type": "number", "minimum": 180, "maximum": 1920 },
+        "height": { "type": "number", "minimum": 180, "maximum": 6400 },
+        "themeMode": { "type": "string", "enum": ["inherit", "dark", "light"] },
+        "locale": { "type": "string", "maxLength": 24 },
+        "rootTile": { "$ref": "#/$defs/tileNode" }
+      },
+      "additionalProperties": false
+    },
+    "collectionItem": {
+      "type": "object",
+      "required": ["id", "title", "slug"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "date": { "type": "string", "maxLength": 40 },
+        "tag": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "body": { "type": "string", "maxLength": 16000 },
+        "assetId": { "type": "string", "maxLength": 120 }
+      },
+      "additionalProperties": false
+    },
+    "contentCollection": {
+      "type": "object",
+      "required": ["id", "name", "slug", "items"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "itemLabel": { "type": "string", "maxLength": 60 },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/collectionItem" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "splitColumn": {
+      "type": "object",
+      "required": ["id", "weight", "part"],
+      "properties": {
+        "id": { "type": "string" },
+        "weight": { "type": "number", "minimum": 0.1, "maximum": 10 },
+        "part": { "$ref": "#/$defs/blockPart" }
+      },
+      "additionalProperties": false
+    },
+    "blockPart": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "heading",
+            "text",
+            "button",
+            "row_buttons",
+            "input",
+            "toggle",
+            "slider",
+            "pills",
+            "metric",
+            "list_item",
+            "media_box",
+            "divider",
+            "split_row",
+            "image",
+            "nav_bar",
+            "rich_text",
+            "accordion",
+            "gallery",
+            "form_block",
+            "collection_grid"
+          ]
+        },
+        "text": { "type": "string" },
+        "badge": { "type": "string" },
+        "meta": { "type": "string" },
+        "placeholder": { "type": "string" },
+        "style": { "type": "string", "enum": ["primary", "secondary", "ghost"] },
+        "checked": { "type": "boolean" },
+        "autoPages": { "type": "boolean" },
+        "valuePct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "items": { "type": "array", "items": { "type": "string" } },
+        "activeIndex": { "type": "integer", "minimum": 0 },
+        "height": { "type": "number", "minimum": 24, "maximum": 360 },
+        "assetId": { "type": "string" },
+        "assetIds": { "type": "array", "items": { "type": "string" } },
+        "galleryLayout": { "type": "string", "enum": ["grid", "masonry", "strip"] },
+        "galleryCols": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "focalX": { "type": "number", "minimum": 0, "maximum": 100 },
+        "focalY": { "type": "number", "minimum": 0, "maximum": 100 },
+        "formTransport": { "type": "string", "enum": ["lxmf", "freenet", "local_vault"] },
+        "formTarget": { "type": "string", "maxLength": 240 },
+        "collectionId": { "type": "string", "maxLength": 120 },
+        "collectionCols": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "hideOnMobile": { "type": "boolean" },
+        "hideOnDesktop": { "type": "boolean" },
+        "stackOnMobile": { "type": "boolean" },
+        "fit": { "type": "string", "enum": ["contain", "cover"] },
+        "radiusPx": { "type": "number", "minimum": 0, "maximum": 120 },
+        "customCss": { "type": "string", "maxLength": 4000 },
+        "pinRole": { "type": "string", "enum": ["body", "header", "footer"] },
+        "align": { "type": "string", "enum": ["left", "center", "right", "stretch"] },
+        "size": { "type": "string", "enum": ["xs", "sm", "md", "lg"] },
+        "surface": {
+          "type": "string",
+          "enum": ["auto", "plain", "card", "elevated", "pill", "dashed"]
+        },
+        "accent": { "type": "string" },
+        "pad": { "type": "string", "enum": ["compact", "normal", "roomy"] },
+        "gapPx": { "type": "number", "minimum": 0, "maximum": 32 },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/splitColumn" }
+        },
+        "microSketches": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sketchStroke" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "customRowElementDef": {
+      "type": "object",
+      "required": ["key", "label", "templatePart"],
+      "properties": {
+        "key": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "glyph": { "type": "string" },
+        "templatePart": { "$ref": "#/$defs/blockPart" }
+      },
+      "additionalProperties": false
+    },
+    "masterBlockDef": {
+      "type": "object",
+      "required": ["id", "label", "templateBlock"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "autoApplyNewScreens": { "type": "boolean" },
+        "templateBlock": { "$ref": "#/$defs/stencilBlock" }
+      },
+      "additionalProperties": false
+    },
+    "freeformItem": {
+      "type": "object",
+      "required": ["id", "kind", "x", "y", "w", "h"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["box", "button", "pill", "text", "input", "circle", "image"]
+        },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "minimum": 12 },
+        "h": { "type": "number", "minimum": 12 },
+        "text": { "type": "string" },
+        "accent": { "type": "string" },
+        "assetId": { "type": "string" },
+        "fit": { "type": "string", "enum": ["contain", "cover"] }
+      },
+      "additionalProperties": false
+    },
+    "stencilBlock": {
+      "type": "object",
+      "required": ["id", "stencil", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "stencil": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badge": { "type": "string" },
+        "actionLabel": { "type": "string" },
+        "variant": {
+          "type": "string",
+          "enum": ["brand", "cyan", "purple", "magenta", "ok", "warn", "err", "muted"]
+        },
+        "slotKey": { "type": "string" },
+        "screenPin": {
+          "type": "string",
+          "enum": [
+            "none",
+            "header",
+            "footer",
+            "toolbar_left",
+            "toolbar_right",
+            "float_top_center",
+            "float_bottom_center",
+            "float_top_left",
+            "float_top_right",
+            "float_bottom_left",
+            "float_bottom_right"
+          ]
+        },
+        "locked": { "type": "boolean" },
+        "pinSpanPx": { "type": "number", "minimum": 40, "maximum": 960 },
+        "masterId": { "type": "string", "maxLength": 120 },
+        "hideOnMobile": { "type": "boolean" },
+        "hideOnDesktop": { "type": "boolean" },
+        "customCss": { "type": "string", "maxLength": 4000 },
+        "freeformHeight": { "type": "number", "minimum": 0, "maximum": 600 },
+        "parts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/blockPart" }
+        },
+        "freeformItems": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/freeformItem" }
+        },
+        "synmeshLinks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/synmeshLink" }
+        },
+        "blockSketches": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sketchStroke" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "customStencilDef": {
+      "type": "object",
+      "required": ["key", "label", "category", "templateBlock"],
+      "properties": {
+        "key": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string" },
+        "glyph": { "type": "string" },
+        "templateBlock": { "$ref": "#/$defs/stencilBlock" }
+      },
+      "additionalProperties": false
+    },
+    "tileNode": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "type": "string", "enum": ["leaf", "split"] },
+        "title": { "type": "string" },
+        "activeGlow": { "type": "boolean" },
+        "floating": { "type": "boolean" },
+        "sectionTheme": {
+          "type": "string",
+          "enum": ["default", "light", "soft", "dark", "accent", "bold"]
+        },
+        "bgAssetId": { "type": "string" },
+        "bgOverlayOpacity": { "type": "number", "minimum": 0, "maximum": 0.95 },
+        "padY": {
+          "type": "string",
+          "enum": ["compact", "normal", "roomy", "hero"]
+        },
+        "maxWidthPx": { "type": "number", "minimum": 0, "maximum": 1440 },
+        "minHeightPx": { "type": "number", "minimum": 0, "maximum": 1200 },
+        "blocks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stencilBlock" }
+        },
+        "direction": { "type": "string", "enum": ["row", "col"] },
+        "ratio": { "type": "number", "minimum": 0.15, "maximum": 0.85 },
+        "children": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/tileNode" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "surfaceFrame": {
+      "type": "object",
+      "required": ["id", "title", "surface", "x", "y", "width", "height", "rootTile"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "surface": {
+          "type": "string",
+          "enum": [
+            "mobile",
+            "desktop",
+            "watch",
+            "ar",
+            "vr",
+            "cairntag_web",
+            "cairn_explorer",
+            "cairn_compass"
+          ]
+        },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number", "minimum": 180, "maximum": 1920 },
+        "height": { "type": "number", "minimum": 180, "maximum": 6400 },
+        "notes": { "type": "string" },
+        "entryScreen": { "type": "boolean" },
+        "activeVariantId": { "type": "string", "maxLength": 120 },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pageVariant" }
+        },
+        "synmeshLinks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/synmeshLink" }
+        },
+        "rootTile": { "$ref": "#/$defs/tileNode" }
+      },
+      "additionalProperties": false
+    },
+    "flowEdge": {
+      "type": "object",
+      "required": ["id", "fromFrameId", "toFrameId", "trigger", "transportRung", "label"],
+      "properties": {
+        "id": { "type": "string" },
+        "fromFrameId": { "type": "string" },
+        "fromBlockId": { "type": ["string", "null"] },
+        "toFrameId": { "type": "string" },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "tap",
+            "nfc_0xc2",
+            "qr_scan",
+            "portal_ticket",
+            "localsend_lan",
+            "rns_lxmf",
+            "freenet_iroh",
+            "offline_fallback",
+            "auto_fix",
+            "rest_72h"
+          ]
+        },
+        "transportRung": {
+          "type": "string",
+          "enum": [
+            "local_vault",
+            "rns_lxmf",
+            "freenet_iroh",
+            "https_fallback",
+            "localsend_lan"
+          ]
+        },
+        "label": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "sketchStroke": {
+      "type": "object",
+      "required": ["id", "points"],
+      "properties": {
+        "id": { "type": "string" },
+        "frameId": { "type": ["string", "null"] },
+        "color": { "type": "string" },
+        "width": { "type": "number", "minimum": 1, "maximum": 12 },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

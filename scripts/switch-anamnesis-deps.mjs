@@ -2,7 +2,7 @@
 /**
  * switch-anamnesis-deps.mjs — Toggle Anamnesis/core/Cargo.toml between:
  *   --local                 Sibling workspace paths (`../../core/crates/...`)
- *   --remote --tag <vX.Y.Z> Pinned Codeberg Git tag (`https://codeberg.org/synmesh/core.git`)
+ *   --remote --tag <vX.Y.Z> Pinned GitHub Git tag (`https://github.com/synmesh/core.git`)
  *
  * Usage:
  *   node scripts/switch-anamnesis-deps.mjs --remote --tag v0.1.0
@@ -24,7 +24,7 @@ const args = process.argv.slice(2);
 const mode = args.includes('--remote') ? 'remote' : args.includes('--local') ? 'local' : null;
 const tagIdx = args.indexOf('--tag');
 const tag = tagIdx !== -1 ? args[tagIdx + 1] : null;
-const repoUrl = 'https://codeberg.org/synmesh/core.git';
+const repoUrl = 'https://github.com/synmesh/core.git';
 
 if (!mode || (mode === 'remote' && !tag)) {
   console.error('Usage:');

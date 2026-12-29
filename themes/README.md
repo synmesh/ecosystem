@@ -10,9 +10,9 @@ node scripts/sync-design-tokens.mjs
 
 | Target | Path | Purpose |
 | :--- | :--- | :--- |
-| **Hyprland Compositor Preset** | [`hyprland/integrum.conf`](./hyprland/integrum.conf) | `14px` outer / `10px` inner gaps, `12px` rounding, `2px` `45°` luminous `#17e8e2 → #cc00ff → #f42eb1` active tile border, 3-pass Kawase blur, normie-friendly mouse border grab area, and springy `integrumSpring` bezier curves. |
-| **Floating Waybar Island** | [`waybar/config.jsonc`](./waybar/config.jsonc) · [`waybar/style.css`](./waybar/style.css) | Detached top pill bar with workspace pills, active window readout, clock, and system telemetry pills. |
-| **Web / Tauri / Studio CSS** | [`css/integrum-tokens.css`](./css/integrum-tokens.css) | Shared CSS variables and `.hypr-tile` frosted-glass + mask-composite 45° gradient border primitive. |
+| **Hyprland Compositor Preset** | [`hyprland/integrum.conf`](./hyprland/integrum.conf) | `20px` outer / `10px` inner gaps, `10px` rounding, `2px` `45°` `#17e8e2 → #cc00ff → #f42eb1` active tile border (inactive: `rgba(595959aa)`), 1-pass blur (`size = 3`), tight dark shadows (`range = 4`), normie-friendly mouse border grab area, and default `easeOutQuint` / `quick` bezier curves. |
+| **Floating Waybar Island** | [`waybar/config.jsonc`](./waybar/config.jsonc) · [`waybar/style.css`](./waybar/style.css) | Zero-emoji Arch Hyprland terminal bar (`>_ integrum`, `VOL`, `NET`, `ETH`, `MESH`, `BAT`) in monospace with a crisp cyan outline and monochrome status pills. |
+| **Web / Tauri / Studio CSS** | [`css/integrum-tokens.css`](./css/integrum-tokens.css) | Shared CSS variables with Arch Hyprland terminal monospace (`--font-terminal` / `--font-sans` / `--font-mono`), opt-in `--font-prose`, and `.hypr-tile` colorful `2px` `45°` panel outlines (`0.42` rest → `1.0` hover/focus/active). |
 
 ## Quick Live Test on Linux / Hyprland
 

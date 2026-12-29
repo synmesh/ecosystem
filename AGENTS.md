@@ -1,6 +1,6 @@
 # Coding Agent Context & Non-Negotiable Ecosystem Rules (`AGENTS.md`)
 
-> Read this file **first** in every coding or architecture session. Also read [`ECOSYSTEM_MAP.md`](./ECOSYSTEM_MAP.md), [`docs/architecture-explorer/index.html`](./docs/architecture-explorer/index.html) (central human-developer orienting source of truth), [`Anamnesis/VISION.md`](https://codeberg.org/synmesh/Anamnesis/src/branch/main/VISION.md), [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md), [`DESIGN_TOKENS.json`](./DESIGN_TOKENS.json), [`specs/README.md`](./specs/README.md), and [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md).
+> Read this file **first** in every coding or architecture session. Also read [`ECOSYSTEM_MAP.md`](./ECOSYSTEM_MAP.md), [`docs/architecture-explorer/index.html`](./docs/architecture-explorer/index.html) (central human-developer orienting source of truth), [`Anamnesis/VISION.md`](https://github.com/synmesh/Anamnesis/blob/main/VISION.md), [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md), [`DESIGN_TOKENS.json`](./DESIGN_TOKENS.json), [`specs/README.md`](./specs/README.md), and [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md).
 
 ---
 

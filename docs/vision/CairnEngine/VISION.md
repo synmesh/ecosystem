@@ -3,7 +3,7 @@
 > **Status:** Pre-Code Vision & Architecture Alignment  
 > **License:** AGPL-3.0  
 > **Platforms:** Android first, iOS to follow  
-> **Ecosystem:** [Ecosystem Map](../../../ECOSYSTEM_MAP.md) · [Architecture](../../domains/ECOSYSTEM_ARCHITECTURE.md) · [CairnTag Hardware](https://codeberg.org/synmesh/cairntag/src/branch/main/README.md) · [Core Protocol Specs](../../../specs/README.md)
+> **Ecosystem:** [Ecosystem Map](../../../ECOSYSTEM_MAP.md) · [Architecture](../../domains/ECOSYSTEM_ARCHITECTURE.md) · [CairnTag Hardware](https://github.com/synmesh/cairntag/blob/main/README.md) · [Core Protocol Specs](../../../specs/README.md)
 
 ---
 
@@ -74,7 +74,7 @@ When a player creates a physical waypoint, the flow asks whether it includes a *
 - **QR Code:** Exact same URI string, Error Correction Level **Q (25%)** or **M (15%)**.
 
 ### CairnTag Infrastructure Tiers & Companion Handheld
-All hardware tiers are documented in detail in the standalone **[CairnTag/](https://codeberg.org/synmesh/cairntag/src/branch/main/README.md)** sub-project ([Fixed Tiers](https://codeberg.org/synmesh/cairntag/src/branch/main/FIXED_TIERS_SPEC.md) · [Handhelds](https://codeberg.org/synmesh/cairntag/src/branch/main/HANDHELD_DEVICES_SPEC.md)). Every powered unit implements the **Field-Jump Emergency User-Power Standard** (direct power-path bypass booting in `< 250 ms` from external `9V` pads and/or `USB-C 5V/PD` even when an internal battery is dead, frozen, or omitted), plus an exterior passive `CairnTag Lite` QR/NFC fallback:
+All hardware tiers are documented in detail in the standalone **[CairnTag/](https://github.com/synmesh/cairntag/blob/main/README.md)** sub-project ([Fixed Tiers](https://github.com/synmesh/cairntag/blob/main/FIXED_TIERS_SPEC.md) · [Handhelds](https://github.com/synmesh/cairntag/blob/main/HANDHELD_DEVICES_SPEC.md)). Every powered unit implements the **Field-Jump Emergency User-Power Standard** (direct power-path bypass booting in `< 250 ms` from external `9V` pads and/or `USB-C 5V/PD` even when an internal battery is dead, frozen, or omitted), plus an exterior passive `CairnTag Lite` QR/NFC fallback:
 
 * **Placed Infrastructure (`CairnTag/`):**
   1. **`CairnTag Lite`** *(~\$0.25–\$0.60 small-batch)* — Passive anti-metal `NTAG213`/`NTAG215` + UV QR (`https://cairntag.org/<id>`); `NTAG215` variant holds Record #2 `geo:lat,lon,ele` for zero-cache `survey_benchmark` calibration.

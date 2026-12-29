@@ -1,0 +1,439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synmesh.org/schemas/v1/project-workspace.schema.json",
+  "title": "Synmesh Project & Action Workspace Bundle (syn.project.v1)",
+  "description": "Org/Department-owned collaborative workspace manifest uniting a nested Work Tree (simultaneous Action Sheet, Board, and Timeline lenses), open CRDT bundle artifacts, deterministic critical-path tracking (zero LLM summaries), and bidirectional syn.link.v1 links.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "orgDid",
+    "title",
+    "defaultView",
+    "nodes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,80}$"
+    },
+    "orgDid": {
+      "type": "string",
+      "pattern": "^did:synmesh:[1-9A-HJ-NP-Za-km-z]{20,64}$"
+    },
+    "deptId": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "collaborators": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Optional cross-org coalition principals (did:synmesh or orgDid#deptId)."
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "defaultView": {
+      "type": "string",
+      "enum": ["action_sheet", "board", "timeline"],
+      "description": "Suggested default lens; every participant may switch lenses locally without affecting teammates."
+    },
+    "targetDate": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Primary event, rally, print cutoff, or release deadline used for deterministic slack calculation."
+    },
+    "requiredSignOffs": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Advisory steward sign-off count; triggers a non-blocking warning before public publish/print when unmet."
+    },
+    "playbookRef": {
+      "type": ["object", "null"],
+      "properties": {
+        "playbookId": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["columnId", "label", "mappedBucket"],
+        "properties": {
+          "columnId": { "type": "string", "minLength": 1, "maxLength": 48 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "mappedBucket": {
+            "type": "string",
+            "enum": ["needs_volunteer", "in_motion", "ready_to_check", "done", "parked"]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "bundleArtifacts": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["artifactId", "title", "path"],
+            "properties": {
+              "artifactId": { "type": "string" },
+              "title": { "type": "string" },
+              "path": { "type": "string", "description": "Relative plain-file Markdown projection path inside the bundle." },
+              "crdtLog": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["artifactId", "title", "path"],
+            "properties": {
+              "artifactId": { "type": "string" },
+              "title": { "type": "string" },
+              "path": { "type": "string", "description": "Relative CSV/JSON projection path inside the bundle." },
+              "crdtLog": { "type": "string" },
+              "intakeFormId": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "straminProjects": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sealedForms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["formId", "title", "intakePublicKey"],
+            "properties": {
+              "formId": { "type": "string" },
+              "title": { "type": "string" },
+              "intakePublicKey": { "type": "string" },
+              "siteMirrors": {
+                "type": "array",
+                "items": { "type": "string", "format": "uri" }
+              },
+              "dropBoxUrls": {
+                "type": "array",
+                "items": { "type": "string", "format": "uri" }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "synmeshLinks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/synmeshLink" }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/WorkNode" }
+    }
+  },
+  "$defs": {
+    "synmeshLink": {
+      "type": "object",
+      "required": ["id", "targetApp", "refUri", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetApp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["project", "kanban", "comm", "anamnesis", "cairntag", "holovia", "stramin", "social", "custom"]
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+){2,}$"
+            }
+          ],
+          "description": "Well-known ecosystem app name (accepts legacy 'kanban' as an alias for 'project' for Stramin compatibility) or any reverse-DNS 3rd-party open-source appId."
+        },
+        "linkKind": {
+          "type": "string",
+          "enum": ["channel", "thread", "asset", "form", "milestone", "generic"]
+        },
+        "refUri": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "review", "done", "linked"]
+        },
+        "syncSummary": { "type": "boolean", "default": false },
+        "notes": { "type": "string", "maxLength": 1000 }
+      },
+      "additionalProperties": false
+    },
+    "WorkNode": {
+      "type": "object",
+      "required": ["nodeId", "title", "bucket"],
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,80}$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 8000 },
+        "bucket": {
+          "type": "string",
+          "enum": ["needs_volunteer", "in_motion", "ready_to_check", "done", "parked"]
+        },
+        "boardColumnId": { "type": ["string", "null"] },
+        "assignees": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "effort": {
+          "type": ["string", "null"],
+          "enum": ["quick_15m", "half_day", "multi_day", null]
+        },
+        "playbookStepKey": { "type": ["string", "null"] },
+        "dueAt": { "type": ["string", "null"], "format": "date-time" },
+        "offsetDaysFromTarget": {
+          "type": ["integer", "null"],
+          "description": "Relative day offset from targetDate (e.g., -14 for 14 days prior) used when a WorkNode lives inside a syn.playbook.v1 template."
+        },
+        "requiredSignOffs": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "Advisory steward sign-off count; triggers a non-blocking warning before public publish/print when unmet."
+        },
+        "blockedBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "needsHelp": { "type": "boolean", "default": false },
+        "requiredForParent": { "type": "boolean", "default": true },
+        "manualStatusPin": {
+          "type": ["string", "null"],
+          "enum": ["needs_volunteer", "in_motion", "ready_to_check", "done", "parked", null]
+        },
+        "rollupPolicy": {
+          "type": "object",
+          "properties": {
+            "progressMode": {
+              "type": "string",
+              "enum": ["equal_weight", "effort_weighted"],
+              "default": "equal_weight"
+            },
+            "autoPromoteOnStart": { "type": "boolean", "default": true },
+            "bubbleNeedsHelp": { "type": "boolean", "default": true },
+            "completeTarget": {
+              "type": "string",
+              "enum": ["ready_to_check", "done"],
+              "default": "ready_to_check"
+            }
+          },
+          "additionalProperties": false
+        },
+        "stalePolicy": {
+          "type": "object",
+          "properties": {
+            "warnAfterDays": { "type": "integer", "minimum": 1, "maximum": 365 },
+            "lastActivityAt": { "type": "string", "format": "date-time" },
+            "snoozedUntil": { "type": ["string", "null"], "format": "date-time" }
+          },
+          "additionalProperties": false
+        },
+        "signOffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["signerDid", "signerDeviceId", "signedAt", "decision", "signature"],
+            "properties": {
+              "signerDid": { "type": "string" },
+              "signerDeviceId": { "type": "string" },
+              "signedAt": { "type": "string", "format": "date-time" },
+              "decision": { "type": "string", "enum": ["approved", "changes_requested"] },
+              "note": { "type": "string", "maxLength": 500 },
+              "signature": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "reactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["packId", "shortcode", "reactors"],
+            "properties": {
+              "packId": { "type": "string" },
+              "shortcode": { "type": "string" },
+              "reactors": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "synmeshLinks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/synmeshLink" }
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WorkNode" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PlaybookTemplate": {
+      "type": "object",
+      "description": "Reusable syn.playbook.v1 workspace bundle template created via the 'Save Project as Template' scrubber or 4-step visual builder.",
+      "required": [
+        "schemaVersion",
+        "playbookId",
+        "title",
+        "shape",
+        "defaultView",
+        "scope",
+        "piiScrubbedAttestation",
+        "nodes"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "integer",
+          "const": 1
+        },
+        "playbookId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,80}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "shape": {
+          "type": "string",
+          "enum": ["dated_countdown", "ongoing"]
+        },
+        "defaultView": {
+          "type": "string",
+          "enum": ["action_sheet", "board", "timeline"]
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["department", "neighborhood", "public_commons"]
+        },
+        "piiScrubbedAttestation": {
+          "type": "boolean",
+          "const": true,
+          "description": "Guarantees assignees, signOffs, reactions, private thread histories, and sealed syn.form.v1 rows were scrubbed before saving as a reusable template."
+        },
+        "requiredSignOffs": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["columnId", "label", "mappedBucket"],
+            "properties": {
+              "columnId": { "type": "string", "minLength": 1, "maxLength": 48 },
+              "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "mappedBucket": {
+                "type": "string",
+                "enum": ["needs_volunteer", "in_motion", "ready_to_check", "done", "parked"]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "starterBundleArtifacts": {
+          "type": "object",
+          "properties": {
+            "noteTemplates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["title", "path"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "path": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "tableSchemas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["title", "headers"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "headers": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "straminStarterSlots": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "sealedFormStubs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["title"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "fields": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "nodes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WorkNode" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

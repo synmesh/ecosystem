@@ -1,64 +1,66 @@
 /* =============================================================================
  * Integrum Floating Waybar Island Theme (Auto-Generated from DESIGN_TOKENS.json)
+ * Arch Hyprland terminal monospace, zero emojis, colorful border outline.
  * Regenerate via: node scripts/sync-design-tokens.mjs
  * ============================================================================= */
 
 * {
-  font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", "Fira Code", "Iosevka", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 500;
   min-height: 0;
 }
 
 window#waybar {
-  background: rgba(10, 8, 21, 0.78);
-  color: #f3f1fa;
-  border-radius: 12px;
-  border: 2px solid rgba(23, 232, 226, 0.34);
-  box-shadow: 0 10px 28px rgba(7, 6, 13, 0.52);
+  background: rgba(14, 15, 20, 0.86);
+  color: #f0f2f7;
+  border-radius: 10px;
+  border: 1.5px solid rgba(23, 232, 226, 0.45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
 }
 
 #custom-integrum {
   margin: 5px 4px 5px 8px;
-  padding: 2px 12px;
+  padding: 2px 10px;
   border-radius: 999px;
-  color: #07060d;
-  font-weight: 800;
-  background: linear-gradient(135deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%);
+  color: #f0f2f7;
+  font-weight: 650;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 #workspaces {
   margin: 5px 2px;
-  padding: 2px 4px;
+  padding: 2px 3px;
   border-radius: 999px;
-  background: rgba(21, 17, 38, 0.72);
-  border: 1px solid rgba(154, 134, 224, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 #workspaces button {
   padding: 2px 10px;
-  margin: 0 2px;
+  margin: 0 1px;
   border-radius: 999px;
-  color: #a59ec2;
+  color: #8f95a6;
   background: transparent;
   border: 1px solid transparent;
-  transition: all 140ms ease;
+  transition: all 120ms ease;
 }
 
 #workspaces button:hover {
-  color: #f3f1fa;
-  background: rgba(154, 134, 224, 0.14);
+  color: #f0f2f7;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 #workspaces button.active {
-  color: #f3f1fa;
-  background: linear-gradient(135deg, rgba(23, 232, 226, 0.22), rgba(204, 0, 255, 0.26));
-  border-color: #17e8e2;
-  box-shadow: 0 0 12px rgba(23, 232, 226, 0.25);
+  color: #f0f2f7;
+  background: #1c1f27;
+  border-color: rgba(23, 232, 226, 0.72);
+  font-weight: 600;
 }
 
 #window {
-  color: #a59ec2;
+  color: #8f95a6;
   padding: 0 8px;
   font-weight: 500;
 }
@@ -68,16 +70,12 @@ window#waybar {
 #network,
 #battery,
 #tray {
-  margin: 5px 3px;
-  padding: 2px 11px;
+  margin: 5px 2px;
+  padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(21, 17, 38, 0.75);
-  border: 1px solid rgba(154, 134, 224, 0.18);
-  color: #f3f1fa;
-}
-
-#clock {
-  border-color: rgba(23, 232, 226, 0.36);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #f0f2f7;
 }
 
 #tray {

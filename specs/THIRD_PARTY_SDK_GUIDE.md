@@ -8,7 +8,7 @@
 
 | Your Stack | Recommended Path | How It Works |
 | :--- | :--- | :--- |
-| **Godot 4.8+** | Drop-in [`anamnesis_sdk.gd`](https://codeberg.org/synmesh/Anamnesis/src/branch/main/sdk/godot/anamnesis_sdk.gd) (or `anamnesis-core` GDExtension) | Connects to **Synmesh Bridge** (`:47291`) or reads **the Vault** (`<archiveRoot>`) directly. |
+| **Godot 4.8+** | Drop-in [`anamnesis_sdk.gd`](https://github.com/synmesh/Anamnesis/blob/main/sdk/godot/anamnesis_sdk.gd) (or `anamnesis-core` GDExtension) | Connects to **Synmesh Bridge** (`:47291`) or reads **the Vault** (`<archiveRoot>`) directly. |
 | **Unity / Unreal** | HTTP Client + VRM Importer (`UniVRM` / `VRM4U`) | Reads `integrum.json` / `:47291`, handles `integrum://` deep links, loads `avatars/<slug>/model.vrm`. |
 | **Mobile & Watch (Swift / Kotlin / Flutter)** | Local Outbox + **Synmesh** (`iroh` / LAN Bridge, or `anamnesis-core` via UniFFI) | Buffers `fitness.jsonl` / `events.jsonl` offline and syncs with **Holovia** Home/Desktop automatically. |
 | **AR Glasses / WebXR / PWA** | **Synmesh Bridge** HTTP/WebSocket + IndexedDB Outbox | Renders `DESIGN_TOKENS.json` (`arPassthrough`) overlays and flushes events to Desktop/Homelab. |

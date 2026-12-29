@@ -9,11 +9,11 @@ Thank you for helping keep the **Synmesh / Integrum** open ecosystem safe.
 **Please do NOT open a public issue** for security vulnerabilities, cryptographic flaws, NFC tampering bypasses, IPC auth escapes, or privacy leaks.
 
 Instead, report privately through one of these channels:
-1. **Codeberg Private Issue / Maintainer Contact:** Contact the `@synmesh` maintainers directly on Codeberg (`https://codeberg.org/synmesh`).
-2. **Encrypted Email (PGP):** Use the contact listed in the `synmesh` organization profile at `https://codeberg.org/synmesh`.
+1. **Codeberg Private Issue / Maintainer Contact:** Contact the `@synmesh` maintainers directly on Codeberg (`https://github.com/synmesh`).
+2. **Encrypted Email (PGP):** Use the contact listed in the `synmesh` organization profile at `https://github.com/synmesh`.
 
 Include:
-* Affected repository (`ecosystem`, `core`, `Anamnesis`, `cairntag`, or `holovia-studios`) and commit/tag.
+* Affected repository (`ecosystem`, `core`, `Anamnesis`, `cairntag`, or `Umbau`) and commit/tag.
 * Reproduction steps or a minimal proof of concept.
 * Potential impact on user keys, local Vault privacy, NFC tags, or network safety.
 

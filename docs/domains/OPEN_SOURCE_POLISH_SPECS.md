@@ -2,7 +2,7 @@
 
 > **Status:** Living roadmap — maintained through the "lead" agent session (v2.1, last updated 2026-12-28).
 > **Scope of this document:** *spec and roadmap only — no code yet.* These are release-padding items to make the ecosystem feel incredibly robust as soon as possible.
-> **Related:** [ECOSYSTEM_MAP.md](../../ECOSYSTEM_MAP.md) · [CairnEngine VISION](../vision/CairnEngine/VISION.md) · [CairnTag README](https://codeberg.org/synmesh/cairntag/src/branch/main/README.md) · [Anamnesis VISION](https://codeberg.org/synmesh/Anamnesis/src/branch/main/VISION.md) · [Core Protocol Specs](../../specs/README.md)
+> **Related:** [ECOSYSTEM_MAP.md](../../ECOSYSTEM_MAP.md) · [CairnEngine VISION](../vision/CairnEngine/VISION.md) · [CairnTag README](https://github.com/synmesh/cairntag/blob/main/README.md) · [Anamnesis VISION](https://github.com/synmesh/Anamnesis/blob/main/VISION.md) · [Core Protocol Specs](../../specs/README.md)
 
 ---
 
@@ -69,7 +69,7 @@ A candidate earns a place only if it clears **all** of these:
 2. **A self-contained polish surface** — a reader/wizard/workbench, not the whole engine.
 3. **An ecosystem loop** — emits an artifact (`*.glb/*.step/*.3mf/*.dxf/*.svg/*.pdf`/EPUB/ZIM) or an event (`events.jsonl`, `fitness.jsonl`) that feeds the ecosystem.
 
-Hard rules from [Anamnesis VISION](https://codeberg.org/synmesh/Anamnesis/src/branch/main/VISION.md): zero AI-generated creative output, zero CLI for end users, **mirror upstream (never fork lightly)**, on-demand `plugins/<id>/` promotion, "ruthless default path, generous escape hatches."
+Hard rules from [Anamnesis VISION](https://github.com/synmesh/Anamnesis/blob/main/VISION.md): zero AI-generated creative output, zero CLI for end users, **mirror upstream (never fork lightly)**, on-demand `plugins/<id>/` promotion, "ruthless default path, generous escape hatches."
 
 ---
 
@@ -81,13 +81,13 @@ Hard rules from [Anamnesis VISION](https://codeberg.org/synmesh/Anamnesis/src/br
 | **Ink/Stitch** | Craft — textiles | ✅ **Adopt** | Seamly's companion; spec §7.2 |
 | **Calibre** | Reading — manage/read/convert | ✅ **Adopt** | spec §7.3 |
 | **Sigil** | Reading — EPUB author/edit | ✅ **Adopt** | complements Calibre; becomes the **Publish** engine behind the Unified Authoring App (§13) |
-| **Scribus** | Authoring — DTP | ✅ **Adopt** | "Canva but open"; becomes the **Lay out** engine (§13), seeded via early standalone slices (`qr-sheet-studio` Slice v1 + **Ecosystem UI & UX Flow Mockup Studio** Slice v2 in §7.5.1) |
+| **Scribus** | Authoring — DTP | ✅ **Adopt** | "Canva but open"; becomes the **Lay out** engine (§13), seeded via shipping standalone slices (`qr-sheet-studio` Slice v1 + [`mockup-studio/`](../../mockup-studio/index.html) Slice v2 in §7.5.1) |
 | **Meshroom / COLMAP** | Spatial — **Holovia** | ✅ **Adopt** | photogrammetry → **Holovia**; spec §7.6 |
 | **Unified Authoring App** | Authoring — consolidation | ✅ **Adopt** | one app — Write / Lay out / Publish — over a Markdown + Pandoc core; §13 |
 | **Pandoc (+ citeproc)** | Authoring — export/citation engine | ✅ **Adopt** | the shared document/export core for the Unified Authoring App; §13 |
 | **LocalSend** | Handoff / transport | ✅ **Adopt** | the AirDrop primitive; §14 |
-| **Humanoit *(Clean-Room MIT Core + Stylized Base Assets)*** | Avatars & Wardrobe | ✅ **Adopt** | replaces MakeHuman UI; spec [`CHARACTER_CREATOR_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/CHARACTER_CREATOR_SPEC.md) & §7.7 |
-| **ProcThreeTree / TreeGen Studio *(Clean-Room MIT Core + Solarpunk Hybrids & 6DoF VR Builder)*** | Worlds, Flora & Bio-Tech | ✅ **Adopt** | 2,277 botanical/fungi/rock presets + Bio-Lamp/Bioreactor/Solar trees + 6DoF VR spline builder; spec [`FLORA_AND_GROVE_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/FLORA_AND_GROVE_SPEC.md) & §7.8 |
+| **Humanoit *(Clean-Room MIT Core + Stylized Base Assets)*** | Avatars & Wardrobe | ✅ **Adopt** | replaces MakeHuman UI; spec [`CHARACTER_CREATOR_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/CHARACTER_CREATOR_SPEC.md) & §7.7 |
+| **ProcThreeTree / TreeGen Studio *(Clean-Room MIT Core + Solarpunk Hybrids & 6DoF VR Builder)*** | Worlds, Flora & Bio-Tech | ✅ **Adopt** | 2,277 botanical/fungi/rock presets + Bio-Lamp/Bioreactor/Solar trees + 6DoF VR spline builder; spec [`FLORA_AND_GROVE_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/FLORA_AND_GROVE_SPEC.md) & §7.8 |
 | **MakeHuman / MPFB *(CC0 Base Topology Reference Only)*** | Avatars | ➖ **Superseded** | UI replaced by §7.7; `CC0-1.0` base mesh retained solely as clean-room topology reference |
 | **CasaOS (+ Kopia buddy backup)** | Homelab / seedbox | 🔎 **Explore** | §8.2 |
 | **JabRef** | Reference / research | 🔎 **Explore** | niche-but-welcome; becomes the **Cite** engine (§13, §8.3) |
@@ -115,7 +115,7 @@ Hard rules from [Anamnesis VISION](https://codeberg.org/synmesh/Anamnesis/src/br
 Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flagship + breadth.
 
 - **Phase 0 — Quick wins (low effort, high delight & unblocking):**
-  - **Open Canva Slice v2 — Ecosystem UI & UX Flow Mockup Studio** (§7.5.1) — Canva-simple, `DESIGN_TOKENS.json`-native multi-screen UI & UX flow mockup builder across `desktop`, `mobile`, `watch`, `ar`, `vr`, and `CairnTag` handhelds; directly unblocks human-authored UI approvals (`AGENTS.md` Rule #1) while laying the 2D artboard foundation for **Lay out** (§13).
+  - **Open Canva Slice v2 — Ecosystem UI & UX Flow Mockup Studio** (§7.5.1 · **[Shipping v1: `mockup-studio/`](../../mockup-studio/index.html)**) — Canva-simple, `DESIGN_TOKENS.json`-native multi-screen UI & UX flow mockup builder across `desktop`, `mobile`, `watch`, `ar`, `vr`, and `CairnTag` handhelds; directly unblocks human-authored UI approvals (`AGENTS.md` Rule #1) while laying the 2D artboard foundation for **Lay out** (§13).
   - **Ink/Stitch** (§7.2) — "image → stitchable in 3 clicks" is a one-screen wow.
   - **Sigil** (§7.4) — "doc → clean EPUB" wizard is a small surface.
 - **Phase 1 — Core normie (medium):**
@@ -124,8 +124,8 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
   - **Scribus** (§7.5) — "Canva but open" template layer.
 - **Phase 2 — Flagship differentiator (higher effort):**
   - **Meshroom → Holovia** (§7.6) — the single most on-thesis, "wow, open can do *that*" moment.
-  - **Integrum Character Studio** (§7.7 · [`CHARACTER_CREATOR_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/CHARACTER_CREATOR_SPEC.md)) — parametric sculpting + anime lock hair grooming + 2D pattern sewing (`Seamly2D` loop) → one VRM 1.0 avatar everywhere.
-  - **Integrum Flora & Solarpunk Grove Studio** (§7.8 · [`FLORA_AND_GROVE_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/FLORA_AND_GROVE_SPEC.md)) — 2,277 deterministic botanical/fungi/rock species + Bio-Lamp/Bioreactor/Solar-Collector hybrid trees + 6DoF OpenXR In-VR 3D spline world sculpting (`< 4 KB` CRDT recipes).
+  - **Integrum Character Studio** (§7.7 · [`CHARACTER_CREATOR_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/CHARACTER_CREATOR_SPEC.md)) — parametric sculpting + anime lock hair grooming + 2D pattern sewing (`Seamly2D` loop) → one VRM 1.0 avatar everywhere.
+  - **Integrum Flora & Solarpunk Grove Studio** (§7.8 · [`FLORA_AND_GROVE_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/FLORA_AND_GROVE_SPEC.md)) — 2,277 deterministic botanical/fungi/rock species + Bio-Lamp/Bioreactor/Solar-Collector hybrid trees + 6DoF OpenXR In-VR 3D spline world sculpting (`< 4 KB` CRDT recipes).
 - **Phase 3 — Breadth & niche (parallelize once core ships):**
   - **JabRef**, **CasaOS + Kopia**, **FixMyStreet** — fill the "for everyone" persona grid.
 
@@ -150,7 +150,7 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
 **Ecosystem loop:**
 - Plugin `org.anamnesis.tool.seamly2d` → `plugins/<id>/`; UDC `646` (confirm in `classification.rs`).
 - Draft-complete → `Craft` activity event → `events.jsonl` (exact kind per `SPEC.md`).
-- `.dxf/.svg` + `.vit` measurements ↔ **Integrum Character Studio & VR *Moulage* Atelier** ([`CHARACTER_CREATOR_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/CHARACTER_CREATOR_SPEC.md)) & avatar Wardrobe in **Holovia**; draft on your 1:1 scan-fitted VR dress form, wear on your stylized avatar, print/project 1:1 to sew IRL, or sell Twin Garments in `0%`-cut Holovia Sewist Boutiques.
+- `.dxf/.svg` + `.vit` measurements ↔ **Integrum Character Studio & VR *Moulage* Atelier** ([`CHARACTER_CREATOR_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/CHARACTER_CREATOR_SPEC.md)) & avatar Wardrobe in **Holovia**; draft on your 1:1 scan-fitted VR dress form, wear on your stylized avatar, print/project 1:1 to sew IRL, or sell Twin Garments in `0%`-cut Holovia Sewist Boutiques.
 
 **Apple-polish bar:** first win = a printed/cuttable pattern in < 2 min, no sewing vocabulary required.
 **First milestone:** t-shirt wizard + Essentials toolbar + PDF export. **Effort M · Impact H.**
@@ -241,7 +241,7 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
 3. **Clean PDF/print presets** (bleed/margins handled).
 4. **"Print at home" vs "send to print shop."**
 5. **Flashcard template** → auto-cut guides + CSV/Anki export.
-6. **Variable-Data Badge, Sticker & Open QR Sheet Mode *(Shipping Slice v1: [`CairnTag/qr-sheet-studio/`](https://codeberg.org/synmesh/cairntag/src/branch/main/qr-sheet-studio/index.html))*:** Import a CSV or ID range (`TW-01..20`), layer full-color border artwork + center logo over an ISO 18004 Level-`H` vector QR engine with live contrast/Reed-Solomon safety verification, and export print-shop-ready true-`mm` SVG/PDF sheets with separated `#CutContour` kiss-cut vector lines.
+6. **Variable-Data Badge, Sticker & Open QR Sheet Mode *(Shipping Slice v1: [`CairnTag/qr-sheet-studio/`](https://github.com/synmesh/cairntag/blob/main/qr-sheet-studio/index.html))*:** Import a CSV or ID range (`TW-01..20`), layer full-color border artwork + center logo over an ISO 18004 Level-`H` vector QR engine with live contrast/Reed-Solomon safety verification, and export print-shop-ready true-`mm` SVG/PDF sheets with separated `#CutContour` kiss-cut vector lines.
 
 **Ecosystem loop:**
 - `Craft` flame (course/deck authoring), UDC `070`/`655` (confirm subdivision).
@@ -250,7 +250,7 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
 **Apple-polish bar:** first win = a share-ready, on-brand handout in < 2 min.
 **First milestone:** 3 templates + fill-form + PDF export. **Effort M-H · Impact H.**
 
-#### 7.5.1 Early Roadmap Slice (Slice v2) — Ecosystem UI & UX Flow Mockup Studio ("Open Canva for Integrum UI/UX")
+#### 7.5.1 Shipping Slice v2 — Ecosystem UI & UX Flow Mockup Studio ([`mockup-studio/`](../../mockup-studio/index.html))
 
 - **Why this slice comes early (Phase 0):** General-purpose mockup tools force a bad tradeoff: Figma/Canva are closed & cloud-locked, Penpot carries heavy pro-vector/server ceremony just to sketch a 4-screen flow, and Excalidraw knows nothing about Integrum's Hyprland tiling, surfaces, or design tokens. Because `AGENTS.md` Rule #1 requires explicit human-approved UI/UX mockups before coding agents bind native views (`mobile/`, `desktop/`, `Holovia`, `CairnEngine`), an early ecosystem-tailored Open Canva slice unblocks every app while building the exact 2D artboard + vector export core needed for §7.5 / §13 **Lay out**.
 - **Scope (Canva-simple, constrained by ecosystem grammar — not a full Bezier/Figma clone):**
@@ -261,6 +261,15 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
 - **Guardrails:** 100% `AGPL-3.0-or-later` (zero proprietary-watermark canvas SDKs like `tldraw` v2+), 100% offline/local-first static studio, and **zero** AI "prompt-to-UI" generation (humans own 100% of product/UI design; align on a quick human sketch/descriptor of the studio's own workspace before implementation).
 - **Apple-polish bar:** first win = a clean, token-accurate 3-screen UX flow wired with arrows and exported to `.mockup.json` + `.svg` in `< 2 minutes`.
 - **First milestone:** infinite pan/zoom board + 5 surface frames + magnetic tile splits + 10 core Integrum blocks + SVG flow arrows + `.mockup.json`/`.svg`/`.flow.md` export. **Effort L-M (~3–7 days MVP) · Impact VH (ecosystem force-multiplier).**
+
+#### 7.5.2 Roadmap Extension — Ecosystem-Wide Rice-able Theme Studio (inside [`mockup-studio/`](../../mockup-studio/index.html))
+
+- **Core Principle ("Polished Default Out of the Box, 100% Rice-able Everywhere"):** The official default theme ([`DESIGN_TOKENS.json`](../../DESIGN_TOKENS.json) + universal zero-specificity [`themes/css/integrum-tokens.css`](../../themes/css/integrum-tokens.css)) stays calm, cohesive, and Apple/Hyprland-polished out of the box—and because every app inherits the universal stylesheet's `:where(...)` base primitives and CSS custom properties rather than hardcoding visual overrides, **adjusting a user theme automatically adapts every app and surface across the ecosystem**.
+- **Early Seed Already Live in `mockup-studio/`:** `[menu] -> Live Theme & Rice` already lets users switch rice presets, tweak `bg` / `panel` / `accent` / `tail` / `rounding`, and load/save `.integrum-theme.json` packs while watching both the studio chrome and every mocked-up device frame adapt live.
+- **Full Ecosystem Theme & Rice Studio Roadmap:**
+  1. **Multi-Surface Simultaneous Rice Preview:** Preview one theme across a side-by-side `Integrum OS` Hyprland Desktop + Waybar, Mobile (`iOS` / Zero-GMS `Android`), Watch, AR Passthrough (`>70%` clear FOV contrast check), `Holovia` 3D HUD, and `CairnExplorer` handheld at the same time.
+  2. **Visual Hyprland & Token Controls (Zero Dotfile Editing Required, Full Dotfile Export Included):** Tune the 95/5 neon budget (`bg`, `card`, `accent`, 3-stop `45°` panel border gradient & resting opacity, `gaps_in`, `gaps_out`, `rounding`, `border_size`, Kawase blur passes/vibrancy, `hyprCurve` motion easing, and terminal/prose font stacks) with automatic WCAG/APCA legibility guardrails.
+  3. **1-Click Cross-Platform Rice Bundle Export & P2P Sharing:** Exports a portable `.integrum-theme.json` pack (shareable over Freenet / Neighborhoods / `LocalSend` and hot-loaded by Web Studios, Tauri Desktop, SwiftUI, Jetpack Compose, and Godot) **plus** drop-in `hyprland.conf`, `waybar/style.css`, and `integrum-tokens.css` files for Linux/Hyprland ricers. **Effort M · Impact H.**
 
 ---
 
@@ -291,7 +300,7 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
 
 ### 7.7 Humanoit *(Clean-Room MIT Core + Stylized Base Assets)* → Universal Character Studio
 
-> → Normative architecture, clean-room audit & phased checklist: **[`CHARACTER_CREATOR_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/CHARACTER_CREATOR_SPEC.md)**.
+> → Normative architecture, clean-room audit & phased checklist: **[`CHARACTER_CREATOR_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/CHARACTER_CREATOR_SPEC.md)**.
 
 - **What:** `azakhary/humanoit` combines parametric face/body sculpting, interactive strand hair grooming, 2D `mm` sewing-pattern garment drafting/draping, and Godot-compatible game-rig `.glb` export in an **MIT-licensed** Three.js + WebAssembly studio.
 - **The catch & our clean-room fix:** Upstream's *code* is MIT/Apache-2.0, **but** its external `package-catalog` downloads Epic/Unreal Engine 5.9 EULA meshes, non-commercial `SAFE-Hair` research weights, and AI-generated swatches via a Node.js + Python CLI daemon. We **strip 100% of third-party downloaders/AI/EULA packages and the CLI daemon on Day 1**, replace the cloth solver with a built-in **Rust `wgpu` / WASM XPBD baker** over **Synmesh**, and author **100% human-sculpted (`CC0-1.0` / `CC-BY-SA-4.0`) stylized Human + Kemono + Mobility-Inclusive base assets** in our 2–3 band `HoloviaToon` cel-shaded aesthetic.
@@ -305,7 +314,7 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
 
 ### 7.8 ProcThreeTree / TreeGen Studio *(Clean-Room MIT Core + Solarpunk Hybrids & 6DoF VR Sculptor)* → Living Worlds & Gardens
 
-> → Normative architecture, unified World Studio host, zero-lock-in exports & task roadmap: **[`WORLD_STUDIO_SPEC.md`](./WORLD_STUDIO_SPEC.md)** · **[`FLORA_AND_GROVE_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/FLORA_AND_GROVE_SPEC.md)** · **[`FLORA_AND_GROVE_TASKS.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/FLORA_AND_GROVE_TASKS.md)** · **[`flora-studio/`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/flora-studio/)**.
+> → Normative architecture, unified World Studio host, zero-lock-in exports & task roadmap: **[`WORLD_STUDIO_SPEC.md`](./WORLD_STUDIO_SPEC.md)** · **[`FLORA_AND_GROVE_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/FLORA_AND_GROVE_SPEC.md)** · **[`FLORA_AND_GROVE_TASKS.md`](https://github.com/synmesh/Umbau/blob/main/docs/FLORA_AND_GROVE_TASKS.md)** · **[`flora-studio/`](https://github.com/synmesh/Umbau/tree/main/flora-studio/)**.
 
 - **What:** `SamG-Coder/ProcThreeTree` (`v2.30.0`, `MIT`) generates 2,277 procedural trees, shrubs, wildflowers, fungi, hanging vines, and mossy rocks client-side from compact deterministic recipes, with 3D `branchSketch` spline strokes, shear-free `leaf-transforms` organ sockets, a node shader graph, and a native Godot 4 `.treegen` (`TGE1`) multi-LOD + vertex-wind + capsule-collider importer.
 - **Our Solarpunk & VR Upgrade:**
@@ -320,7 +329,7 @@ Goal: **look incredibly robust ASAP** — a couple of fast "wow" wins + one flag
 ## 8. Explore / Investigate
 
 ### 8.1 MakeHuman / MPFB — *(Superseded by §7.7; `CC0` Topology Reference Only)*
-Standalone UI superseded by **Integrum Character Studio** ([`CHARACTER_CREATOR_SPEC.md`](https://codeberg.org/synmesh/holovia-studios/src/branch/main/docs/CHARACTER_CREATOR_SPEC.md)). MakeHuman/MPFB2 and Blender Studio `CC0-1.0` human base meshes remain approved clean-room anatomical topology references for our human-sculpted stylized base meshes.
+Standalone UI superseded by **Integrum Character Studio** ([`CHARACTER_CREATOR_SPEC.md`](https://github.com/synmesh/Umbau/blob/main/docs/CHARACTER_CREATOR_SPEC.md)). MakeHuman/MPFB2 and Blender Studio `CC0-1.0` human base meshes remain approved clean-room anatomical topology references for our human-sculpted stylized base meshes.
 
 ### 8.2 CasaOS (+ Kopia buddy backups) — homelab / seedbox surface
 Adopt as the **"run a seedbox at home"** surface — a one-click **Synmesh / Anamnesis Seed Bank (Freenet + iroh)** app paired with **HexOS-style buddy backups**.
@@ -366,7 +375,7 @@ Reuse the report flow, tie **"report"** to a **CairnTag NFC/QR tap** + OSM Notes
 
 ## 11. Strategy Note — "Destroy the business model" done right
 
-We don't win by attacking; we win by making closed commercial software the **irrational** choice — then let the market do the rest. The sustainable path is the one already in [Anamnesis VISION](https://codeberg.org/synmesh/Anamnesis/src/branch/main/VISION.md): open core, **sustainable revenue from rugged hardware kits, municipal dashboards, and community seedboxes** — not from paywalls or lock-in.
+We don't win by attacking; we win by making closed commercial software the **irrational** choice — then let the market do the rest. The sustainable path is the one already in [Anamnesis VISION](https://github.com/synmesh/Anamnesis/blob/main/VISION.md): open core, **sustainable revenue from rugged hardware kits, municipal dashboards, and community seedboxes** — not from paywalls or lock-in.
 
 - **The moat is the ecosystem, not the app.** **the Integrum Key**, **the Vault**, **Synmesh** cross-app handoffs, and Apple-level polish are what closed tools can't cheaply copy.
 - **Polish is the product.** Every "wow" moment (a scanned **Holovia** space, a 3-click stitch file, a 2-minute pattern) is an argument that open is the default.
@@ -383,7 +392,7 @@ We don't win by attacking; we win by making closed commercial software the **irr
 1. **One open, power-user-readable format (non-negotiable):** the document is plain **Markdown + YAML front-matter + a BibTeX/CSL citation sidecar** in a human-readable folder. Power users open the *same file* in any editor — Sigil, Scribus, JabRef, Vim, a future app — nothing is locked in. This mirrors the "filesystem-as-database, content-vs-state separation" rule.
 2. **One "Authoring" app with modes:**
    - **Write** — flowing word processor (the default).
-   - **Lay out** — Canva-like template & artboard DTP (Scribus engine underneath for print; bootstrapped early via standalone browser/Tauri slices: [`CairnTag/qr-sheet-studio/`](https://codeberg.org/synmesh/cairntag/src/branch/main/qr-sheet-studio/index.html) Slice v1 and the **Ecosystem UI & UX Flow Mockup Studio** Slice v2 in §7.5.1, which converge into this unified canvas).
+   - **Lay out** — Canva-like template & artboard DTP (Scribus engine underneath for print; bootstrapped early via standalone browser/Tauri slices: [`CairnTag/qr-sheet-studio/`](https://github.com/synmesh/cairntag/blob/main/qr-sheet-studio/index.html) Slice v1 and the **Ecosystem UI & UX Flow Mockup Studio** Slice v2 in §7.5.1, which converge into this unified canvas).
    - **Publish** — EPUB / PDF / DOCX export.
 3. **Citations as a background action, not a separate app:** a **References panel** (JabRef/Zotero core) lives *inside* the app. "Add citation" resolves from the library in the background and inserts a cite key; "Bibliography" renders it via CSL. The full JabRef/Zotero is one click away for power users.
 4. **Shared export/citation engine: Pandoc + citeproc.** Pandoc is the open "one format → many" converter (Markdown → EPUB/PDF/DOCX/HTML/LaTeX) and citeproc already handles BibTeX/CSL citations — so we don't reimplement conversion or bibliography. (LibreOffice core remains the deep-layout backstop.)
@@ -435,7 +444,7 @@ We don't win by attacking; we win by making closed commercial software the **irr
   - **ANC / passthrough on nRF5340 is viable, not the blocker:** the 128 MHz Cortex-M33 + FPU has far more than enough CPU for feedforward ANC and passthrough DSP (a few hundred FIR taps at 48 kHz is ~tens of MMAC/s). The real bottleneck is the **low-latency external codec + mic placement + per-hardware tuning**, not compute. So feedforward ANC + passthrough = prototype-able; **AirPods-grade hybrid ANC wants a dedicated audio SoC or external DSP.**
   - **TWS SoC:** turnkey earbud silicon is proprietary (Qualcomm/Airoha/BES); nRF5340 is the open path but needs more firmware work.
 
-**Status:** Explore. Arrow+distance MVP first; the CairnTag-mesh crowd follows. Add as an **Integrum** ecosystem pillar ("Open Find") next to Weather and Civic. Naming + hardware tier to be formalized in [CairnTag](https://codeberg.org/synmesh/cairntag/src/branch/main/README.md).
+**Status:** Explore. Arrow+distance MVP first; the CairnTag-mesh crowd follows. Add as an **Integrum** ecosystem pillar ("Open Find") next to Weather and Civic. Naming + hardware tier to be formalized in [CairnTag](https://github.com/synmesh/cairntag/blob/main/README.md).
 
 ---
 
@@ -530,7 +539,8 @@ Every piece lives in a plain, human-readable folder on disk so composers can dro
 - [ ] Pick the References engine (JabRef vs Zotero) for the in-app References panel (§13).
 - [ ] Resolve Meshroom "Scan-to-Holovia" as on-demand tool vs first-class **Holovia** feature.
 - [ ] Prototype CasaOS "Seed Bank" + "Buddy Backup (Kopia)" apps.
-- [ ] Build **Open Canva Slice v2 — Ecosystem UI & UX Flow Mockup Studio** (§7.5.1) in Phase 0 (after aligning on human workspace layout descriptors/sketch per `AGENTS.md` Rule #1) so every upcoming Mobile, Desktop, Handheld, AR/VR, and `cairntag.org` screen flow can be mocked up in `< 2 minutes`.
+- [x] Build **Open Canva Slice v2 — Ecosystem UI & UX Flow Mockup Studio** (§7.5.1 · [`mockup-studio/`](../../mockup-studio/)) in Phase 0 so every upcoming Mobile, Desktop, Handheld, AR/VR, and `cairntag.org` screen flow can be mocked up in `< 2 minutes` and exported to `.mockup.json`, pure-vector `.svg`/`.png`, and `.flow.md`.
+- [ ] Expand [`mockup-studio/`](../../mockup-studio/) into the full **Ecosystem-Wide Rice-able Theme Studio** (§7.5.2) — visual Hyprland + multi-surface theme editor exporting portable `.integrum-theme.json` packs + `hyprland.conf` / `waybar` / CSS bundles, paired with cross-app `.integrum-theme.json` hot-loading across Tauri, SwiftUI, Compose, and Godot.
 - [ ] Lock Phase 0 build order (retarget toward the Unified Authoring App modes): **Open Canva UI/UX Mockup Slice (§7.5.1) → Ink/Stitch → Seamly2D → Unified Authoring (Write/Publish/Lay out) → Calibre → Meshroom.**
 - [ ] Confirm Pandoc + citeproc as the shared document/export/citation core (§13).
 - [ ] Define the open authoring format (Markdown + YAML front-matter + BibTeX/CSL sidecar) (§13).

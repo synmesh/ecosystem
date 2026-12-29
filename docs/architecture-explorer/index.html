@@ -12,7 +12,7 @@
     /* @generated-tokens-start */
 /* =============================================================================
  * integrum-tokens.css — Shared CSS Variables & Hyprland Tile Primitives
- * Auto-generated from DESIGN_TOKENS.json (v1.1.0)
+ * Auto-generated from DESIGN_TOKENS.json (v1.2.1)
  * Regenerate via: node scripts/sync-design-tokens.mjs
  * ============================================================================= */
 
@@ -24,45 +24,52 @@
   --pink: #f42eb1;
   --purple: #cc00ff;
   --ink: #07060d;
-  --bg: #080711;
-  --surface: rgba(12, 10, 24, 0.80);
-  --waybar-surface: rgba(10, 8, 21, 0.78);
-  --card: rgba(18, 14, 34, 0.78);
-  --card-active: rgba(22, 18, 42, 0.86);
-  --card-solid: #161229;
-  --border: rgba(154, 134, 224, 0.20);
-  --border-inactive: rgba(154, 134, 224, 0.18);
-  --border-glow: rgba(23, 232, 226, 0.52);
-  --text: #f3f1fa;
-  --muted: #a59ec2;
+  --bg: #0b0c10;
+  --surface: rgba(17, 18, 23, 0.88);
+  --surface-elevated: #1c1f27;
+  --waybar-surface: rgba(14, 15, 20, 0.86);
+  --card: rgba(20, 22, 28, 0.90);
+  --card-active: rgba(24, 26, 34, 0.96);
+  --card-solid: #14161c;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-inactive: rgba(89, 89, 89, 0.45);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --border-glow: rgba(23, 232, 226, 0.55);
+  --text: #f0f2f7;
+  --muted: #8f95a6;
   --accent: #17e8e2;
   --accent-strong: #cc00ff;
   --accent-pink: #f42eb1;
-  --accent-soft: rgba(23, 232, 226, 0.13);
+  --accent-soft: rgba(23, 232, 226, 0.10);
   --accent-text: #07060d;
-  --hover: rgba(154, 134, 224, 0.14);
+  --hover: rgba(255, 255, 255, 0.06);
   --ok: #38e8b0;
   --warn: #ffd166;
   --err: #ff6b9d;
   --grad-brand: linear-gradient(135deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%);
   --grad-bar: linear-gradient(90deg, #17e8e2 0%, #cc00ff 55%, #f42eb1 100%);
-  --grad-border-active: linear-gradient(45deg, rgba(23, 232, 226, 0.96) 0%, rgba(204, 0, 255, 0.92) 52%, rgba(244, 46, 177, 0.96) 100%);
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --shadow-tile-active: 0 16px 38px rgba(0, 0, 0, 0.50), 0 0 22px rgba(23, 232, 226, 0.16);
+  --grad-border-active: linear-gradient(45deg, rgba(23, 232, 226, 0.93) 0%, rgba(204, 0, 255, 0.88) 52%, rgba(244, 46, 177, 0.93) 100%);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --shadow-tile-active: 0 8px 24px rgba(0, 0, 0, 0.48);
 
-  /* Hyprland Tiling & Motion Geometry */
+  /* Hyprland-Default Tiling & Motion Geometry */
   --tile-gap-in: 10px;
-  --tile-gap-out: 14px;
+  --tile-gap-out: 20px;
   --tile-border-size: 2px;
-  --tile-radius: 12px;
-  --radius-sm: 7px;
-  --radius-md: 9px;
-  --radius-lg: 14px;
+  --tile-radius: 10px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
-  --tile-blur: blur(16px) saturate(145%);
-  --hypr-ease: cubic-bezier(0.05, 0.9, 0.1, 1.05);
-  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tile-blur: blur(10px) saturate(112%);
+  --hypr-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --hypr-quick: cubic-bezier(0.15, 0, 0.1, 1);
+  --font-terminal: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", "Fira Code", "Iosevka", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
+  --font-sans: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", "Fira Code", "Iosevka", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
+  --font-mono: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", "Fira Code", "Iosevka", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
+  --font-prose: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --panel-outline-rest: 0.42;
+  --waybar-outline-rest: 0.65;
 }
 
 :root[data-theme="light"] {
@@ -71,35 +78,37 @@
   --magenta: #d61c96;
   --pink: #d61c96;
   --purple: #9300cc;
-  --ink: #1a1228;
-  --bg: #f6f3fc;
-  --surface: rgba(255, 255, 255, 0.84);
-  --waybar-surface: rgba(255, 255, 255, 0.82);
-  --card: rgba(255, 255, 255, 0.88);
-  --card-active: rgba(255, 255, 255, 0.95);
+  --ink: #14161f;
+  --bg: #f4f5f8;
+  --surface: rgba(255, 255, 255, 0.90);
+  --surface-elevated: #eceef3;
+  --waybar-surface: rgba(255, 255, 255, 0.88);
+  --card: rgba(255, 255, 255, 0.94);
+  --card-active: #ffffff;
   --card-solid: #ffffff;
-  --border: rgba(126, 98, 196, 0.22);
-  --border-inactive: rgba(126, 98, 196, 0.18);
-  --border-glow: rgba(147, 0, 204, 0.46);
-  --text: #1c1429;
-  --muted: #655a7d;
+  --border: rgba(15, 18, 28, 0.10);
+  --border-inactive: rgba(15, 18, 28, 0.14);
+  --border-hover: rgba(15, 18, 28, 0.26);
+  --border-glow: rgba(147, 0, 204, 0.50);
+  --text: #14161f;
+  --muted: #5e6478;
   --accent: #8f00cc;
   --accent-strong: #d61c96;
   --accent-pink: #d61c96;
-  --accent-soft: rgba(143, 0, 204, 0.10);
+  --accent-soft: rgba(143, 0, 204, 0.08);
   --accent-text: #ffffff;
-  --hover: rgba(143, 0, 204, 0.08);
+  --hover: rgba(15, 18, 28, 0.05);
   --ok: #0e8f65;
   --warn: #b36b00;
   --err: #cf235c;
-  --grad-brand: linear-gradient(135deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%);
-  --grad-bar: linear-gradient(90deg, #00a8a3 0%, #9300cc 55%, #d61c96 100%);
-  --grad-border-active: linear-gradient(45deg, rgba(0, 168, 163, 0.94) 0%, rgba(147, 0, 204, 0.90) 52%, rgba(214, 28, 150, 0.94) 100%);
-  --shadow-card: 0 8px 24px rgba(45, 24, 92, 0.08);
-  --shadow-tile-active: 0 12px 28px rgba(45, 24, 92, 0.13), 0 0 18px rgba(147, 0, 204, 0.12);
+  --grad-brand: linear-gradient(135deg, #009c98 0%, #9300cc 55%, #d61c96 100%);
+  --grad-bar: linear-gradient(90deg, #009c98 0%, #9300cc 55%, #d61c96 100%);
+  --grad-border-active: linear-gradient(45deg, rgba(0, 156, 152, 0.92) 0%, rgba(147, 0, 204, 0.88) 52%, rgba(214, 28, 150, 0.92) 100%);
+  --shadow-card: 0 2px 10px rgba(15, 18, 28, 0.06);
+  --shadow-tile-active: 0 6px 20px rgba(15, 18, 28, 0.10);
 }
 
-/* Signature Hyprland Tile Ring (zero interior alpha bleed on frosted glass!) */
+/* Signature Hyprland 2px 45deg Panel Outline (subtle at rest, full on hover/focus/active) */
 :where(.hypr-tile) {
   position: relative;
   background: var(--card);
@@ -109,10 +118,10 @@
   border-radius: var(--tile-radius);
   box-shadow: var(--shadow-card);
   transition:
-    transform 190ms var(--hypr-ease),
-    box-shadow 190ms var(--hypr-ease),
-    background-color 190ms ease,
-    border-color 190ms ease;
+    transform 180ms var(--hypr-ease),
+    box-shadow 180ms var(--hypr-ease),
+    background-color 180ms ease,
+    border-color 120ms ease;
 }
 
 .hypr-tile::after {
@@ -127,9 +136,9 @@
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0;
+  opacity: var(--panel-outline-rest, 0.42);
   pointer-events: none;
-  transition: opacity 190ms var(--hypr-ease);
+  transition: opacity 120ms var(--hypr-quick);
 }
 
 .hypr-tile:hover::after,
@@ -143,25 +152,189 @@
   background: var(--card-active);
   box-shadow: var(--shadow-tile-active);
 }
+
+/* =============================================================================
+ * Zero-Specificity Universal App Defaults (:where() = 0,0,0 specificity)
+ * Every app inherits the polished default theme & adapts automatically when
+ * users rice any token, while app-specific classes can override effortlessly.
+ * ============================================================================= */
+
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(html, body) {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "liga" 1, "calt" 1;
+  line-height: 1.55;
+}
+
+:where(.ig-waybar) {
+  position: relative;
+  background: var(--waybar-surface);
+  backdrop-filter: var(--tile-blur);
+  -webkit-backdrop-filter: var(--tile-blur);
+  border: 1px solid var(--border);
+  border-radius: var(--tile-radius);
+  box-shadow: var(--shadow-card);
+}
+
+:where(.ig-waybar)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: var(--tile-border-size);
+  background: var(--grad-border-active);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--waybar-outline-rest, 0.65);
+  pointer-events: none;
+  transition: opacity 120ms var(--hypr-quick);
+}
+
+:where(.ig-waybar:hover)::after,
+:where(.ig-waybar:focus-within)::after {
+  opacity: 1;
+}
+
+:where(button, .ig-btn) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+:where(button:hover, .ig-btn:hover) {
+  border-color: var(--border-hover);
+  background: var(--hover);
+}
+
+:where(button.is-active, .ig-btn.is-active) {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Single solid-accent primary CTA per view (forbidGradientButtons & forbidNeonOuterGlow) */
+:where(button.primary, .ig-btn-primary) {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+:where(button.primary:hover, .ig-btn-primary:hover) {
+  background: var(--accent);
+  color: var(--accent-text);
+  filter: brightness(1.06);
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  transition: border-color 120ms ease;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus, select:focus, textarea:focus) {
+  outline: none;
+  border-color: var(--accent);
+}
     /* @generated-tokens-end */
 
     /* =========================================================================
        Standalone Semantic Layout Styles (100% Offline, Zero CDN Dependency)
        ========================================================================= */
-    * { box-sizing: border-box; }
+    :root,
+    :root[data-theme="dark"] {
+      --code-bg: #0c0e13;
+      --code-border: rgba(255, 255, 255, 0.10);
+      --code-header: #8f95a6;
+      --code-comment: #8c96ad;
+      --code-plain: #38e8b0;
+      --code-kw: #f42eb1;
+      --code-type: #17e8e2;
+      --canvas-dot: rgba(143, 149, 166, 0.16);
+      --fade-edge: rgba(12, 14, 19, 0.92);
+    }
+    :root[data-theme="light"] {
+      --code-bg: #eef0f6;
+      --code-border: rgba(15, 18, 28, 0.12);
+      --code-header: #5e6478;
+      --code-comment: #5a6277;
+      --code-plain: #0b7a55;
+      --code-kw: #b8147d;
+      --code-type: #007a77;
+      --canvas-dot: rgba(94, 100, 120, 0.16);
+      --fade-edge: rgba(244, 245, 248, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--muted) 38%, transparent) transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted) 34%, transparent);
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cyan);
+      background-clip: content-box;
+    }
+
+    :is(button, [role="button"], a, input, select, textarea, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
 
     body {
       margin: 0;
-      padding: 10px var(--tile-gap-out) 38px var(--tile-gap-out);
+      padding: 12px var(--tile-gap-out) 38px var(--tile-gap-out);
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 12%, color-mix(in srgb, var(--cyan) 12%, transparent), transparent 36%),
-        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--purple) 13%, transparent), transparent 40%),
-        radial-gradient(circle at 52% 92%, color-mix(in srgb, var(--magenta) 10%, transparent), transparent 44%);
+      background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.025), transparent 65%);
       background-attachment: fixed;
       color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
+      font-family: var(--font-terminal, var(--font-mono));
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "liga" 1, "calt" 1;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
@@ -179,8 +352,9 @@
 
     .ig-hidden { display: none !important; }
 
-    /* Floating Waybar Top Island */
+    /* Floating Waybar Top Island with colorful Hyprland outline */
     .ig-waybar {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -191,8 +365,28 @@
       backdrop-filter: var(--tile-blur);
       -webkit-backdrop-filter: var(--tile-blur);
       border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
+      border-radius: var(--tile-radius);
       box-shadow: var(--shadow-card);
+    }
+    .ig-waybar::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: var(--grad-border-active);
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: var(--waybar-outline-rest, 0.65);
+      pointer-events: none;
+      transition: opacity 120ms var(--hypr-quick);
+    }
+    .ig-waybar:hover::after,
+    .ig-waybar:focus-within::after {
+      opacity: 1;
     }
 
     .ig-row-scroll {
@@ -223,11 +417,10 @@
       transform: translateY(-1px);
     }
     .ig-pill.active {
-      background: var(--grad-brand);
-      color: var(--accent-text);
-      border-color: transparent;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--cyan);
       font-weight: 600;
-      box-shadow: 0 0 16px color-mix(in srgb, var(--cyan) 30%, transparent);
     }
 
     .ig-btn-sm {
@@ -240,11 +433,11 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      transition: background 140ms ease, border-color 140ms ease, transform 140ms var(--hypr-ease);
+      transition: background 120ms ease, border-color 120ms ease, transform 120ms var(--hypr-ease);
     }
     .ig-btn-sm:hover {
       background: var(--hover);
-      border-color: var(--cyan);
+      border-color: var(--border-hover);
       transform: translateY(-1px);
     }
     .ig-btn-sm.is-on {
@@ -254,10 +447,69 @@
       font-weight: 600;
     }
 
+    .ig-btn-xs {
+      appearance: none;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--muted);
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .ig-btn-xs:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--hover);
+    }
+    .ig-btn-xs.is-ok {
+      color: var(--ok);
+      border-color: color-mix(in srgb, var(--ok) 50%, transparent);
+    }
+
+    .ig-seg-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .ig-seg-group .ig-btn-sm {
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      padding: 4px 9px;
+      color: var(--muted);
+      font-size: 11.5px;
+      transform: none;
+    }
+    .ig-seg-group .ig-btn-sm:hover {
+      background: var(--hover);
+      color: var(--text);
+      border-color: transparent;
+      transform: none;
+    }
+    .ig-seg-group .ig-btn-sm.is-on {
+      background: var(--surface-elevated);
+      color: var(--cyan);
+      border-color: color-mix(in srgb, var(--cyan) 55%, var(--border));
+      font-weight: 600;
+    }
+
     .ig-gradient-bar {
-      height: 3px;
+      height: 2px;
       border-radius: var(--radius-pill);
       background: var(--grad-bar);
+      opacity: 0.72;
     }
 
     .ig-badge {
@@ -283,31 +535,235 @@
 
     /* =========================================================================
        WORKSPACE 1A: DESKTOP 2D TOP-TO-BOTTOM SPATIAL FLOWCHART (DAG)
+       Outer .hypr-tile stays overflow:visible so ::after 2px gradient ring is
+       never clipped; inner .ig-dag-clip + #dagScrollViewport owns scrolling.
        ========================================================================= */
+    .ig-dag-frame {
+      overflow: visible;
+      padding: 0;
+    }
+
+    .ig-dag-clip {
+      position: relative;
+      overflow: hidden;
+      border-radius: calc(var(--tile-radius) - 1px);
+      display: flex;
+      flex-direction: column;
+      background-color: color-mix(in srgb, var(--bg) 52%, transparent);
+      background-image: radial-gradient(circle at 1px 1px, var(--canvas-dot) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    .ig-dag-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr) auto;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .ig-dag-viewport-wrap {
+      grid-column: 1;
+      grid-row: 1;
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     .ig-dag-viewport {
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 14px 10px;
-      border-radius: var(--tile-radius);
+      overflow: auto;
+      overscroll-behavior: contain;
+      max-height: clamp(460px, 72vh, 860px);
+      min-height: 360px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding: 0;
+    }
+    .ig-dag-viewport::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .ig-dag-viewport.is-panning {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .ig-dag-viewport.is-panning * {
+      cursor: grabbing !important;
+    }
+
+    .ig-dag-fade {
+      position: absolute;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+    .ig-dag-fade.is-visible { opacity: 1; }
+    .ig-dag-fade-left {
+      top: 0; bottom: 0; left: 0; width: 32px;
+      background: linear-gradient(90deg, var(--fade-edge), transparent);
+    }
+    .ig-dag-fade-right {
+      top: 0; bottom: 0; right: 0; width: 32px;
+      background: linear-gradient(270deg, var(--fade-edge), transparent);
+    }
+    .ig-dag-fade-top {
+      left: 0; right: 0; top: 0; height: 26px;
+      background: linear-gradient(180deg, var(--fade-edge), transparent);
+    }
+    .ig-dag-fade-bottom {
+      left: 0; right: 0; bottom: 0; height: 26px;
+      background: linear-gradient(0deg, var(--fade-edge), transparent);
+    }
+
+    /* Bespoke Integrum In-Box Scrollbars */
+    .ig-scrollbar {
+      display: flex;
+      align-items: center;
+      background: color-mix(in srgb, var(--waybar-surface) 92%, var(--bg));
+      user-select: none;
+      touch-action: none;
+      z-index: 5;
+    }
+    .ig-scrollbar.is-hidden {
+      display: none !important;
+    }
+    .ig-scrollbar-x {
+      grid-column: 1;
+      grid-row: 2;
+      flex-direction: row;
+      height: 16px;
+      border-top: 1px solid var(--border);
+      padding: 0 2px;
+      gap: 2px;
+    }
+    .ig-scrollbar-y {
+      grid-column: 2;
+      grid-row: 1;
+      flex-direction: column;
+      width: 16px;
+      border-left: 1px solid var(--border);
+      padding: 2px 0;
+      gap: 2px;
+    }
+    .ig-sb-step {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1;
+      padding: 0;
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 120ms ease, background 120ms ease;
+    }
+    .ig-sb-step:hover {
+      color: var(--cyan);
+      background: var(--hover);
+    }
+    .ig-sb-track {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--border) 60%, transparent);
+      cursor: pointer;
+    }
+    .ig-scrollbar-x .ig-sb-track {
+      height: 8px;
+    }
+    .ig-scrollbar-y .ig-sb-track {
+      width: 8px;
+    }
+    .ig-sb-thumb {
+      position: absolute;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--muted) 48%, transparent);
+      border: 1px solid color-mix(in srgb, var(--cyan) 22%, transparent);
+      cursor: grab;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .ig-scrollbar-x .ig-sb-thumb {
+      top: 0; bottom: 0; left: 0;
+      min-width: 36px;
+    }
+    .ig-scrollbar-y .ig-sb-thumb {
+      left: 0; right: 0; top: 0;
+      min-height: 36px;
+    }
+    .ig-sb-thumb:hover {
+      background: color-mix(in srgb, var(--cyan) 55%, var(--muted));
+      border-color: color-mix(in srgb, var(--cyan) 80%, transparent);
+    }
+    .ig-sb-thumb.is-dragging {
+      cursor: grabbing;
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+    .ig-sb-corner {
+      grid-column: 2;
+      grid-row: 2;
+      width: 16px;
+      height: 16px;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      background: color-mix(in srgb, var(--waybar-surface) 92%, var(--bg));
+    }
+    .ig-sb-corner.is-hidden {
+      display: none !important;
+    }
+
+    .ig-dag-statusbar {
+      border-top: 1px solid var(--border);
+      background: var(--waybar-surface);
+      padding: 5px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .ig-dag-stage {
+      position: relative;
+      margin: 0 auto;
+      flex: 0 0 auto;
     }
 
     .ig-dag-canvas {
       position: relative;
-      min-width: 1290px;
-      margin: 0 auto;
+      width: max-content;
+      min-width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 54px; /* generous space for crisp Bezier arrowheads */
+      align-items: center;
+      gap: 56px; /* generous space for crisp Bezier arrowheads */
       transform-origin: top left;
-      padding: 12px 6px 16px 6px;
+      padding: 34px 28px 26px 28px;
     }
 
     /* Responsive Fit-Width 2D Box-and-Arrow Flowchart (Default on Mobile / Narrow Screens) */
     .ig-dag-canvas.is-fit-2d {
-      min-width: 0;
+      position: relative;
       width: 100%;
-      gap: 38px;
-      padding: 14px 2px 16px 2px;
+      min-width: 0;
+      gap: 40px;
+      padding: 28px 14px 20px 14px;
     }
 
     .ig-dag-svg {
@@ -332,6 +788,7 @@
     .ig-dag-row {
       position: relative;
       z-index: 2;
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -350,20 +807,24 @@
     .ig-dag-row-label {
       position: absolute;
       left: 0;
-      top: -20px;
+      top: -24px;
+      z-index: 3;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 7px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
-      opacity: 0.9;
       pointer-events: none;
       white-space: nowrap;
     }
     .ig-dag-canvas.is-fit-2d .ig-dag-row-label {
       left: 2px;
-      top: -18px;
+      top: -22px;
     }
 
     .ig-dag-node {
@@ -380,11 +841,11 @@
       flex: 0 0 auto;
       outline: none;
     }
-    .ig-dag-node.sz-root { width: 300px; text-align: center; align-items: stretch; padding: 12px 16px; }
-    .ig-dag-node.sz-trunk { width: 280px; }
-    .ig-dag-node.sz-svc { width: 118px; padding: 8px 8px; }
-    .ig-dag-node.sz-app { width: 192px; padding: 10px 11px; }
-    .ig-dag-node.sz-out { width: 268px; padding: 10px 12px; }
+    .ig-dag-node.sz-root { width: 316px; text-align: center; align-items: stretch; padding: 12px 16px; }
+    .ig-dag-node.sz-trunk { width: 290px; }
+    .ig-dag-node.sz-svc { width: 152px; padding: 9px 10px; }
+    .ig-dag-node.sz-app { width: 190px; padding: 10px 12px; }
+    .ig-dag-node.sz-out { width: 274px; padding: 10px 12px; }
 
     /* Mobile / Narrow 2-Column Spatial 2D Box Geometry (crisp >=12px labels!) */
     .ig-dag-canvas.is-fit-2d .ig-dag-node.sz-root {
@@ -443,21 +904,21 @@
       width: 24px;
       height: 24px;
       min-width: 24px;
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--accent-soft);
-      color: var(--cyan);
+      background: var(--surface-elevated);
+      color: var(--muted);
       font-family: var(--font-mono);
       font-size: 13px;
       line-height: 1;
       padding: 0;
       flex-shrink: 0;
-      transition: transform 140ms var(--hypr-ease), border-color 140ms ease, background 140ms ease;
+      transition: transform 120ms var(--hypr-ease), border-color 120ms ease, background 120ms ease, color 120ms ease;
     }
     .ig-dag-expand-btn:hover {
-      border-color: var(--cyan);
-      background: color-mix(in srgb, var(--cyan) 22%, transparent);
-      transform: scale(1.06);
+      border-color: var(--border-hover);
+      color: var(--text);
+      transform: scale(1.04);
     }
     .ig-dag-expand-btn.is-open {
       background: var(--cyan);
@@ -493,21 +954,26 @@
     }
 
     .ig-dag-node.is-dimmed { opacity: 0.24; }
+    .ig-dag-node::after { opacity: 0.22; }
+    .ig-dag-node:hover::after,
+    .ig-dag-node:focus-within::after,
+    .ig-dag-node.tile-active::after,
+    .ig-dag-node.is-selected::after { opacity: 1; }
     .ig-dag-node.is-dimmed.is-expanded { opacity: 0.92; }
     .ig-dag-node.is-upstream {
-      border-color: var(--cyan);
+      border: 1.5px solid var(--cyan);
       background: var(--card-active);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--cyan) 28%, transparent);
+      box-shadow: var(--shadow-tile-active);
     }
     .ig-dag-node.is-downstream {
-      border-color: var(--magenta);
+      border: 1.5px solid var(--magenta);
       background: var(--card-active);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--magenta) 28%, transparent);
+      box-shadow: var(--shadow-tile-active);
     }
     .ig-dag-node.is-selected {
       background: var(--card-active);
-      box-shadow: 0 0 26px color-mix(in srgb, var(--cyan) 36%, transparent), 0 0 18px color-mix(in srgb, var(--magenta) 24%, transparent);
-      transform: translateY(-2px);
+      box-shadow: var(--shadow-tile-active);
+      transform: translateY(-1px);
     }
 
     .ig-dag-title {
@@ -604,12 +1070,24 @@
     }
 
     .ig-code-panel {
-      background: #0b0916;
-      color: #f3f1fa;
-      border: 1px solid rgba(23, 232, 226, 0.30);
+      background: var(--code-bg);
+      color: var(--text);
+      border: 1px solid var(--code-border);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       overflow-x: auto;
+    }
+    .ig-code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--code-border);
+      font-size: 11px;
+      color: var(--code-header);
+      font-family: var(--font-mono);
     }
     .ig-code-panel pre {
       margin: 0;
@@ -644,13 +1122,8 @@
       align-items: flex-start;
       overflow-x: auto;
       gap: 14px;
-      padding: 2px 2px 14px 2px;
+      padding: 4px 4px 12px 4px;
       scroll-behavior: smooth;
-    }
-    .ig-kanban-track::-webkit-scrollbar { height: 9px; }
-    .ig-kanban-track::-webkit-scrollbar-thumb {
-      background: color-mix(in srgb, var(--cyan) 38%, var(--border));
-      border-radius: 999px;
     }
 
     .ig-kcol {
@@ -742,7 +1215,7 @@
 
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
         <span id="waybarTelemetryPill" class="ig-badge ig-badge-built">● 38/38 + 247/247 Tests</span>
-        <button type="button" id="themeToggleBtn" class="ig-btn-sm" title="Switch Dark / Light Theme">☾ Dark</button>
+        <button type="button" id="themeToggleBtn" class="ig-btn-sm" title="Switch Dark / Light Theme">[dark]</button>
       </div>
     </header>
 
@@ -761,16 +1234,18 @@
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <button type="button" class="ig-btn-sm is-on" id="modeDagBtn">2D Flowchart</button>
-            <button type="button" class="ig-btn-sm" id="modeFitBtn" title="Wrap tiers into crisp 2-column 2D flowchart rows for phones & narrow windows">Fit Width 2D</button>
-            <button type="button" class="ig-btn-sm" id="modeWideBtn" title="Full wide 5-row desktop poster canvas (pan/zoom on mobile)">Wide Poster 2D</button>
-            <button type="button" class="ig-btn-sm" id="modeTreeBtn">Outline List</button>
-            <span id="zoomControls" style="display:inline-flex;gap:4px;">
+            <div class="ig-seg-group" role="group" aria-label="Flowchart layout mode">
+              <button type="button" class="ig-btn-sm is-on" id="modeWideBtn" title="Full wide 5-row desktop poster canvas with in-box scroll &amp; pan">Wide Poster 2D</button>
+              <button type="button" class="ig-btn-sm" id="modeFitBtn" title="Wrap tiers into crisp 2-column 2D flowchart rows for phones &amp; narrow windows">Fit Width 2D</button>
+              <button type="button" class="ig-btn-sm" id="modeTreeBtn" title="Collapsible hierarchical outline list">Outline List</button>
+            </div>
+            <div id="zoomControls" class="ig-seg-group" role="group" aria-label="Flowchart zoom level">
+              <button type="button" class="ig-btn-sm" data-zoom="fit" title="Auto-fit entire width inside the box">Fit</button>
               <button type="button" class="ig-btn-sm" data-zoom="0.7">70%</button>
               <button type="button" class="ig-btn-sm" data-zoom="0.85">85%</button>
               <button type="button" class="ig-btn-sm is-on" data-zoom="1">100%</button>
               <button type="button" class="ig-btn-sm" data-zoom="1.15">115%</button>
-            </span>
+            </div>
             <button type="button" class="ig-btn-sm ig-hidden" id="btnCollapseBoxes">Collapse Boxes</button>
             <button type="button" class="ig-btn-sm" id="btnResetFlow">Reset / Full Map</button>
           </div>
@@ -787,11 +1262,51 @@
         </div>
       </div>
 
-      <!-- DESKTOP 2D SPATIAL DAG VIEW -->
-      <div id="desktopDagView" class="hypr-tile ig-dag-viewport">
-        <div id="dagCanvasInner" class="ig-dag-canvas">
-          <svg id="dagSvg" class="ig-dag-svg" aria-hidden="true"></svg>
-          <!-- 5 Horizontal Tiers Rendered Here -->
+      <!-- DESKTOP 2D SPATIAL DAG VIEW (Outer border never clips; inner viewport scrolls with bespoke scrollbars) -->
+      <div id="desktopDagView" class="hypr-tile ig-dag-frame">
+        <div class="ig-dag-clip">
+          <div class="ig-dag-body">
+            <div class="ig-dag-viewport-wrap">
+              <div id="dagFadeLeft" class="ig-dag-fade ig-dag-fade-left" aria-hidden="true"></div>
+              <div id="dagFadeRight" class="ig-dag-fade ig-dag-fade-right" aria-hidden="true"></div>
+              <div id="dagFadeTop" class="ig-dag-fade ig-dag-fade-top" aria-hidden="true"></div>
+              <div id="dagFadeBottom" class="ig-dag-fade ig-dag-fade-bottom" aria-hidden="true"></div>
+              <div id="dagScrollViewport" class="ig-dag-viewport" tabindex="0" role="region" aria-label="Scrollable 2D ecosystem flowchart">
+                <div id="dagStage" class="ig-dag-stage">
+                  <div id="dagCanvasInner" class="ig-dag-canvas">
+                    <svg id="dagSvg" class="ig-dag-svg" aria-hidden="true"></svg>
+                    <!-- 5 Horizontal Tiers Rendered Here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="dagScrollbarY" class="ig-scrollbar ig-scrollbar-y is-hidden" role="scrollbar" aria-controls="dagScrollViewport" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <button type="button" id="dagScrollStepUp" class="ig-sb-step" aria-label="Scroll flowchart up" title="Scroll up">&#9650;</button>
+              <div id="dagTrackY" class="ig-sb-track">
+                <div id="dagThumbY" class="ig-sb-thumb"></div>
+              </div>
+              <button type="button" id="dagScrollStepDown" class="ig-sb-step" aria-label="Scroll flowchart down" title="Scroll down">&#9660;</button>
+            </div>
+
+            <div id="dagScrollbarX" class="ig-scrollbar ig-scrollbar-x is-hidden" role="scrollbar" aria-controls="dagScrollViewport" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <button type="button" id="dagScrollStepLeft" class="ig-sb-step" aria-label="Scroll flowchart left" title="Scroll left">&#9664;</button>
+              <div id="dagTrackX" class="ig-sb-track">
+                <div id="dagThumbX" class="ig-sb-thumb"></div>
+              </div>
+              <button type="button" id="dagScrollStepRight" class="ig-sb-step" aria-label="Scroll flowchart right" title="Scroll right">&#9654;</button>
+            </div>
+
+            <div id="dagScrollCorner" class="ig-sb-corner is-hidden" aria-hidden="true"></div>
+          </div>
+
+          <div class="ig-dag-statusbar">
+            <span id="dagViewportInfo">drag canvas or scroll &middot; 100%</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" id="btnCenterMap" class="ig-btn-xs" title="Center selected node or full map inside the viewport">[center]</button>
+              <button type="button" id="btnFitZoom" class="ig-btn-xs" title="Auto-fit entire flowchart width inside the viewport">[fit box]</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -810,7 +1325,7 @@
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
           <div>
             <h2 style="margin:0;font-size:17px;font-weight:700;">Ecosystem Delivery Pipeline (Scroll Left &rarr; Right)</h2>
-            <div style="font-size:12px;color:var(--muted);">Clear horizontal progression from Moonshot &amp; Hardware Specs &rarr; Next-Wave Core &rarr; Human UI / Seeding &rarr; Shipped &amp; Passing Tests ✓</div>
+            <div style="font-size:12px;color:var(--muted);">Clear horizontal progression from Moonshot &amp; Hardware Specs &rarr; Next-Wave Core &rarr; Human UI / Seeding &rarr; Shipped &amp; Passing Tests [ok]</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="ig-btn-sm" id="kScrollLeft">◀ Scroll Left</button>
@@ -946,12 +1461,12 @@
         ]
       },
       {
-        id: "dag-design-hw", row: 1, sz: "sz-trunk", title: "Design, Studios & Open RISC-V", sub: "Tokens · VRM/Flora · Hardware", status: "built",
-        crate: "DESIGN_TOKENS + Studios + CairnTag/", file: "DESIGN_TOKENS.json · scripts/sync-design-tokens.mjs",
-        plain: "Single-source styling pipeline (CSS, Hyprland, Waybar, SwiftUI, Compose + community theme packs), human-authored VRM/Flora studios, and blob-free open RISC-V hardware blueprints.",
+        id: "dag-design-hw", row: 1, sz: "sz-trunk", title: "Design, Studios & Open RISC-V", sub: "Tokens · Stramin/VRM/Flora · HW", status: "built",
+        crate: "DESIGN_TOKENS + Stramin + Studios", file: "DESIGN_TOKENS.json · Stramin/ · scripts/sync-design-tokens.mjs",
+        plain: "Single-source styling pipeline (CSS, Hyprland, Waybar, SwiftUI, Compose + community theme packs), flagship Stramin design/logo/UI/site studio, QR Sheet Studio, human-authored VRM/Flora 3D studios, and blob-free open RISC-V hardware blueprints.",
         components: [
-          { t: "5-Target + Explorer Token Sync", s: "built", d: "One JSON edit keeps desktop, mobile, VR & docs unified." },
-          { t: "Character & Flora Studios", s: "built", d: "Parametric <4 KB JSON recipes for avatars & Solarpunk flora." },
+          { t: "7-Target Token Sync -> Stramin", s: "built", d: "Auto-syncs DESIGN_TOKENS.json across native, web & Stramin studio." },
+          { t: "Character, Flora & QR Sheet Studios", s: "built", d: "Parametric <4 KB JSON recipes for avatars/flora + ISO Level-H vector QR sheets." },
           { t: "RISC-V Open Hardware Ladder", s: "next", d: "RP2350 TrailHead/BaseCamp -> CairnExplorer -> RVA23 SeedBox." }
         ]
       },
@@ -964,7 +1479,8 @@
         components: [
           { t: "did:synmesh Root/Device Keys", s: "built", d: "Ed25519 genesis + delegated signing/encryption keys." },
           { t: "keylog.jsonl Rotation", s: "built", d: "Revoke a lost phone with zero central server." },
-          { t: "Day-1 Solo Drawer-Coin & QR Kit", s: "built", d: "98 B cairntag.org:rk1 passphrase+UID-bound rescue (after 3rd stamp!)." }
+          { t: "Day-1 Solo Drawer-Coin & QR Kit", s: "built", d: "98 B cairntag.org:rk1 passphrase+UID-bound rescue (after 3rd stamp!)." },
+          { t: "Unified Neighborhood/Org Quorum (Spec 06)", s: "next", d: "1 did:synmesh primitive: k-of-n stewards, dept MLS, per-space name/avatar & browserPreview." }
         ],
         code: `// [PLAIN ENGLISH] Every device gets its own delegated key under your permanent did:synmesh.
 // If your phone is stolen, rotate_root() appends a signed revocation to keylog.jsonl so your
@@ -1044,7 +1560,7 @@ pub fn can_serve_waypoint(&self, waypoint_hash: &str, hint_geohash: Option<&str>
       {
         id: "svc-llm", row: 2, sz: "sz-svc", title: "Shared Local LLM & i18n", sub: "1 mmap 3B-4B", status: "next",
         crate: "synmeshd + syn.i18n.v1", file: "ECOSYSTEM_MAP.md §3 (Unified Local AI)",
-        plain: "ONE single mmap-loaded Qwen-3 / Gemma-3 (3B-4B GGUF/MLX) inside synmeshd serves BOTH Anamnesis tutoring/structuring AND instant Translation across all apps (zero duplicate 2-3 GB downloads!). Mains-powered BaseCamps run 8B-14B regional glossaries for public Freenet syn.i18n.v1 caches.",
+        plain: "ONE single mmap-loaded Qwen-3 / Gemma-3 (3B-4B GGUF/MLX) inside synmeshd serves Anamnesis tutoring/structuring, instant Translation across all apps, AND Stramin in-app page/poster/handbill Language Variants (syn.i18n.v1) with zero duplicate 2-3 GB downloads. Mains-powered BaseCamps run 8B-14B regional glossaries for public Freenet syn.i18n.v1 caches.",
         components: [
           { t: "Single mmap 3B-4B Model", s: "next", d: "Shared across Anamnesis & Translation with idle eviction." },
           { t: "Priority Preemption + 20 MB LoRAs", s: "next", d: "Live taps/chats preempt background batch jobs." },
@@ -1140,17 +1656,16 @@ pub fn resolve(&self, lat_deg: f64, lon_deg: f64) -> Option<OsmAdminResolution> 
 }`
       },
       {
-        id: "svc-tok-stud", row: 2, sz: "sz-svc", title: "Tokens, VRM & Flora", sub: "Themes & 3D Packs", status: "built",
+        id: "svc-tok-stud", row: 2, sz: "sz-svc", title: "Tokens, VRM & Flora", sub: "7-Target Sync + 3D Studios", status: "built",
         crate: "DESIGN_TOKENS + Studios", file: "scripts/sync-design-tokens.mjs",
-        plain: "Single-source DESIGN_TOKENS.json generates CSS, Hyprland, Waybar, SwiftUI, Kotlin Compose & this explorer—plus human-authored VRM avatars and procedural Flora Studio trees/bio-lamps that also restyle the 3D World Twin!",
+        plain: "Single-source DESIGN_TOKENS.json generates CSS, Hyprland, Waybar, SwiftUI, Kotlin Compose, Stramin tokens & this explorer—paired with Character Studio (VRM 1.0), Flora Studio, and QR Sheet Studio!",
         components: [
+          { t: "7-Target Token Sync Pipeline", s: "built", d: "Generates CSS, Hyprland, Waybar, SwiftUI, Compose & Stramin tokens." },
           { t: "Auto-Synced Tokens + Theme Packs", s: "built", d: "Testable live inside Workspace 4 (Theme Pack Lab)." },
-          { t: "Character & Flora Studios", s: "built", d: "<4 KB JSON recipes -> VRM 1.0 & Solarpunk flora packs." }
+          { t: "Character, Flora & QR Sheet Studios", s: "built", d: "<4 KB JSON recipes -> VRM 1.0, Solarpunk flora & vector QR sheets." }
         ],
-        code: `// [PLAIN ENGLISH] Running 'node scripts/sync-design-tokens.mjs' updates all 6 targets at once:
-// themes/hyprland/integrum.conf · themes/waybar/* · themes/css/integrum-tokens.css
-// themes/swift/IntegrumDesignTokens.swift · themes/kotlin/IntegrumDesignTokens.kt
-// docs/architecture-explorer/index.html (/* @generated-tokens-start */ block)`
+        code: `// [PLAIN ENGLISH] Single-source DESIGN_TOKENS.json compiler generating CSS, Hyprland,
+// Waybar, SwiftUI, Compose, Stramin tokens & Architecture Explorer live telemetry!`
       },
 
       // Row 3 (6 Flagship Applications & Engines)
@@ -1190,14 +1705,52 @@ pub enum RecommendedNodeRole {
 }`
       },
       {
-        id: "app-holovia", row: 3, sz: "sz-app", title: "Holovia Social, Home & Mailbox", sub: "VR/3D Hub · Friends · Portals", status: "next",
-        crate: "Holovia Launcher", file: "ECOSYSTEM_ARCHITECTURE.md",
-        plain: "Your 3D/VR Virtual Home, front-door Neighborhood switcher (social spaces), cross-surface Mailbox, Bulletin Board, and Party Portal spawner — also serving as the native Solarpunk style pack for the 3D World Twin!",
+        id: "app-stramin", row: 3, sz: "sz-app", title: "Stramin", sub: "Logos · Vector · Sites · i18n", status: "built",
+        crate: "Stramin/src", file: "Stramin/src/core/engine.js",
+        plain: "Flagship open design studio unifying graphic, UI/UX, site & print workflows with Layer-1 simplicity globally and per-element progressive depth—100% offline single-file dist/index.html (28/28 tests), 8 surfaces + Project Overview, Vector Studio (Bézier curves, planar Booleans, magnetic snapping, drag-drop, Z-order, Color Harmony), Page & Graphic Variants, Collections + Gallery Lightbox, Shared Synmesh LLM Translation (syn.i18n.v1), Synmesh Kanban links (syn.link.v1), Freenet .html & Reticulum .mu publishing, and Rule #1 .flow.md handoff specs.",
         components: [
-          { t: "Mailbox & Neighborhood Social", s: "next", d: "Same DMs arrive on 2D phone and as letters in 3D Home." },
+          { t: "Vector, Booleans & Magnetic Snap", s: "built", d: "Bézier pen, planar Union/Subtract/Intersect/Exclude, icons, presets, drag-drop & Z-order." },
+          { t: "Unified Workspace, Variants & Collections", s: "built", d: "Mobile-ready 6-tab sidebar, Project Overview, Color Harmony, size/theme variants & lightbox." },
+          { t: "Synmesh LLM Translation (syn.i18n.v1) & Kanban Links", s: "built", d: "Loopback :47291/Ollama/llama.cpp Language Variants + synmesh://kanban task links." },
+          { t: "Desktop Wrapper & Spatial Panel Spread", s: "next", d: "Tauri + synmeshd shell and stretch goal expanding 1 page into 3D floating panels." }
+        ],
+        code: `// [PLAIN ENGLISH] Flagship Stramin studio (logos, vector, UI/UX, sites & print) with Layer-1
+// depth, Booleans, Synmesh LLM syn.i18n.v1 translation, Kanban links & Freenet/Reticulum export!`
+      },
+      {
+        id: "app-umbau", row: 3, sz: "sz-app", title: "Umbau (3D Studio)", sub: "Parametric 3D · Flora · VRM · Physics", status: "built",
+        crate: "synmesh/Umbau (153 tests)", file: "Umbau/flora-studio/src/index.js",
+        plain: "Unified parametric 3D creation studio powering Holovia, the 3D Map / Mimesis world, and architecture/design workflows with Layer-1 drag-and-drop simplicity and per-element progressive physical/material simulation depth on demand (143 Character Studio tests + 10 Flora Studio tests).",
+        components: [
+          { t: "character-studio", s: "built", d: "Parametric VRM 1.0 avatars, hair lock grooming & 2D mm sewing patterns (143 tests)." },
+          { t: "flora-studio", s: "built", d: "2,277 botanical/fungi/rock presets, Solarpunk hybrids & VR splines (10 tests)." },
+          { t: "Unified Tauri + WebGPU Host & World Brushes", s: "next", d: "Single parametric 3D app wrapping Characters, Flora, Worlds & Buildings on synmesh-core." },
+          { t: "Progressive Physical Material & Simulation Lenses", s: "next", d: "Per-element physical cards (density, stiffness, R-value, acoustics, IOR, gsm) & opt-in sims." }
+        ]
+      },
+      {
+        id: "app-holovia", row: 3, sz: "sz-app", title: "Holovia & Comm / Social", sub: "3D Home · Threads · syn.emoji.v1", status: "next",
+        crate: "Holovia + Neighborhood Comm", file: "docs/domains/IDENTITY_MAILBOX_AND_SOCIAL.md",
+        plain: "Your 3D/VR Virtual Home, unified Neighborhood/Org switcher (fully featured out of the box), Holovia 2D<->3D Video/Spatial Call Bridge (VR/AR in-world + mobile/desktop viewing everyone in-world), default + per-Neighborhood display name & 3D VRM avatar overrides, Fluxer/Slack/Discord-style 2D messenger (zero homeservers, <30s QR join, Slack side-pane threads, syn.link.v1, LXMF offline), open human-drawn syn.emoji.v1 packs, and Party Portal spawner!",
+        components: [
+          { t: "Mailbox, Slack Threads & syn.link.v1", s: "next", d: "Side-pane threads, Also-send-to-channel, Signal/SMS bridge & board links." },
+          { t: "2D<->3D Spatial Call Bridge & Overrides", s: "next", d: "VR/AR + mobile/desktop share calls; per-Neighborhood display name & 3D avatar." },
+          { t: "Portable syn.emoji.v1 Packs", s: "next", d: "Human-drawn, zero-paywall, open by default ([\"*\"]): 1st- & 3rd-party apps, Comm, Holovia & Social." },
           { t: "Party Portal Handoff", s: "next", d: "Step into CairnEngine or 3rd-party games together." },
           { t: "Native Solarpunk Style Pack", s: "built", d: "HoloviaToon/Painterly shaders + Flora Studio assets." }
         ]
+      },
+      {
+        id: "app-workspace", row: 3, sz: "sz-app", title: "Project & Workspace Hub", sub: "Action Sheet <-> Board · CRDT", status: "next",
+        crate: "syn.project.v1 (Spec 07)", file: "schemas/project-workspace.schema.json",
+        plain: "Separate focused install (shared Vault) delivering unified Neighborhood/Org collaborative workspace bundles — replacing Google Drive sprawl and fragile homelab servers. One nested Loro CRDT Work Tree projects simultaneously into Action Sheet, Board (Stack Cards), Timeline, My Plate & 3D Holovia spatial panels — with dynamic rollups, browserPreview invite continuity, deterministic critical-path burn warnings (no AI-generated summaries), zero-guilt Pass-the-baton stale nudges, CRDT Notes/Rosters, sealed syn.form.v1 petition intake & extensible syn.link.v1 links.",
+        components: [
+          { t: "Action Sheet <-> Board <-> Timeline", s: "next", d: "Per-user view lenses over one nested WorkNode tree + Playbook templates." },
+          { t: "Deterministic Slack & Burn Warnings", s: "next", d: "Critical-path math + Pass-the-baton stale nudges (no AI summaries)." },
+          { t: "Org/Dept CRDT Bundles & Sign-Offs", s: "next", d: "Plain .md/.csv projections, live iroh cursors & signed steward approvals." },
+          { t: "Sealed syn.form.v1 & syn.link.v1", s: "next", d: "Blind X25519 petition/RSVP rows + links to Stramin, threads & 3rd-party apps." }
+        ],
+        code: `// [PLAIN ENGLISH] Dynamic parent rollups + deterministic critical-path slack\n// (no AI-generated summaries of human work).`
       },
       {
         id: "app-navigator", row: 3, sz: "sz-app", title: "Multimodal Navigator", sub: "Walk · Bike · Transit · KR Local", status: "next",
@@ -1210,11 +1763,12 @@ pub enum RecommendedNodeRole {
         ]
       },
       {
-        id: "app-web-mob", row: 3, sz: "sz-app", title: "cairntag.org & Mobile Shells", sub: "<10s Hook · CoreNFC · NfcA", status: "built",
-        crate: "cairntag-edge + mobile/", file: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift (lines 61-90)",
-        plain: "Zero-DB static edge hook giving strangers <10s browser magic + Safari stamp continuity, paired with stock iPhone CoreNFC and Zero-GMS Android NfcA read-back-verified atomic coin sealing.",
+        id: "app-web-mob", row: 3, sz: "sz-app", title: "Edge Mirrors & Mobile Shells", sub: "cairntag + synmesh-edge · NFC", status: "built",
+        crate: "cairntag-edge + synmesh-edge + mobile/", file: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift (lines 61-90)",
+        plain: "Zero-DB static edge hook giving strangers <10s browser magic (expanding into synmesh-edge for Stramin syn.site.v1 HTTPS mirrors & blind X25519 syn.form.v1 petition drop-boxes), paired with stock iPhone CoreNFC and Zero-GMS Android NfcA read-back-verified atomic coin sealing.",
         components: [
           { t: "Static Edge + Stateless Drop-Box", s: "built", d: "Day-1 signed WaypointUpsert + Hashcash PoW 3-key maintenance." },
+          { t: "synmesh-edge Stramin Mirrors & Forms", s: "next", d: "Verified syn.site.v1 HTTPS pools + blind X25519 syn.form.v1 drop-box." },
           { t: "Anti-Griefing Opt-Out Verifier", s: "built", d: "Public commons protected; private parcel needs raw on-chip r2 EEPROM proof." },
           { t: ".well-known Universal/App Links", s: "built", d: "Excludes /v1/*, /ingest/*, /dispute/* from app hijacking." },
           { t: "Atomic OTP Sealer + uidLineage", s: "built", d: "Read-Back Verify -> Blow OTP + signed damaged-chip rotation." }
@@ -1295,8 +1849,15 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       ["svc-id", "app-cairnengine"], ["svc-vault", "app-cairnengine"], ["svc-net", "app-cairnengine"],
       ["svc-nfc", "app-cairnengine"], ["svc-pos", "app-cairnengine"], ["svc-rf", "app-cairnengine"], ["svc-geo", "app-cairnengine"],
 
+      ["svc-id", "app-stramin"], ["svc-vault", "app-stramin"], ["svc-ipc", "app-stramin"], ["svc-net", "app-stramin"], ["svc-llm", "app-stramin"], ["svc-tok-stud", "app-stramin"],
+
+      ["svc-id", "app-umbau"], ["svc-vault", "app-umbau"], ["svc-ipc", "app-umbau"], ["svc-tok-stud", "app-umbau"],
+
       ["svc-id", "app-holovia"], ["svc-vault", "app-holovia"], ["svc-ipc", "app-holovia"],
       ["svc-net", "app-holovia"], ["svc-llm", "app-holovia"], ["svc-tok-stud", "app-holovia"],
+
+      ["svc-id", "app-workspace"], ["svc-vault", "app-workspace"], ["svc-ipc", "app-workspace"],
+      ["svc-net", "app-workspace"], ["svc-tok-stud", "app-workspace"],
 
       ["svc-vault", "app-navigator"], ["svc-llm", "app-navigator"], ["svc-pos", "app-navigator"],
       ["svc-geo", "app-navigator"], ["svc-tok-stud", "app-navigator"],
@@ -1310,18 +1871,18 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       // Tier 3 -> Tier 4 (Convergent Ecosystem Payoffs!)
       ["app-anamnesis", "out-knowledge-give"], ["app-cairnengine", "out-knowledge-give"], ["app-web-mob", "out-knowledge-give"],
       ["app-cairnengine", "out-fitness-atlas"], ["app-navigator", "out-fitness-atlas"], ["app-web-mob", "out-fitness-atlas"],
-      ["app-mimesis-w3d", "out-world3d-styles"], ["app-holovia", "out-world3d-styles"], ["app-navigator", "out-world3d-styles"],
-      ["app-cairnengine", "out-mesh-commons"], ["app-holovia", "out-mesh-commons"], ["app-navigator", "out-mesh-commons"]
+      ["app-mimesis-w3d", "out-world3d-styles"], ["app-holovia", "out-world3d-styles"], ["app-navigator", "out-world3d-styles"], ["app-umbau", "out-world3d-styles"],
+      ["app-cairnengine", "out-mesh-commons"], ["app-holovia", "out-mesh-commons"], ["app-navigator", "out-mesh-commons"], ["app-stramin", "out-mesh-commons"], ["app-workspace", "out-mesh-commons"]
     ];
 
     // =========================================================================
-    // 2. HORIZONTAL SIDE-TO-SIDE KANBAN PIPELINE (Stage 1 -> Stage 4 ✓)
+    // 2. HORIZONTAL SIDE-TO-SIDE KANBAN PIPELINE (Stage 1 -> Stage 4 [ok])
     // =========================================================================
     const KANBAN_COLS = [
       { id: "moon",  title: "Stage 1 · Moonshot & Hardware",     badgeClass: "ig-badge-moon" },
       { id: "next",  title: "Stage 2 · Next-Wave Core Eng",      badgeClass: "ig-badge-next" },
       { id: "await", title: "Stage 3 · Awaits Human UI / Seed",  badgeClass: "ig-badge-await" },
-      { id: "built", title: "Stage 4 · Built & Passing Tests ✓", badgeClass: "ig-badge-built" }
+      { id: "built", title: "Stage 4 · Built & Passing Tests [ok]", badgeClass: "ig-badge-built" }
     ];
 
     const KANBAN_CARDS = [
@@ -1337,14 +1898,19 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       { col: "next", tag: "CairnEngine & Maps", title: "MOTIS v2 / Valhalla Pass-Aware Router", meta: "TPASS/D-Ticket", dagId: "app-navigator" },
       { col: "next", tag: "CairnEngine & Maps", title: "South Korea Offline OSM + TAGO + Ttareungi", meta: "KR 100% local", dagId: "app-navigator" },
       { col: "next", tag: "Synmesh", title: "Live Freenet syn.* Contracts & Seed Node", meta: "syn.i18n.v1", dagId: "svc-net" },
-      { col: "next", tag: "Design & Hardware", title: "Community .integrum-theme.json App Loader", meta: "Tauri/Swift/Kt", dagId: "svc-tok-stud" },
+      { col: "next", tag: "Synmesh", title: "Org Quorum & Dept MLS (Spec 06)", meta: "org-keylog.jsonl", dagId: "svc-id" },
+      { col: "next", tag: "Synmesh", title: "synmesh-edge Stramin Mirrors & Sealed Forms", meta: "syn.site/form.v1", dagId: "app-web-mob" },
+      { col: "next", tag: "Synmesh", title: "Project & Workspace Hub (Spec 07, det. math)", meta: "syn.project.v1", dagId: "app-workspace" },
+      { col: "next", tag: "Anamnesis & Holovia", title: "Portable Custom Emojis (Comm/Holovia/Social)", meta: "syn.emoji.v1", dagId: "app-holovia" },
+      { col: "next", tag: "Design & Hardware", title: "Ecosystem Rice Studio + .integrum-theme.json Loader", meta: "Stramin + Apps", dagId: "app-stramin" },
       { col: "next", tag: "3D World & Mimesis", title: "Panoramax STAC Bridge (panoramax.osm.tw)", meta: "CC-BY-SA seed", dagId: "app-mimesis-w3d" },
 
       // Stage 3: Awaits Human UI / Field Seeding (4)
       { col: "await", tag: "CairnTag", title: "cairntag.org/<id> <10s Spot Card UI Sketch", meta: "Rule #1 human", dagId: "app-web-mob" },
-      { col: "await", tag: "CairnEngine & Maps", title: "CairnEngine Mobile Field-Seal & Map Sketch", meta: "Penpot/sketch", dagId: "app-cairnengine" },
+      { col: "await", tag: "CairnEngine & Maps", title: "CairnEngine Mobile Field-Seal & Map Sketch", meta: "Stramin", dagId: "app-cairnengine" },
       { col: "await", tag: "CairnTag", title: "Founding 100 TW / KC / Chicago / MPLS Seed", meta: "UV-resin coins", dagId: "svc-nfc" },
       { col: "await", tag: "CairnEngine & Maps", title: "Multimodal Navigator Card & Slider Sketch", meta: "Rule #1 human", dagId: "app-navigator" },
+      { col: "await", tag: "Synmesh", title: "Workspace Hub & Action Sheet UI Flow Sketch", meta: "Rule #1 human", dagId: "app-workspace" },
 
       // Stage 4: Built & Passing Tests (14)
       { col: "built", tag: "CairnTag", title: "cairntag-core (#![no_std])", meta: "16/16 tests", dagId: "svc-nfc" },
@@ -1365,7 +1931,9 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       { col: "built", tag: "CairnEngine & Maps", title: "Dead-Zone Atlas, QuietLeaf & Data Mule", meta: "7/7 suites ok", dagId: "app-cairnengine" },
       { col: "built", tag: "CairnTag", title: "cairn-mobile-ffi + iOS CoreNFC & NfcA", meta: "2/2 suites ok", dagId: "app-web-mob" },
       { col: "built", tag: "Anamnesis & Holovia", title: "anamnesis-core + synmesh_bridge.rs", meta: "247/247 ok", dagId: "app-anamnesis" },
-      { col: "built", tag: "Design & Hardware", title: "DESIGN_TOKENS Pipeline + AGPLv3 §7 Shield", meta: "6 targets sync", dagId: "svc-tok-stud" }
+      { col: "built", tag: "Design & Hardware", title: "DESIGN_TOKENS Pipeline + AGPLv3 §7 Shield", meta: "7 targets sync", dagId: "svc-tok-stud" },
+      { col: "built", tag: "Design & Hardware", title: "Stramin Flagship Studio (Vector + Sites + i18n + Links)", meta: "28/28 tests ok", dagId: "app-stramin" },
+      { col: "built", tag: "Design & Hardware", title: "Umbau Parametric 3D Studio (Character + Flora)", meta: "153/153 tests ok", dagId: "app-umbau" }
     ];
 
     // =========================================================================
@@ -1399,6 +1967,16 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         steps: [
           { n: "01", s: "next", c: "synmeshd", f: "ECOSYSTEM_MAP.md §3 (syn.i18n.v1)", t: "Rung 0 OSM + Freenet Public Cache Check", inD: "(\"TW-KHH Spot Note\", zh->en)", outD: "0 ms hit OR miss", code: `// [PLAIN ENGLISH] HumanQuorum > BaseCamp14BRegionalGlossary > Local3B.\n// Private DMs & Anamnesis chats stay 100% local!` },
           { n: "02", s: "next", c: "synmeshd", f: "ECOSYSTEM_MAP.md §3 (synmesh.llm.local)", t: "Single Shared mmap 3B-4B Scheduler", inD: "Anamnesis tutor OR translate.local", outD: "Streamed tokens (0 dup RAM)", code: `// [PLAIN ENGLISH] ONE Qwen-3 / Gemma-3 (3B-4B) lives in <vaultRoot>/models/llm/.\n// Foreground interactive requests preempt background Tier-3 structuring!` }
+        ]
+      },
+      {
+        id: "stramin-sealed-petition",
+        label: "Trace D · Stramin QR -> synmesh-edge -> Sealed Petition -> Action Bundle",
+        summary: "A non-Freenet phone scans a breakroom flyer QR -> <10s verified static HTML mirror -> in-browser X25519 seals PII -> blind drop-box relays to Department Roster table.",
+        steps: [
+          { n: "01", s: "next", c: "Stramin -> syn.site.v1", f: "specs/07-collaborative-workspaces-and-edge-publishing.md §5", t: "2-Hop Org-Signed Single-File Bundle", inD: "Flyer + Petition + i18n", outD: "<150 KB signed HTML + Freenet CID", code: `// [PLAIN ENGLISH] Org keylog delegates Action Team; Lead signs single-file HTML.\n// Any untrusted static mirror serves it safely with zero database or CDNs!` },
+          { n: "02", s: "next", c: "synmesh-edge Mirror", f: "specs/07-collaborative-workspaces-and-edge-publishing.md §5.2", t: "<10s HTTPS QR Scan + WebCrypto Seal", inD: "Phone browser scan + form input", outD: "Opaque X25519 ciphertext (offline queue)", code: `// [PLAIN ENGLISH] Name/phone/shift encrypts in-browser to Dept intakePublicKey\n// BEFORE leaving the phone. Subterranean bus garages queue safely in localStorage!` },
+          { n: "03", s: "next", c: "Workspace Hub", f: "schemas/project-workspace.schema.json", t: "Blind Drop-Box -> Action Bundle Table", inD: "syn.form.v1 ciphertext envelope", outD: "Private Roster row + live Slack link", code: `// [PLAIN ENGLISH] Static hosts & drop-boxes cannot read signer identities.\n// Only authorized Department stewards decrypt rows inside the Action Bundle!` }
         ]
       }
     ];
@@ -1702,6 +2280,22 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
     "app-mimesis-w3d": {
       "file": "schemas/world3d-parametric.schema.json (lines 77-96)",
       "code": "// [PLAIN ENGLISH] Parametric-first buildings/props/signs (files only when non-parametric!),\n// procedural KinematicDoorPortal mechanics (walkable interiors or latched voids) & 4-tier priors!\n\"KinematicDoorPortal\": {\n  \"type\": \"object\",\n  \"description\": \"Procedurally inferred door mechanics (<300 B) coupled to walkable interior sub-cells. Exports 1:1 to OpenUSD UsdPhysics, Godot HingeJoint3D/SliderJoint3D, and WebXR physics.\",\n  \"required\": [\"portal_id\", \"opening_size_m\", \"pose_6dof_m\", \"joint_kind\", \"privacy_scope\"],\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"portal_id\": { \"type\": \"string\", \"minLength\": 1 },\n    \"opening_size_m\": {\n      \"type\": \"array\",\n      \"description\": \"[width_m, height_m, frame_depth_m]\",\n      \"items\": { \"type\": \"number\", \"exclusiveMinimum\": 0 },\n      \"minItems\": 3,\n      \"maxItems\": 3\n    },\n    \"pose_6dof_m\": { \"$ref\": \"#/$defs/Pose6DoF\" },\n    \"joint_kind\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"hinge_revolute\",\n        \"sliding_prismatic\","
+    },
+    "svc-tok-stud": {
+      "file": "scripts/sync-design-tokens.mjs (lines 43-56)",
+      "code": "// [PLAIN ENGLISH] Single-source DESIGN_TOKENS.json compiler generating CSS, Hyprland,\n// Waybar, SwiftUI, Compose, Stramin tokens & Architecture Explorer live telemetry!\nconst brand = tokens.palette.brand;\nconst dark = tokens.palette.themes.dark;\nconst light = tokens.palette.themes.light;\nconst tiling = tokens.tiling;\nconst motion = tokens.motion;\n\nconst cyanHex = stripHash(brand.cyan.dark);\nconst purpleHex = stripHash(brand.purple.dark);\nconst magentaHex = stripHash(brand.magenta.dark);\nconst bgHex = stripHash(dark.bg);\nconst inkHex = stripHash(brand.ink.dark);\nconst textHex = stripHash(dark.text);\nconst mutedHex = stripHash(dark.muted);\nconst okHex = stripHash(dark.ok);"
+    },
+    "app-stramin": {
+      "file": "Stramin/src/core/engine.js (lines 3394-3409)",
+      "code": "// [PLAIN ENGLISH] Flagship Stramin studio (logos, vector, UI/UX, sites & print) with Layer-1\n// depth, Booleans, Synmesh LLM syn.i18n.v1 translation, Kanban links & Freenet/Reticulum export!\nfunction auditMockupBoard(doc, opts) {\n  const warnings = [];\n  const frames = Array.isArray(doc && doc.frames) ? doc.frames : [];\n  const flows = Array.isArray(doc && doc.flows) ? doc.flows : [];\n  if (opts && opts.paletteOverrides) {\n    const bg = opts.paletteOverrides.bg || \"#0b0c10\";\n    const fg = opts.paletteOverrides.text || \"#f0f2f7\";\n    const cr = contrastRatio(fg, bg);\n    if (cr < 4.5) {\n      warnings.push({\n        code: \"LOW_CONTRAST_THEME\",\n        severity: \"warn\",\n        frameId: frames[0] ? frames[0].id : null,\n        frameTitle: \"Global Theme\",\n        message:\n          \"Active theme text/background contrast is \" +"
+    },
+    "app-umbau": {
+      "file": "Umbau/flora-studio/src/index.js (lines 3-3)",
+      "code": "// [PLAIN ENGLISH] Flagship Umbau parametric 3D studio (Characters, Flora, Worlds & Architecture)\n// with Layer-1 drag-and-drop simplicity and per-element progressive physical/material depth!\nexport { simulateGrowth } from './growth.js'"
+    },
+    "app-workspace": {
+      "file": "schemas/project-workspace.schema.json (lines 238-251)",
+      "code": "// [PLAIN ENGLISH] Org/Department-owned Loro CRDT workspace bundle (Action Sheet <-> Board <->\n// Timeline) with dynamic parent rollups & deterministic critical-path math (no AI summaries).\n\"rollupPolicy\": {\n  \"type\": \"object\",\n  \"properties\": {\n    \"progressMode\": {\n      \"type\": \"string\",\n      \"enum\": [\"equal_weight\", \"effort_weighted\"],\n      \"default\": \"equal_weight\"\n    },\n    \"autoPromoteOnStart\": { \"type\": \"boolean\", \"default\": true },\n    \"bubbleNeedsHelp\": { \"type\": \"boolean\", \"default\": true },\n    \"completeTarget\": {\n      \"type\": \"string\",\n      \"enum\": [\"ready_to_check\", \"done\"],\n      \"default\": \"ready_to_check\""
     }
   }
 };
@@ -1731,6 +2325,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
     let flowMode = "dag"; // 2D box-and-arrow animated flowchart on BOTH desktop & mobile!
     let dagLayoutMode = window.innerWidth < 860 ? "fit" : "wide";
     let userPinnedLayout = false;
+    let dagZoomMode = "manual"; // "manual" | "fit"
     let dagZoom = 1.0;
     // Pre-select `svc-id` (Identity & Keylog) on load -> lights up Integrum -> Synmesh -> Identity -> Anamnesis / CairnEngine / Holovia -> Knowledge Points!
     let selectedDagId = "svc-id";
@@ -1740,6 +2335,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
     let activeTraceId = "seal-tap";
     let expandedTraceSteps = new Set(["01"]);
     let customVarKeys = [];
+    const copyTargets = new Map();
+    let copySeq = 0;
 
     const nodeById = (id) => DAG_NODES.find((n) => n.id === id);
 
@@ -1747,16 +2344,61 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function registerCopyText(raw) {
+      const id = "cp_" + (++copySeq);
+      copyTargets.set(id, String(raw || ""));
+      return id;
+    }
+
+    function attachCopyHandlers(root) {
+      if (!root) return;
+      root.querySelectorAll("button[data-copy-id]").forEach((btn) => {
+        if (btn.dataset.copyBound) return;
+        btn.dataset.copyBound = "1";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const txt = copyTargets.get(btn.dataset.copyId) || "";
+          const done = () => {
+            btn.textContent = "[copied]";
+            btn.classList.add("is-ok");
+            clearTimeout(btn._cpTimer);
+            btn._cpTimer = setTimeout(() => {
+              btn.textContent = "[copy]";
+              btn.classList.remove("is-ok");
+            }, 1400);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+          } else {
+            fallbackCopy(txt, done);
+          }
+        });
+      });
+    }
+
+    function fallbackCopy(txt, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
     function fmtCode(raw) {
       return esc(raw).split("\n").map((line) => {
         const t = line.trim();
         if (t.startsWith("// [PLAIN ENGLISH]") || t.startsWith("//")) {
           const hi = t.includes("[PLAIN ENGLISH]");
-          return `<span style="color:${hi ? "#38e8b0" : "#a59ec2"};font-weight:${hi ? "600" : "400"};">${line}</span>`;
+          return `<span style="color:${hi ? "var(--code-plain)" : "var(--code-comment)"};font-weight:${hi ? "600" : "400"};">${line}</span>`;
         }
         return line
-          .replace(/\b(pub|fn|let|mut|if|else|for|in|where|return|match|struct|enum|impl|const|try|await|throw|guard)\b/g, '<span style="color:#f42eb1;">$1</span>')
-          .replace(/\b(Option|Result|Some|None|Ok|Err|String|Vec|BTreeSet|OsmAdminResolution|PhysicalEvent|CapabilityGrant|RegionalRfRule|TerrestrialFusionPriors)\b/g, '<span style="color:#17e8e2;">$1</span>');
+          .replace(/\b(pub|fn|let|mut|if|else|for|in|where|return|match|struct|enum|impl|const|try|await|throw|guard)\b/g, '<span style="color:var(--code-kw);">$1</span>')
+          .replace(/\b(Option|Result|Some|None|Ok|Err|String|Vec|BTreeSet|OsmAdminResolution|PhysicalEvent|CapabilityGrant|RegionalRfRule|TerrestrialFusionPriors)\b/g, '<span style="color:var(--code-type);">$1</span>');
       }).join("\n");
     }
 
@@ -1810,41 +2452,45 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         b.classList.toggle("active", b.dataset.ws === ws);
       });
       if (ws === "flow" && flowMode === "dag") {
-        requestAnimationFrame(drawDagArrows);
+        requestAnimationFrame(() => {
+          syncDagStageMetrics();
+        });
       }
     }
     document.querySelectorAll("#workspaceNav .ig-pill").forEach((b) => {
       b.addEventListener("click", () => switchWorkspace(b.dataset.ws));
     });
 
+    function syncZoomButtons() {
+      document.querySelectorAll("#zoomControls button[data-zoom]").forEach((b) => {
+        const isFit = dagZoomMode === "fit";
+        const active = isFit ? b.dataset.zoom === "fit" : Math.abs(parseFloat(b.dataset.zoom) - dagZoom) < 0.001;
+        b.classList.toggle("is-on", active);
+      });
+    }
+
     function setFlowMode(mode) {
       flowMode = mode;
-      document.getElementById("modeDagBtn").classList.toggle("is-on", mode === "dag");
       document.getElementById("modeTreeBtn").classList.toggle("is-on", mode === "tree");
       document.getElementById("desktopDagView").classList.toggle("ig-hidden", mode !== "dag");
       document.getElementById("mobileTreeView").classList.toggle("ig-hidden", mode !== "tree");
       document.getElementById("modeFitBtn").classList.toggle("is-on", mode === "dag" && dagLayoutMode === "fit");
       document.getElementById("modeWideBtn").classList.toggle("is-on", mode === "dag" && dagLayoutMode === "wide");
       document.getElementById("zoomControls").style.display = (mode === "dag" && dagLayoutMode === "wide") ? "inline-flex" : "none";
+      const fitBtn = document.getElementById("btnFitZoom");
+      if (fitBtn) fitBtn.style.display = (mode === "dag" && dagLayoutMode === "wide") ? "" : "none";
       const inner = document.getElementById("dagCanvasInner");
       if (inner) {
         inner.classList.toggle("is-fit-2d", dagLayoutMode === "fit");
-        if (dagLayoutMode === "fit") {
-          inner.style.transform = "";
-          inner.style.marginBottom = "0px";
-        } else {
-          inner.style.transform = dagZoom === 1 ? "" : `scale(${dagZoom})`;
-          inner.style.marginBottom = dagZoom > 1 ? `${(dagZoom - 1) * 480}px` : "0px";
-        }
       }
+      syncZoomButtons();
       if (mode === "dag") {
         renderDag();
-        requestAnimationFrame(drawDagArrows);
+        requestAnimationFrame(syncDagStageMetrics);
       } else {
         renderMobileTree();
       }
     }
-    document.getElementById("modeDagBtn").addEventListener("click", () => setFlowMode("dag"));
     document.getElementById("modeTreeBtn").addEventListener("click", () => setFlowMode("tree"));
     document.getElementById("modeFitBtn").addEventListener("click", () => {
       userPinnedLayout = true;
@@ -1855,25 +2501,48 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       userPinnedLayout = true;
       dagLayoutMode = "wide";
       setFlowMode("dag");
+      requestAnimationFrame(() => centerDagViewport(false));
     });
 
     document.querySelectorAll("#zoomControls button[data-zoom]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        dagZoom = parseFloat(btn.dataset.zoom);
-        document.querySelectorAll("#zoomControls button").forEach((b) => b.classList.toggle("is-on", b === btn));
-        const inner = document.getElementById("dagCanvasInner");
-        if (dagLayoutMode === "wide") {
-          inner.style.transform = dagZoom === 1 ? "" : `scale(${dagZoom})`;
-          inner.style.marginBottom = dagZoom > 1 ? `${(dagZoom - 1) * 480}px` : "0px";
+        if (btn.dataset.zoom === "fit") {
+          dagZoomMode = "fit";
+        } else {
+          dagZoomMode = "manual";
+          dagZoom = parseFloat(btn.dataset.zoom);
         }
-        requestAnimationFrame(drawDagArrows);
+        syncZoomButtons();
+        requestAnimationFrame(() => {
+          syncDagStageMetrics();
+          if (dagZoomMode === "fit") centerDagViewport(false);
+        });
       });
+    });
+
+    document.getElementById("btnFitZoom").addEventListener("click", () => {
+      dagLayoutMode = "wide";
+      dagZoomMode = "fit";
+      syncZoomButtons();
+      setFlowMode("dag");
+      requestAnimationFrame(() => {
+        syncDagStageMetrics();
+        centerDagViewport(true);
+      });
+    });
+
+    document.getElementById("btnCenterMap").addEventListener("click", () => {
+      if (selectedDagId) {
+        scrollNodeIntoDagViewport(selectedDagId, "center");
+      } else {
+        centerDagViewport(true);
+      }
     });
 
     document.getElementById("btnCollapseBoxes").addEventListener("click", () => {
       expandedDagIds.clear();
       renderDag();
-      requestAnimationFrame(drawDagArrows);
+      requestAnimationFrame(syncDagStageMetrics);
     });
 
     document.getElementById("btnResetFlow").addEventListener("click", () => {
@@ -1882,6 +2551,10 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       renderDag();
       renderMobileTree();
       renderInspector();
+      requestAnimationFrame(() => {
+        syncDagStageMetrics();
+        centerDagViewport(true);
+      });
     });
 
     // Theme switching
@@ -1901,13 +2574,13 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         });
       }
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      document.getElementById("themeToggleBtn").textContent = cur === "dark" ? "☾ Dark" : "☀ Light";
+      document.getElementById("themeToggleBtn").textContent = cur === "dark" ? "[dark]" : "[light]";
       requestAnimationFrame(drawDagArrows);
     }
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      document.getElementById("themeToggleBtn").textContent = next === "dark" ? "☾ Dark" : "☀ Light";
+      document.getElementById("themeToggleBtn").textContent = next === "dark" ? "[dark]" : "[light]";
       requestAnimationFrame(drawDagArrows);
     });
 
@@ -1924,7 +2597,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
             <span class="ig-badge" style="color:var(--text);">${esc(n.crate)}</span>
             ${n.telemetryLabel ? `<span class="ig-badge ig-badge-built">${esc(n.telemetryLabel)}</span>` : ""}
           </div>
-          <div class="ig-mono" style="font-size:11px;color:var(--muted);word-break:break-word;">📄 ${esc(n.file)}</div>
+          <div class="ig-mono" style="font-size:11px;color:var(--muted);word-break:break-word;">[file] ${esc(n.file)}</div>
           <div style="padding:8px 10px;border-radius:var(--radius-md);background:var(--accent-soft);border:1px solid var(--border);font-size:12px;line-height:1.45;">
             <strong style="color:var(--cyan);">Plain English:</strong> ${esc(n.plain)}
           </div>
@@ -1958,9 +2631,9 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           ` : ""}
           ${n.code ? `
             <div class="ig-code-panel">
-              <div class="ig-mono" style="display:flex;justify-content:space-between;gap:6px;padding-bottom:5px;margin-bottom:6px;border-bottom:1px solid rgba(154,134,224,0.25);font-size:10.5px;color:#a59ec2;">
+              <div class="ig-code-header" style="font-size:10.5px;padding-bottom:5px;margin-bottom:6px;">
                 <span>VERBATIM + ANNOTATED</span>
-                <span>AUTO-SYNCED</span>
+                <button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(n.code)}">[copy]</button>
               </div>
               <pre><code>${fmtCode(n.code)}</code></pre>
             </div>
@@ -1987,7 +2660,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           if (selectedDagId) {
             if (n.id === selectedDagId) {
               cls += " tile-active is-selected";
-              rolePill = `<span class="ig-badge ig-badge-moon" style="font-size:10px;padding:1px 5px;">★ Selected</span>`;
+              rolePill = `<span class="ig-badge ig-badge-moon" style="font-size:10px;padding:1px 5px;">* Selected</span>`;
             } else if (sg.upNodes.has(n.id)) {
               cls += " is-upstream";
               rolePill = `<span class="ig-badge ig-badge-up" style="font-size:10px;padding:1px 5px;">▲ Calls On</span>`;
@@ -2048,10 +2721,9 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           }
           renderDag();
           requestAnimationFrame(() => {
-            drawDagArrows();
+            syncDagStageMetrics();
             if (expandedDagIds.has(id)) {
-              const target = canvas.querySelector(`[data-dag-id="${id}"]`);
-              if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+              scrollNodeIntoDagViewport(id, "nearest");
             }
           });
         });
@@ -2069,14 +2741,267 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           renderDag();
           renderInspector();
           requestAnimationFrame(() => {
-            const target = canvas.querySelector(`[data-dag-id="${targetId}"]`);
-            if (target) target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+            syncDagStageMetrics();
+            scrollNodeIntoDagViewport(targetId, "center");
           });
         });
       });
 
-      requestAnimationFrame(drawDagArrows);
+      attachCopyHandlers(canvas);
+      requestAnimationFrame(syncDagStageMetrics);
     }
+
+    function syncDagStageMetrics() {
+      const viewport = document.getElementById("dagScrollViewport");
+      const stage = document.getElementById("dagStage");
+      const canvas = document.getElementById("dagCanvasInner");
+      const info = document.getElementById("dagViewportInfo");
+      if (!viewport || !stage || !canvas || activeWs !== "flow" || flowMode !== "dag") return;
+      if (viewport.clientWidth === 0) return;
+
+      if (dagLayoutMode === "fit") {
+        stage.style.width = "";
+        stage.style.height = "";
+        canvas.style.position = "";
+        canvas.style.top = "";
+        canvas.style.left = "";
+        canvas.style.minWidth = "";
+        canvas.style.transform = "";
+        if (info) {
+          const hasY = viewport.scrollHeight - viewport.clientHeight > 1;
+          info.textContent = hasY ? "fit width 2D · scroll vertically to explore" : "fit width 2D · all tiers in view";
+        }
+        drawDagArrows();
+        updateDagScrollbars();
+        return;
+      }
+
+      canvas.style.position = "absolute";
+      canvas.style.top = "0";
+      canvas.style.left = "0";
+
+      if (dagZoomMode === "fit") {
+        canvas.style.minWidth = "0px";
+        canvas.style.transform = "";
+        const intrinsicW = Math.max(1, canvas.offsetWidth);
+        dagZoom = Math.min(1, Math.max(0.45, (viewport.clientWidth - 2) / intrinsicW));
+      }
+
+      canvas.style.minWidth = Math.max(0, Math.floor(viewport.clientWidth / dagZoom)) + "px";
+      const naturalW = canvas.offsetWidth;
+      const naturalH = canvas.offsetHeight;
+      canvas.style.transform = Math.abs(dagZoom - 1) < 0.001 ? "" : `scale(${dagZoom})`;
+      stage.style.width = Math.ceil(naturalW * dagZoom) + "px";
+      stage.style.height = Math.ceil(naturalH * dagZoom) + "px";
+
+      drawDagArrows();
+      updateDagScrollbars();
+
+      if (info) {
+        const pct = Math.round(dagZoom * 100);
+        const maxX = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        const maxY = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+        const panHint = (maxX > 1 || maxY > 1) ? "drag empty canvas or scroll · " : "full map visible · ";
+        info.textContent = `${panHint}${pct}%${dagZoomMode === "fit" ? " (fit)" : ""}`;
+      }
+    }
+
+    function updateDagScrollbars() {
+      const vp = document.getElementById("dagScrollViewport");
+      if (!vp) return;
+
+      const sbX = document.getElementById("dagScrollbarX");
+      const sbY = document.getElementById("dagScrollbarY");
+      const corner = document.getElementById("dagScrollCorner");
+      const trackX = document.getElementById("dagTrackX");
+      const trackY = document.getElementById("dagTrackY");
+      const thumbX = document.getElementById("dagThumbX");
+      const thumbY = document.getElementById("dagThumbY");
+
+      const maxX = Math.max(0, vp.scrollWidth - vp.clientWidth);
+      const maxY = Math.max(0, vp.scrollHeight - vp.clientHeight);
+      const showX = maxX > 1;
+      const showY = maxY > 1;
+
+      sbX.classList.toggle("is-hidden", !showX);
+      sbY.classList.toggle("is-hidden", !showY);
+      corner.classList.toggle("is-hidden", !(showX && showY));
+
+      if (showX && trackX.clientWidth > 0) {
+        const tw = trackX.clientWidth;
+        const thumbW = Math.min(tw, Math.max(36, Math.round(tw * (vp.clientWidth / vp.scrollWidth))));
+        const travel = Math.max(0, tw - thumbW);
+        const frac = maxX > 0 ? Math.min(1, Math.max(0, vp.scrollLeft / maxX)) : 0;
+        thumbX.style.width = thumbW + "px";
+        thumbX.style.transform = `translateX(${Math.round(frac * travel)}px)`;
+        sbX.setAttribute("aria-valuenow", String(Math.round(frac * 100)));
+      }
+
+      if (showY && trackY.clientHeight > 0) {
+        const th = trackY.clientHeight;
+        const thumbH = Math.min(th, Math.max(36, Math.round(th * (vp.clientHeight / vp.scrollHeight))));
+        const travel = Math.max(0, th - thumbH);
+        const frac = maxY > 0 ? Math.min(1, Math.max(0, vp.scrollTop / maxY)) : 0;
+        thumbY.style.height = thumbH + "px";
+        thumbY.style.transform = `translateY(${Math.round(frac * travel)}px)`;
+        sbY.setAttribute("aria-valuenow", String(Math.round(frac * 100)));
+      }
+
+      document.getElementById("dagFadeLeft").classList.toggle("is-visible", vp.scrollLeft > 4);
+      document.getElementById("dagFadeRight").classList.toggle("is-visible", vp.scrollLeft < maxX - 4);
+      document.getElementById("dagFadeTop").classList.toggle("is-visible", vp.scrollTop > 4);
+      document.getElementById("dagFadeBottom").classList.toggle("is-visible", vp.scrollTop < maxY - 4);
+    }
+
+    function centerDagViewport(smooth) {
+      const vp = document.getElementById("dagScrollViewport");
+      if (!vp) return;
+      const targetX = Math.max(0, (vp.scrollWidth - vp.clientWidth) / 2);
+      vp.scrollTo({ left: targetX, top: 0, behavior: smooth ? "smooth" : "auto" });
+      updateDagScrollbars();
+    }
+
+    function scrollNodeIntoDagViewport(nodeId, align) {
+      const vp = document.getElementById("dagScrollViewport");
+      const canvas = document.getElementById("dagCanvasInner");
+      if (!vp || !canvas) return;
+      const target = canvas.querySelector(`[data-dag-id="${nodeId}"]`);
+      if (!target) return;
+
+      const vpRect = vp.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      const relLeft = tRect.left - vpRect.left + vp.scrollLeft;
+      const relTop = tRect.top - vpRect.top + vp.scrollTop;
+      const relRight = relLeft + tRect.width;
+      const relBottom = relTop + tRect.height;
+
+      let nextLeft = vp.scrollLeft;
+      let nextTop = vp.scrollTop;
+      const pad = 28;
+
+      if (align === "center") {
+        nextLeft = relLeft + tRect.width / 2 - vp.clientWidth / 2;
+        nextTop = relTop + tRect.height / 2 - vp.clientHeight / 2;
+      } else {
+        if (relLeft - pad < vp.scrollLeft) nextLeft = relLeft - pad;
+        else if (relRight + pad > vp.scrollLeft + vp.clientWidth) nextLeft = relRight + pad - vp.clientWidth;
+        if (relTop - pad < vp.scrollTop) nextTop = relTop - pad;
+        else if (relBottom + pad > vp.scrollTop + vp.clientHeight) nextTop = relBottom + pad - vp.clientHeight;
+      }
+
+      const maxX = Math.max(0, vp.scrollWidth - vp.clientWidth);
+      const maxY = Math.max(0, vp.scrollHeight - vp.clientHeight);
+      vp.scrollTo({
+        left: Math.min(maxX, Math.max(0, nextLeft)),
+        top: Math.min(maxY, Math.max(0, nextTop)),
+        behavior: "smooth"
+      });
+    }
+
+    (function initDagScrollControls() {
+      const vp = document.getElementById("dagScrollViewport");
+      if (!vp) return;
+
+      vp.addEventListener("scroll", updateDagScrollbars, { passive: true });
+
+      const stepScroll = (dx, dy) => vp.scrollBy({ left: dx, top: dy, behavior: "smooth" });
+      document.getElementById("dagScrollStepLeft").addEventListener("click", () => stepScroll(-240, 0));
+      document.getElementById("dagScrollStepRight").addEventListener("click", () => stepScroll(240, 0));
+      document.getElementById("dagScrollStepUp").addEventListener("click", () => stepScroll(0, -180));
+      document.getElementById("dagScrollStepDown").addEventListener("click", () => stepScroll(0, 180));
+
+      const bindScrollbarAxis = (axis, trackId, thumbId) => {
+        const track = document.getElementById(trackId);
+        const thumb = document.getElementById(thumbId);
+        let drag = null;
+
+        thumb.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          e.stopPropagation();
+          thumb.setPointerCapture(e.pointerId);
+          thumb.classList.add("is-dragging");
+          drag = {
+            pointerId: e.pointerId,
+            startPos: axis === "x" ? e.clientX : e.clientY,
+            startScroll: axis === "x" ? vp.scrollLeft : vp.scrollTop
+          };
+        });
+
+        thumb.addEventListener("pointermove", (e) => {
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          const trackLen = axis === "x" ? track.clientWidth : track.clientHeight;
+          const thumbLen = axis === "x" ? thumb.offsetWidth : thumb.offsetHeight;
+          const travel = Math.max(1, trackLen - thumbLen);
+          const maxScroll = axis === "x"
+            ? Math.max(0, vp.scrollWidth - vp.clientWidth)
+            : Math.max(0, vp.scrollHeight - vp.clientHeight);
+          const delta = (axis === "x" ? e.clientX : e.clientY) - drag.startPos;
+          const next = Math.min(maxScroll, Math.max(0, drag.startScroll + (delta / travel) * maxScroll));
+          if (axis === "x") vp.scrollLeft = next;
+          else vp.scrollTop = next;
+        });
+
+        const endDrag = (e) => {
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          thumb.classList.remove("is-dragging");
+          try { thumb.releasePointerCapture(e.pointerId); } catch (_) {}
+          drag = null;
+        };
+        thumb.addEventListener("pointerup", endDrag);
+        thumb.addEventListener("pointercancel", endDrag);
+
+        track.addEventListener("pointerdown", (e) => {
+          if (e.target === thumb || e.button !== 0) return;
+          e.preventDefault();
+          const tr = track.getBoundingClientRect();
+          const thumbLen = axis === "x" ? thumb.offsetWidth : thumb.offsetHeight;
+          const trackLen = axis === "x" ? tr.width : tr.height;
+          const clickPos = (axis === "x" ? e.clientX - tr.left : e.clientY - tr.top) - thumbLen / 2;
+          const travel = Math.max(1, trackLen - thumbLen);
+          const frac = Math.min(1, Math.max(0, clickPos / travel));
+          if (axis === "x") {
+            vp.scrollTo({ left: frac * Math.max(0, vp.scrollWidth - vp.clientWidth), behavior: "smooth" });
+          } else {
+            vp.scrollTo({ top: frac * Math.max(0, vp.scrollHeight - vp.clientHeight), behavior: "smooth" });
+          }
+        });
+      };
+
+      bindScrollbarAxis("x", "dagTrackX", "dagThumbX");
+      bindScrollbarAxis("y", "dagTrackY", "dagThumbY");
+
+      // Empty-canvas click-and-drag panning
+      let pan = null;
+      vp.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        if (e.target.closest("[data-dag-id], button, a, input, textarea, select, pre, code, .ig-dag-inline-drawer")) {
+          return;
+        }
+        pan = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          scrollLeft: vp.scrollLeft,
+          scrollTop: vp.scrollTop
+        };
+        vp.classList.add("is-panning");
+        try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      vp.addEventListener("pointermove", (e) => {
+        if (!pan || e.pointerId !== pan.pointerId) return;
+        vp.scrollLeft = pan.scrollLeft - (e.clientX - pan.startX);
+        vp.scrollTop = pan.scrollTop - (e.clientY - pan.startY);
+      });
+      const endPan = (e) => {
+        if (!pan || e.pointerId !== pan.pointerId) return;
+        vp.classList.remove("is-panning");
+        try { vp.releasePointerCapture(e.pointerId); } catch (_) {}
+        pan = null;
+      };
+      vp.addEventListener("pointerup", endPan);
+      vp.addEventListener("pointercancel", endPan);
+    })();
 
     function drawDagArrows() {
       const canvas = document.getElementById("dagCanvasInner");
@@ -2191,13 +3116,13 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           return;
         }
       }
-      requestAnimationFrame(drawDagArrows);
+      requestAnimationFrame(syncDagStageMetrics);
     });
 
     if (typeof ResizeObserver !== "undefined") {
-      const dagInnerObs = document.getElementById("dagCanvasInner");
-      if (dagInnerObs) {
-        new ResizeObserver(() => requestAnimationFrame(drawDagArrows)).observe(dagInnerObs);
+      const dagVpObs = document.getElementById("dagScrollViewport");
+      if (dagVpObs) {
+        new ResizeObserver(() => requestAnimationFrame(syncDagStageMetrics)).observe(dagVpObs);
       }
     }
 
@@ -2281,7 +3206,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
             <span class="ig-badge" style="color:var(--text);">${esc(n.crate)}</span>
             ${n.telemetryLabel ? `<span class="ig-badge ig-badge-built">${esc(n.telemetryLabel)}</span>` : ""}
           </div>
-          <span class="ig-mono" style="font-size:11px;color:var(--muted);">📄 ${esc(n.file)}</span>
+          <span class="ig-mono" style="font-size:11px;color:var(--muted);">[file] ${esc(n.file)}</span>
         </div>
 
         <div style="font-size:17px;font-weight:700;">${esc(n.title)} <span style="font-weight:400;color:var(--muted);font-size:13px;">— ${esc(n.sub)}</span></div>
@@ -2324,9 +3249,12 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
 
         ${n.code ? `
           <div class="ig-code-panel">
-            <div class="ig-mono" style="display:flex;justify-content:space-between;gap:8px;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid rgba(154,134,224,0.25);font-size:11px;color:#a59ec2;">
-              <span>📄 ${esc(n.file)}</span>
-              <span>VERBATIM + ANNOTATED</span>
+            <div class="ig-code-header">
+              <span>[file] ${esc(n.file)}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span>VERBATIM + ANNOTATED</span>
+                <button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(n.code)}">[copy]</button>
+              </span>
             </div>
             <pre><code>${fmtCode(n.code)}</code></pre>
           </div>
@@ -2335,12 +3263,15 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
 
       dock.querySelectorAll("button[data-jump-dag]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          selectedDagId = btn.dataset.jumpDag;
+          const targetId = btn.dataset.jumpDag;
+          selectedDagId = targetId;
           renderDag();
           renderMobileTree();
           renderInspector();
+          requestAnimationFrame(() => scrollNodeIntoDagViewport(targetId, "center"));
         });
       });
+      attachCopyHandlers(dock);
     }
 
     // =========================================================================
@@ -2399,11 +3330,16 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
 
       track.querySelectorAll("button[data-jump-dag]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          selectedDagId = btn.dataset.jumpDag;
+          const targetId = btn.dataset.jumpDag;
+          selectedDagId = targetId;
           switchWorkspace("flow");
           renderDag();
           renderMobileTree();
           renderInspector();
+          requestAnimationFrame(() => {
+            syncDagStageMetrics();
+            scrollNodeIntoDagViewport(targetId, "center");
+          });
           document.getElementById("nodeInspectorDock").scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
       });
@@ -2452,9 +3388,9 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
               <div style="font-size:15px;font-weight:700;">${esc(st.t)}</div>
               <div class="ig-mono" style="font-size:12px;color:var(--muted);">IN: ${esc(st.inD)} &rarr; OUT: ${esc(st.outD)}</div>
             </button>
-            ${open ? `<div class="ig-code-panel"><div class="ig-mono" style="font-size:11px;color:#a59ec2;margin-bottom:6px;">📄 ${esc(st.f)}</div><pre><code>${fmtCode(st.code)}</code></pre></div>` : ""}
+            ${open ? `<div class="ig-code-panel"><div class="ig-code-header"><span>[file] ${esc(st.f)}</span><button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(st.code)}">[copy]</button></div><pre><code>${fmtCode(st.code)}</code></pre></div>` : ""}
           </div>
-          ${idx < tr.steps.length - 1 ? `<div class="ig-flow-wire">⬇ Passes <strong style="color:var(--text);">${esc(st.outD)}</strong> into Step ${tr.steps[idx + 1].n}</div>` : ""}
+          ${idx < tr.steps.length - 1 ? `<div class="ig-flow-wire">&darr; Passes <strong style="color:var(--text);">${esc(st.outD)}</strong> into Step ${tr.steps[idx + 1].n}</div>` : ""}
         `;
       }).join("");
 
@@ -2466,6 +3402,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           renderTraces();
         });
       });
+      attachCopyHandlers(box);
     }
 
     // =========================================================================
@@ -2514,7 +3451,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         const vars = parsed.variables || parsed;
         applyThemePack(vars, parsed.mode || undefined);
         fb.style.color = "var(--ok)";
-        fb.textContent = "✓ Loaded live: " + (parsed.name || "Custom Theme");
+        fb.textContent = "[ok] Loaded live: " + (parsed.name || "Custom Theme");
       } catch (e) {
         fb.style.color = "var(--err)";
         fb.textContent = "Invalid JSON: " + e.message;
@@ -2524,7 +3461,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
     document.getElementById("resetThemeBtn").addEventListener("click", () => {
       applyThemePack(null, "dark");
       document.getElementById("themeFeedback").style.color = "var(--ok)";
-      document.getElementById("themeFeedback").textContent = "✓ Reset to DESIGN_TOKENS.json";
+      document.getElementById("themeFeedback").textContent = "[ok] Reset to DESIGN_TOKENS.json";
     });
 
     document.getElementById("themeFileInput").addEventListener("change", (ev) => {
@@ -2543,6 +3480,10 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
     renderMobileTree();
     renderInspector();
     setFlowMode(flowMode);
+    requestAnimationFrame(() => {
+      syncDagStageMetrics();
+      centerDagViewport(false);
+    });
     renderKanban();
     renderTraces();
     renderLadderAndThemes();
