@@ -352,7 +352,21 @@
 
     .ig-hidden { display: none !important; }
 
-    /* Floating Waybar Top Island with colorful Hyprland outline */
+    /* Clean solid borders matching Stramin UI (no gradient border rings) */
+    .hypr-tile::after,
+    .ig-waybar::after {
+      display: none !important;
+    }
+    .hypr-tile {
+      border: 1px solid var(--border);
+    }
+    .hypr-tile:hover,
+    .hypr-tile:focus-within,
+    .hypr-tile.tile-active {
+      border-color: var(--accent);
+    }
+
+    /* Floating Waybar Top Island with crisp solid border */
     .ig-waybar {
       position: relative;
       display: flex;
@@ -367,26 +381,6 @@
       border: 1px solid var(--border);
       border-radius: var(--tile-radius);
       box-shadow: var(--shadow-card);
-    }
-    .ig-waybar::after {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: var(--grad-border-active);
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: var(--waybar-outline-rest, 0.65);
-      pointer-events: none;
-      transition: opacity 120ms var(--hypr-quick);
-    }
-    .ig-waybar:hover::after,
-    .ig-waybar:focus-within::after {
-      opacity: 1;
     }
 
     .ig-row-scroll {
@@ -506,10 +500,10 @@
     }
 
     .ig-gradient-bar {
-      height: 2px;
+      height: 1px;
       border-radius: var(--radius-pill);
-      background: var(--grad-bar);
-      opacity: 0.72;
+      background: var(--border);
+      opacity: 1;
     }
 
     .ig-badge {
@@ -531,12 +525,91 @@
     .ig-badge-up    { color: var(--cyan); background: var(--accent-soft); border-color: var(--cyan); font-weight: 700; }
     .ig-badge-down  { color: var(--magenta); background: color-mix(in srgb, var(--magenta) 14%, transparent); border-color: var(--magenta); font-weight: 700; }
 
+    a.ig-badge,
+    a.ig-btn-sm,
+    a.ig-btn-xs {
+      text-decoration: none;
+    }
+
+    .ig-gh-link {
+      color: var(--cyan);
+      text-decoration: none;
+      transition: color 120ms ease, text-decoration-color 120ms ease;
+    }
+    .ig-gh-link:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .ig-gh-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.4;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+    }
+    .ig-gh-chip:hover {
+      border-color: var(--cyan);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .ig-dag-gh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 120ms var(--hypr-ease), border-color 120ms ease, background 120ms ease, color 120ms ease;
+    }
+    .ig-dag-gh-btn:hover {
+      border-color: var(--cyan);
+      background: var(--accent-soft);
+      color: var(--text);
+      transform: scale(1.04);
+    }
+
+    .ig-comp-gh {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--cyan);
+      text-decoration: none;
+      word-break: break-all;
+      align-self: flex-start;
+      transition: color 120ms ease;
+    }
+    .ig-comp-gh:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .ig-tile-pad { padding: 14px 16px; }
 
     /* =========================================================================
        WORKSPACE 1A: DESKTOP 2D TOP-TO-BOTTOM SPATIAL FLOWCHART (DAG)
-       Outer .hypr-tile stays overflow:visible so ::after 2px gradient ring is
-       never clipped; inner .ig-dag-clip + #dagScrollViewport owns scrolling.
+       Outer .hypr-tile stays overflow:visible; inner .ig-dag-clip +
+       #dagScrollViewport owns scrolling.
        ========================================================================= */
     .ig-dag-frame {
       overflow: visible;
@@ -954,23 +1027,25 @@
     }
 
     .ig-dag-node.is-dimmed { opacity: 0.24; }
-    .ig-dag-node::after { opacity: 0.22; }
-    .ig-dag-node:hover::after,
-    .ig-dag-node:focus-within::after,
-    .ig-dag-node.tile-active::after,
-    .ig-dag-node.is-selected::after { opacity: 1; }
     .ig-dag-node.is-dimmed.is-expanded { opacity: 0.92; }
-    .ig-dag-node.is-upstream {
+    .ig-dag-node.is-upstream,
+    .ig-dag-node.is-upstream:hover,
+    .ig-dag-node.is-upstream:focus-within {
       border: 1.5px solid var(--cyan);
       background: var(--card-active);
       box-shadow: var(--shadow-tile-active);
     }
-    .ig-dag-node.is-downstream {
+    .ig-dag-node.is-downstream,
+    .ig-dag-node.is-downstream:hover,
+    .ig-dag-node.is-downstream:focus-within {
       border: 1.5px solid var(--magenta);
       background: var(--card-active);
       box-shadow: var(--shadow-tile-active);
     }
-    .ig-dag-node.is-selected {
+    .ig-dag-node.is-selected,
+    .ig-dag-node.is-selected:hover,
+    .ig-dag-node.is-selected:focus-within {
+      border: 2px solid var(--accent);
       background: var(--card-active);
       box-shadow: var(--shadow-tile-active);
       transform: translateY(-1px);
@@ -1214,7 +1289,8 @@
       </nav>
 
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span id="waybarTelemetryPill" class="ig-badge ig-badge-built">● 38/38 + 247/247 Tests</span>
+        <a id="waybarTelemetryPill" href="https://github.com/synmesh/core/tree/main/crates" target="_blank" rel="noopener noreferrer" class="ig-badge ig-badge-built">● 38/38 + 247/247 Tests</a>
+        <a href="https://github.com/synmesh" target="_blank" rel="noopener noreferrer" class="ig-btn-sm" style="text-decoration:none;color:var(--cyan);" title="Open synmesh GitHub Organization">github.com/synmesh &#8599;</a>
         <button type="button" id="themeToggleBtn" class="ig-btn-sm" title="Switch Dark / Light Theme">[dark]</button>
       </div>
     </header>
@@ -1377,7 +1453,7 @@
           <div>
             <h2 style="margin:0;font-size:17px;font-weight:700;">Unified CSS &amp; Community Theme Pack Lab (Live Hot-Reload)</h2>
             <div style="font-size:12px;color:var(--muted);">
-              Auto-synced from <code class="ig-mono" style="color:var(--cyan);">DESIGN_TOKENS.json</code> &rarr; <code class="ig-mono" style="color:var(--cyan);">themes/css/integrum-tokens.css</code> via <code class="ig-mono">node scripts/sync-design-tokens.mjs</code>. Test community <code class="ig-mono">.integrum-theme.json</code> packs live below!
+              Auto-synced from <a class="ig-gh-link" href="https://github.com/synmesh/ecosystem/blob/main/DESIGN_TOKENS.json" target="_blank" rel="noopener noreferrer"><code class="ig-mono">DESIGN_TOKENS.json</code></a> &rarr; <a class="ig-gh-link" href="https://github.com/synmesh/ecosystem/blob/main/themes/css/integrum-tokens.css" target="_blank" rel="noopener noreferrer"><code class="ig-mono">themes/css/integrum-tokens.css</code></a> via <a class="ig-gh-link" href="https://github.com/synmesh/ecosystem/blob/main/scripts/sync-design-tokens.mjs" target="_blank" rel="noopener noreferrer"><code class="ig-mono">node scripts/sync-design-tokens.mjs</code></a>. Test community <code class="ig-mono">.integrum-theme.json</code> packs live below!
             </div>
           </div>
           <button type="button" class="ig-btn-sm" id="resetThemeBtn">↺ Reset to Official DESIGN_TOKENS.json</button>
@@ -1399,7 +1475,7 @@
           </div>
           <div class="hypr-tile tile-active ig-tile-pad" style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
             <div class="ig-mono" style="font-size:11px;color:var(--cyan);text-transform:uppercase;">Live Token Preview Tile</div>
-            <div style="font-size:15px;font-weight:700;">Active 2px 45° Luminous Ring &amp; Frosted Surface</div>
+            <div style="font-size:15px;font-weight:700;">Crisp Solid Accent Border &amp; Frosted Surface</div>
             <p style="margin:0;font-size:12px;color:var(--muted);">Every Integrum web studio, desktop app, Hyprland shell, Waybar island, SwiftUI screen, Jetpack Compose view, and this explorer reads these exact variables — so one community theme pack re-skins the entire ecosystem.</p>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               <span class="ig-badge ig-badge-built">● ok</span>
@@ -1416,6 +1492,98 @@
 
   <script>
     // =========================================================================
+    // 0. GITHUB ORGANIZATION LINK RESOLUTION (https://github.com/synmesh)
+    // =========================================================================
+    const GITHUB_ORG = "https://github.com/synmesh";
+    const GITHUB_BRANCH = "main";
+    const GITHUB_REPOS = [
+      { name: "ecosystem", label: "synmesh/ecosystem", url: `${GITHUB_ORG}/ecosystem` },
+      { name: "core", label: "synmesh/core", url: `${GITHUB_ORG}/core` },
+      { name: "Anamnesis", label: "synmesh/Anamnesis", url: `${GITHUB_ORG}/Anamnesis` },
+      { name: "cairntag", label: "synmesh/cairntag", url: `${GITHUB_ORG}/cairntag` },
+      { name: "Umbau", label: "synmesh/Umbau", url: `${GITHUB_ORG}/Umbau` },
+      { name: "Stramin", label: "synmesh/Stramin", url: `${GITHUB_ORG}/Stramin` }
+    ];
+
+    function resolveGhTarget(rawPath, opts = {}) {
+      const input = String(rawPath || "").trim();
+      if (/^https:\/\/github\.com\//i.test(input)) {
+        return {
+          repo: "",
+          repoPath: "",
+          isDir: true,
+          url: input,
+          shortLabel: input.replace(/^https:\/\/github\.com\//i, "")
+        };
+      }
+      let startLine = opts.startLine;
+      let endLine = opts.endLine;
+      let clean = input.replace(/^\/+/, "");
+      const lm = clean.match(/\s+\(lines?\s+(\d+)(?:-(\d+))?\)$/i);
+      if (lm) {
+        if (!startLine) startLine = Number(lm[1]);
+        if (!endLine && lm[2]) endLine = Number(lm[2]);
+        clean = clean.slice(0, lm.index);
+      }
+      let repo = "ecosystem";
+      let repoPath = clean;
+      if (clean.startsWith("crates/") || clean.startsWith("mobile/")) {
+        repo = "core";
+      } else if (clean === "Anamnesis" || clean.startsWith("Anamnesis/")) {
+        repo = "Anamnesis";
+        repoPath = clean === "Anamnesis" ? "" : clean.slice("Anamnesis/".length);
+      } else if (clean === "Stramin" || clean.startsWith("Stramin/")) {
+        repo = "Stramin";
+        repoPath = clean === "Stramin" ? "" : clean.slice("Stramin/".length);
+      } else if (clean === "Umbau" || clean.startsWith("Umbau/")) {
+        repo = "Umbau";
+        repoPath = clean === "Umbau" ? "" : clean.slice("Umbau/".length);
+      } else if (clean === "cairntag" || clean.startsWith("cairntag/")) {
+        repo = "cairntag";
+        repoPath = clean === "cairntag" ? "" : clean.slice("cairntag/".length);
+      }
+      const trimmed = repoPath.replace(/^\/+|\/+$/g, "");
+      if (!trimmed) {
+        return {
+          repo,
+          repoPath: "",
+          isDir: true,
+          url: `${GITHUB_ORG}/${repo}`,
+          shortLabel: `synmesh/${repo}`
+        };
+      }
+      const isDir = Boolean(opts.isDir || clean.endsWith("/"));
+      let url = `${GITHUB_ORG}/${repo}/${isDir ? "tree" : "blob"}/${GITHUB_BRANCH}/${trimmed}`;
+      let lineSuffix = "";
+      if (!isDir && startLine) {
+        lineSuffix = endLine && endLine !== startLine ? `#L${startLine}-L${endLine}` : `#L${startLine}`;
+        url += lineSuffix;
+      }
+      return {
+        repo,
+        repoPath: trimmed,
+        isDir,
+        url,
+        shortLabel: `${repo}/${trimmed}${lineSuffix}`
+      };
+    }
+
+    function ghAnchorHtml(url, label, { cls = "ig-gh-link", title = "" } = {}) {
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="${esc(cls)}"${title ? ` title="${esc(title)}"` : ""}>${esc(label)}</a>`;
+    }
+
+    function renderGhChips(links) {
+      if (!links || !links.length) return "";
+      return links.map((lnk) => {
+        const target = resolveGhTarget(lnk.path, lnk.opts);
+        return ghAnchorHtml(target.url, `${lnk.label} ↗`, {
+          cls: "ig-gh-chip",
+          title: `Open on GitHub: ${target.shortLabel}`
+        });
+      }).join("");
+    }
+
+    // =========================================================================
     // 1. 2D SPATIAL DAG GRAPH (5 Tiers Matching User Sketch Top -> Bottom)
     // =========================================================================
     const DAG_ROW_LABELS = [
@@ -1431,11 +1599,17 @@
       {
         id: "dag-root", row: 0, sz: "sz-root", title: "Integrum Ecosystem", sub: "AGPL-3.0 · Zero-Login · Human-First", status: "built",
         crate: "Ecosystem Umbrella", file: "ECOSYSTEM_MAP.md · AGENTS.md",
+        primaryPath: "https://github.com/synmesh",
+        links: [
+          { label: "ECOSYSTEM_MAP.md", path: "ECOSYSTEM_MAP.md" },
+          { label: "AGENTS.md", path: "AGENTS.md" },
+          { label: "APP_STORE_ADDITIONAL_PERMISSION.md", path: "APP_STORE_ADDITIONAL_PERMISSION.md" }
+        ],
         plain: "One free, open, local-first, human-first ecosystem spanning physical NFC coins, off-grid radio mesh, study/Memory Palaces, multimodal transit & cycling, VR social spaces, and a restylable 3D world.",
         components: [
-          { t: "AGPL-3.0-or-later + Narrow App Store §7 Shield", s: "built", d: "100% public source required; zero closed-source forks permitted." },
-          { t: "Human-First Creative Rule (#1)", s: "built", d: "Zero AI-generated art, lore, textures, or unapproved UI layouts." },
-          { t: "Decentralized-First Ladder", s: "built", d: "On-chip/Vault -> RNS -> Freenet/iroh -> static HTTPS mirror." }
+          { t: "AGPL-3.0-or-later + Narrow App Store §7 Shield", s: "built", d: "100% public source required; zero closed-source forks permitted.", path: "APP_STORE_ADDITIONAL_PERMISSION.md" },
+          { t: "Human-First Creative Rule (#1)", s: "built", d: "Zero AI-generated art, lore, textures, or unapproved UI layouts.", path: "AGENTS.md" },
+          { t: "Decentralized-First Ladder", s: "built", d: "On-chip/Vault -> RNS -> Freenet/iroh -> static HTTPS mirror.", path: "ECOSYSTEM_MAP.md" }
         ]
       },
 
@@ -1443,31 +1617,55 @@
       {
         id: "dag-synmesh", row: 1, sz: "sz-trunk", title: "Synmesh Backbone", sub: "Identity · Vault · IPC · Mesh · LLM", status: "built",
         crate: "crates/synmesh-*", file: "specs/01..03 + crates/synmesh-{core,net,host,client}/",
+        primaryPath: "crates/",
+        links: [
+          { label: "synmesh-core", path: "crates/synmesh-core/" },
+          { label: "synmesh-net", path: "crates/synmesh-net/" },
+          { label: "synmesh-host", path: "crates/synmesh-host/" },
+          { label: "synmesh-client", path: "crates/synmesh-client/" },
+          { label: "specs/README.md", path: "specs/README.md" }
+        ],
         plain: "The decentralized nervous system shared by every app: handles zero-login identity, plain-file private Vault sync, automatic local daemon IPC, 4-rung P2P/mesh transport, and the single shared local LLM runtime.",
         components: [
-          { t: "Zero-Login Local-First Identity", s: "built", d: "did:synmesh survives stolen phone key rotation." },
-          { t: "Auto-Daemon Single-App Boot", s: "built", d: "Works standalone on 1 app; shares Vault seamlessly across 2+ apps." },
-          { t: "Unified Shared Local LLM", s: "next", d: "One mmap 3B-4B model shared by Anamnesis & Translation." }
+          { t: "Zero-Login Local-First Identity", s: "built", d: "did:synmesh survives stolen phone key rotation.", path: "crates/synmesh-core/src/identity.rs" },
+          { t: "Auto-Daemon Single-App Boot", s: "built", d: "Works standalone on 1 app; shares Vault seamlessly across 2+ apps.", path: "crates/synmesh-host/src/lib.rs" },
+          { t: "Unified Shared Local LLM", s: "next", d: "One mmap 3B-4B model shared by Anamnesis & Translation.", path: "ECOSYSTEM_MAP.md" }
         ]
       },
       {
         id: "dag-cairntag", row: 1, sz: "sz-trunk", title: "CairnTag Physical Protocol", sub: "NFC Silicon · 3D Pos · RF Laws · OSM", status: "built",
         crate: "crates/cairntag-*", file: "specs/04..05 + crates/cairntag-core/",
+        primaryPath: "crates/cairntag-core/",
+        links: [
+          { label: "cairntag-core", path: "crates/cairntag-core/" },
+          { label: "synmesh/cairntag", path: "cairntag/" },
+          { label: "Spec 04: NFC Security", path: "specs/04-cairntag-nfc-security.md" },
+          { label: "Spec 05: Waypoints", path: "specs/05-waypoints-and-web-handoff.md" }
+        ],
         plain: "Turns passive $0.30 NFC coins, solar TrailHeads, and BaseCamps into unforgeable real-world anchors, satellite-free 3D pseudolites, and RF-law-compliant mesh bridges.",
         components: [
-          { t: "#![no_std] Bare-Metal Core", s: "built", d: "Runs identically on phones, servers & RISC-V microcontrollers." },
-          { t: "Self-Healing NFC Ring Buffers", s: "built", d: "Next honest tap overwrites Flipper Zero graffiti automatically." },
-          { t: "Global RF Law Lockout", s: "built", d: "RX-only boot until verified TW/DE/US/JP/CN/KR region." }
+          { t: "#![no_std] Bare-Metal Core", s: "built", d: "Runs identically on phones, servers & RISC-V microcontrollers.", path: "crates/cairntag-core/src/lib.rs" },
+          { t: "Self-Healing NFC Ring Buffers", s: "built", d: "Next honest tap overwrites Flipper Zero graffiti automatically.", path: "crates/cairntag-core/src/ndef_layout.rs" },
+          { t: "Global RF Law Lockout", s: "built", d: "RX-only boot until verified TW/DE/US/JP/CN/KR region.", path: "crates/cairntag-core/src/rf_regulations.rs" }
         ]
       },
       {
         id: "dag-design-hw", row: 1, sz: "sz-trunk", title: "Design, Studios & Open RISC-V", sub: "Tokens · Stramin/VRM/Flora · HW", status: "built",
         crate: "DESIGN_TOKENS + Stramin + Studios", file: "DESIGN_TOKENS.json · Stramin/ · scripts/sync-design-tokens.mjs",
+        primaryPath: "DESIGN_TOKENS.json",
+        links: [
+          { label: "DESIGN_TOKENS.json", path: "DESIGN_TOKENS.json" },
+          { label: "sync-design-tokens.mjs", path: "scripts/sync-design-tokens.mjs" },
+          { label: "synmesh/Stramin", path: "Stramin/" },
+          { label: "synmesh/Umbau", path: "Umbau/" },
+          { label: "synmesh/cairntag", path: "cairntag/" },
+          { label: "Hardware Roadmap", path: "docs/domains/HARDWARE_ROADMAP_AND_OPENNESS.md" }
+        ],
         plain: "Single-source styling pipeline (CSS, Hyprland, Waybar, SwiftUI, Compose + community theme packs), flagship Stramin design/logo/UI/site studio, QR Sheet Studio, human-authored VRM/Flora 3D studios, and blob-free open RISC-V hardware blueprints.",
         components: [
-          { t: "7-Target Token Sync -> Stramin", s: "built", d: "Auto-syncs DESIGN_TOKENS.json across native, web & Stramin studio." },
-          { t: "Character, Flora & QR Sheet Studios", s: "built", d: "Parametric <4 KB JSON recipes for avatars/flora + ISO Level-H vector QR sheets." },
-          { t: "RISC-V Open Hardware Ladder", s: "next", d: "RP2350 TrailHead/BaseCamp -> CairnExplorer -> RVA23 SeedBox." }
+          { t: "7-Target Token Sync -> Stramin", s: "built", d: "Auto-syncs DESIGN_TOKENS.json across native, web & Stramin studio.", path: "scripts/sync-design-tokens.mjs" },
+          { t: "Character, Flora & QR Sheet Studios", s: "built", d: "Parametric <4 KB JSON recipes for avatars/flora + ISO Level-H vector QR sheets.", path: "Umbau/" },
+          { t: "RISC-V Open Hardware Ladder", s: "next", d: "RP2350 TrailHead/BaseCamp -> CairnExplorer -> RVA23 SeedBox.", path: "docs/domains/HARDWARE_ROADMAP_AND_OPENNESS.md" }
         ]
       },
 
@@ -1475,12 +1673,20 @@
       {
         id: "svc-id", row: 2, sz: "sz-svc", title: "Identity & Keylog", sub: "did:synmesh", status: "built",
         crate: "synmesh-core::identity", file: "crates/synmesh-core/src/identity.rs",
+        primaryPath: "crates/synmesh-core/src/identity.rs",
+        links: [
+          { label: "identity.rs", path: "crates/synmesh-core/src/identity.rs" },
+          { label: "solo_recovery.rs", path: "crates/synmesh-core/src/solo_recovery.rs" },
+          { label: "Spec 01: Identity", path: "specs/01-identity-recovery-and-keys.md" },
+          { label: "Spec 06: Orgs", path: "specs/06-organizations-and-departments.md" },
+          { label: "keylog-entry.schema.json", path: "schemas/keylog-entry.schema.json" }
+        ],
         plain: "Replaces corporate accounts with your own permanent Ed25519 did:synmesh identity. Every device gets a delegated key; if your phone is stolen, rotate_root() appends a signed revocation to keylog.jsonl without losing your DID, friends, or Anamnesis history!",
         components: [
-          { t: "did:synmesh Root/Device Keys", s: "built", d: "Ed25519 genesis + delegated signing/encryption keys." },
-          { t: "keylog.jsonl Rotation", s: "built", d: "Revoke a lost phone with zero central server." },
-          { t: "Day-1 Solo Drawer-Coin & QR Kit", s: "built", d: "98 B cairntag.org:rk1 passphrase+UID-bound rescue (after 3rd stamp!)." },
-          { t: "Unified Neighborhood/Org Quorum (Spec 06)", s: "next", d: "1 did:synmesh primitive: k-of-n stewards, dept MLS, per-space name/avatar & browserPreview." }
+          { t: "did:synmesh Root/Device Keys", s: "built", d: "Ed25519 genesis + delegated signing/encryption keys.", path: "crates/synmesh-core/src/identity.rs" },
+          { t: "keylog.jsonl Rotation", s: "built", d: "Revoke a lost phone with zero central server.", path: "schemas/keylog-entry.schema.json" },
+          { t: "Day-1 Solo Drawer-Coin & QR Kit", s: "built", d: "98 B cairntag.org:rk1 passphrase+UID-bound rescue (after 3rd stamp!).", path: "crates/synmesh-core/src/solo_recovery.rs" },
+          { t: "Unified Neighborhood/Org Quorum (Spec 06)", s: "next", d: "1 did:synmesh primitive: k-of-n stewards, dept MLS, per-space name/avatar & browserPreview.", path: "specs/06-organizations-and-departments.md" }
         ],
         code: `// [PLAIN ENGLISH] Every device gets its own delegated key under your permanent did:synmesh.
 // If your phone is stolen, rotate_root() appends a signed revocation to keylog.jsonl so your
@@ -1498,11 +1704,17 @@ pub struct DelegatedDevice {
       {
         id: "svc-vault", row: 2, sz: "sz-svc", title: "The Vault & Rollback", sub: "JSONL + OR-Map", status: "built",
         crate: "synmesh-core::vault", file: "crates/synmesh-core/src/vault.rs (lines 221-229)",
+        primaryPath: "crates/synmesh-core/src/vault.rs",
+        links: [
+          { label: "vault.rs", path: "crates/synmesh-core/src/vault.rs" },
+          { label: "Spec 03: Vault Sync", path: "specs/03-vault-sync-and-anti-abuse.md" },
+          { label: "physical-event.schema.json", path: "schemas/physical-event.schema.json" }
+        ],
         plain: "Plain human-readable JSONL logs on disk (events.jsonl, fitness.jsonl). Automatically strips raw biometrics before any peer sync, merges offline edits conflict-free via OR-Maps, and lets you roll back any misbehaving plugin's writes in 1 click.",
         components: [
-          { t: "Plain-File events/fitness.jsonl", s: "built", d: "Zero opaque proprietary database lock-in." },
-          { t: "stripped_for_external_sync()", s: "built", d: "Wipes local_biometrics before any packet leaves your device." },
-          { t: "1-Click cap_id Rollback", s: "built", d: "Tombstones every write from a revoked capability ID." }
+          { t: "Plain-File events/fitness.jsonl", s: "built", d: "Zero opaque proprietary database lock-in.", path: "schemas/physical-event.schema.json" },
+          { t: "stripped_for_external_sync()", s: "built", d: "Wipes local_biometrics before any packet leaves your device.", path: "crates/synmesh-core/src/vault.rs" },
+          { t: "1-Click cap_id Rollback", s: "built", d: "Tombstones every write from a revoked capability ID.", path: "crates/synmesh-core/src/vault.rs" }
         ],
         code: `// [PLAIN ENGLISH] Before any PhysicalEvent leaves your personal device over Synmesh,
 // stripped_for_external_sync() wipes local_biometrics (raw heart rate, cadence, private trace)
@@ -1519,11 +1731,17 @@ impl PhysicalEvent {
       {
         id: "svc-ipc", row: 2, sz: "sz-svc", title: "Auto-Daemon IPC", sub: "synmeshd 0600", status: "built",
         crate: "synmesh-host + client", file: "crates/synmesh-host/src/lib.rs (lines 129-140)",
+        primaryPath: "crates/synmesh-host/src/lib.rs",
+        links: [
+          { label: "synmesh-host/src/lib.rs", path: "crates/synmesh-host/src/lib.rs" },
+          { label: "synmesh-client/src/lib.rs", path: "crates/synmesh-client/src/lib.rs" },
+          { label: "Spec 02: IPC", path: "specs/02-standalone-synmesh-and-ipc.md" }
+        ],
         plain: "The first app you open silently boots synmeshd on a user-only 0600 Unix socket in <5 ms; every subsequent app attaches automatically. Localhost :47291 defeats DNS-rebinding (HTTP 421) and requires strict Origin + Bearer capability tokens.",
         components: [
-          { t: "< 5 ms connect_or_host", s: "built", d: "Zero separate daemon installer or CLI." },
-          { t: "0600 Socket + :47291 Guard", s: "built", d: "Scoped revocable CapabilityGrant tokens per app." },
-          { t: "Mobile EmbeddedMiniVault", s: "built", d: "Lossless phone <-> desktop merge buffer." }
+          { t: "< 5 ms connect_or_host", s: "built", d: "Zero separate daemon installer or CLI.", path: "crates/synmesh-client/src/lib.rs" },
+          { t: "0600 Socket + :47291 Guard", s: "built", d: "Scoped revocable CapabilityGrant tokens per app.", path: "crates/synmesh-host/src/lib.rs" },
+          { t: "Mobile EmbeddedMiniVault", s: "built", d: "Lossless phone <-> desktop merge buffer.", path: "crates/synmesh-client/src/lib.rs" }
         ],
         code: `// [PLAIN ENGLISH] Every app only receives a narrow, revocable CapabilityGrant for the
 // exact Vault slices it asked for (e.g. FitnessAppend + WaypointsRead). Localhost :47291
@@ -1540,12 +1758,18 @@ pub struct CapabilityGrant {
       {
         id: "svc-net", row: 2, sz: "sz-svc", title: "4-Rung Mesh & Freenet", sub: "RNS/iroh/Freenet", status: "built",
         crate: "synmesh-core + synmesh-net", file: "crates/synmesh-core/src/resolver.rs (lines 110-128)",
+        primaryPath: "crates/synmesh-net/",
+        links: [
+          { label: "resolver.rs", path: "crates/synmesh-core/src/resolver.rs" },
+          { label: "synmesh-net/src/lib.rs", path: "crates/synmesh-net/src/lib.rs" },
+          { label: "wire_transports.rs", path: "crates/synmesh-net/src/wire_transports.rs" }
+        ],
         plain: "Capability-verified 4-rung resolver tries local/NFC -> verified Reticulum RNS -> Freenet + iroh-blobs -> HTTPS mirror. Includes stadium -12 dBm micro-cell radio scaling, two-stage Data Mule receipts, and PacketModemAdapter isolating LoRa hardware.",
         components: [
-          { t: "Live RNS HDLC/KISS + LXMF Wire", s: "built", d: "500 B MTU TCP/UDP + RNode byte-stuffing & signed LXMF." },
-          { t: "Live P2P X25519 + BLAKE3-AEAD", s: "built", d: "Forward-secret sockets gated before payload allocation." },
-          { t: "Live Freenet HTTP/1.1 Gateway", s: "built", d: "PUT/GET /v1/contract/syn.* into verified SeedBankManager." },
-          { t: "Stadium -12 dBm & Modem Quarantine", s: "built", d: "80-ch BLE micro-cells + pluggable open-RTL RF." }
+          { t: "Live RNS HDLC/KISS + LXMF Wire", s: "built", d: "500 B MTU TCP/UDP + RNode byte-stuffing & signed LXMF.", path: "crates/synmesh-net/src/wire_transports.rs" },
+          { t: "Live P2P X25519 + BLAKE3-AEAD", s: "built", d: "Forward-secret sockets gated before payload allocation.", path: "crates/synmesh-net/src/wire_transports.rs" },
+          { t: "Live Freenet HTTP/1.1 Gateway", s: "built", d: "PUT/GET /v1/contract/syn.* into verified SeedBankManager.", path: "crates/synmesh-net/src/wire_transports.rs" },
+          { t: "Stadium -12 dBm & Modem Quarantine", s: "built", d: "80-ch BLE micro-cells + pluggable open-RTL RF.", path: "crates/synmesh-net/src/lib.rs" }
         ],
         code: `// [PLAIN ENGLISH] Before querying a Reticulum node over scarce LoRa airtime,
 // verify it actually supports synmesh.waypoint.v1 and can reach or cache the waypoint!
@@ -1560,11 +1784,16 @@ pub fn can_serve_waypoint(&self, waypoint_hash: &str, hint_geohash: Option<&str>
       {
         id: "svc-llm", row: 2, sz: "sz-svc", title: "Shared Local LLM & i18n", sub: "1 mmap 3B-4B", status: "next",
         crate: "synmeshd + syn.i18n.v1", file: "ECOSYSTEM_MAP.md §3 (Unified Local AI)",
+        primaryPath: "ECOSYSTEM_MAP.md",
+        links: [
+          { label: "ECOSYSTEM_MAP.md", path: "ECOSYSTEM_MAP.md" },
+          { label: "Spec 02: IPC", path: "specs/02-standalone-synmesh-and-ipc.md" }
+        ],
         plain: "ONE single mmap-loaded Qwen-3 / Gemma-3 (3B-4B GGUF/MLX) inside synmeshd serves Anamnesis tutoring/structuring, instant Translation across all apps, AND Stramin in-app page/poster/handbill Language Variants (syn.i18n.v1) with zero duplicate 2-3 GB downloads. Mains-powered BaseCamps run 8B-14B regional glossaries for public Freenet syn.i18n.v1 caches.",
         components: [
-          { t: "Single mmap 3B-4B Model", s: "next", d: "Shared across Anamnesis & Translation with idle eviction." },
-          { t: "Priority Preemption + 20 MB LoRAs", s: "next", d: "Live taps/chats preempt background batch jobs." },
-          { t: "BaseCamp 14B + Human Quorum", s: "next", d: "Pre-translates public Spot Notes & alerts into Freenet." }
+          { t: "Single mmap 3B-4B Model", s: "next", d: "Shared across Anamnesis & Translation with idle eviction.", path: "ECOSYSTEM_MAP.md" },
+          { t: "Priority Preemption + 20 MB LoRAs", s: "next", d: "Live taps/chats preempt background batch jobs.", path: "ECOSYSTEM_MAP.md" },
+          { t: "BaseCamp 14B + Human Quorum", s: "next", d: "Pre-translates public Spot Notes & alerts into Freenet.", path: "ECOSYSTEM_MAP.md" }
         ],
         code: `// [PLAIN ENGLISH] ONE loaded model serves every ecosystem app with zero duplicate RAM!
 // 1. Public strings check OSM name:* & Freenet syn.i18n.v1 FIRST (Human > BaseCamp14B > Local3B).
@@ -1574,12 +1803,20 @@ pub fn can_serve_waypoint(&self, waypoint_hash: &str, hint_geohash: Option<&str>
       {
         id: "svc-nfc", row: 2, sz: "sz-svc", title: "NFC Crypto & OTP Ring", sub: "0xC2 + Self-Heal", status: "built",
         crate: "cairntag-core::ndef_layout", file: "crates/cairntag-core/src/ndef_layout.rs (lines 59-88)",
+        primaryPath: "crates/cairntag-core/src/ndef_layout.rs",
+        links: [
+          { label: "ndef_layout.rs", path: "crates/cairntag-core/src/ndef_layout.rs" },
+          { label: "cbor_r2.rs", path: "crates/cairntag-core/src/cbor_r2.rs" },
+          { label: "crypto.rs", path: "crates/cairntag-core/src/crypto.rs" },
+          { label: "lib.rs", path: "crates/cairntag-core/src/lib.rs" },
+          { label: "Spec 04: NFC Security", path: "specs/04-cairntag-nfc-security.md" }
+        ],
         plain: "Packs an unforgeable 114-byte Ed25519 Anchor bound to the chip's 7-byte factory silicon UID + 7 self-healing 100-byte visitor slots into 885/888 bytes of an NTAG216 coin. Next honest tap automatically overwrites Flipper Zero graffiti first!",
         components: [
-          { t: "UID-Bound 114 B 0xC2 Anchor", s: "built", d: "Cloned chips fail signature verification automatically." },
-          { t: "Forward-Compat CBOR (Keys >=13)", s: "built", d: "v1.0 skips unknown keys while verifying full Ed25519 signature." },
-          { t: "Reserved Root Slug Guard", s: "built", d: "Blocks v1, ingest, opt-out, dispute collisions before printing." },
-          { t: "885/888 B Self-Healing Ring", s: "built", d: "Overwrites tampered slots before touching valid logs." }
+          { t: "UID-Bound 114 B 0xC2 Anchor", s: "built", d: "Cloned chips fail signature verification automatically.", path: "crates/cairntag-core/src/cbor_r2.rs" },
+          { t: "Forward-Compat CBOR (Keys >=13)", s: "built", d: "v1.0 skips unknown keys while verifying full Ed25519 signature.", path: "crates/cairntag-core/src/cbor_r2.rs" },
+          { t: "Reserved Root Slug Guard", s: "built", d: "Blocks v1, ingest, opt-out, dispute collisions before printing.", path: "crates/cairntag-core/src/lib.rs" },
+          { t: "885/888 B Self-Healing Ring", s: "built", d: "Overwrites tampered slots before touching valid logs.", path: "crates/cairntag-core/src/ndef_layout.rs" }
         ],
         code: `// [PLAIN ENGLISH] Signs a 100-byte visitor check-in slot bound to THIS chip's 7-byte UID.
 // verify_slot() catches graffiti and select_self_healing_write_slot() overwrites bad slots first!
@@ -1603,11 +1840,15 @@ pub fn sign_slot(
       {
         id: "svc-pos", row: 2, sz: "sz-svc", title: "CairnGrid 3D Pos", sub: "RANSAC + QNH", status: "built",
         crate: "cairntag-core::positioning", file: "crates/cairntag-core/src/positioning.rs (lines 274-284)",
+        primaryPath: "crates/cairntag-core/src/positioning.rs",
+        links: [
+          { label: "positioning.rs", path: "crates/cairntag-core/src/positioning.rs" }
+        ],
         plain: "Satellite-free 2.5D/3D terrestrial multilateration using fixed CairnTag/TrailHead anchors, Leave-One-Out RANSAC lying-anchor ejection, barometer QNH vertical lock, and a dance/climb-safe IMU filter—also calibrating 3D World Twin scenes to metric scale!",
         components: [
-          { t: "WGS-84 ENU Gauss-Newton + RANSAC", s: "built", d: "Rejects moved or vandalized anchors automatically." },
-          { t: "Median-of-K QNH Barometer Lock", s: "built", d: "3 anchors yield full 3D position with zero satellites." },
-          { t: "Anti-Stalking & Motion Filter", s: "built", d: "Dancing/climbing never false-accuses fixed beacons." }
+          { t: "WGS-84 ENU Gauss-Newton + RANSAC", s: "built", d: "Rejects moved or vandalized anchors automatically.", path: "crates/cairntag-core/src/positioning.rs" },
+          { t: "Median-of-K QNH Barometer Lock", s: "built", d: "3 anchors yield full 3D position with zero satellites.", path: "crates/cairntag-core/src/positioning.rs" },
+          { t: "Anti-Stalking & Motion Filter", s: "built", d: "Dancing/climbing never false-accuses fixed beacons.", path: "crates/cairntag-core/src/positioning.rs" }
         ],
         code: `// [PLAIN ENGLISH] Fuses RF slant ranges (BT 6.0 CS, UWB, Wi-Fi FTM) with barometric
 // altitude so 3 honest anchors give a full 3D fix even with zero GPS satellite signal!
@@ -1620,10 +1861,14 @@ pub struct TerrestrialFusionPriors {
       {
         id: "svc-rf", row: 2, sz: "sz-svc", title: "Global RF Law Gov", sub: "Worldwide Day-1", status: "built",
         crate: "cairntag-core::rf_regulations", file: "crates/cairntag-core/src/rf_regulations.rs (lines 185-201)",
+        primaryPath: "crates/cairntag-core/src/rf_regulations.rs",
+        links: [
+          { label: "rf_regulations.rs", path: "crates/cairntag-core/src/rf_regulations.rs" }
+        ],
         plain: "Enforces RX-Only boot lockout until country lock, rolling 60-minute duty-cycle limits (EU27/EEA/UK/Africa EU868 + 869.5 MHz 10% + DECT NR+, TW NCC, US/CA/Americas, JP LBT, KR, IN, ASEAN + global 2.4 GHz <= +10 dBm everywhere!), and blocks encryption on ITU Amateur bands.",
         components: [
-          { t: "RX-Only Boot Lockout", s: "built", d: "Zero illegal transmissions before region is verified." },
-          { t: "ETSI / NCC / FCC / ARIB Budgets", s: "built", d: "Enforces exact legal EIRP & rolling 1h airtime caps." }
+          { t: "RX-Only Boot Lockout", s: "built", d: "Zero illegal transmissions before region is verified.", path: "crates/cairntag-core/src/rf_regulations.rs" },
+          { t: "ETSI / NCC / FCC / ARIB Budgets", s: "built", d: "Enforces exact legal EIRP & rolling 1h airtime caps.", path: "crates/cairntag-core/src/rf_regulations.rs" }
         ],
         code: `// [PLAIN ENGLISH] Dual German/EU ETSI EN 300 220 legal sub-band (869.40-869.65 MHz, 500 mW, 10% duty)!
 pub const fn etsi_869_high_power_subband(country: [u8; 2]) -> RegionalRfRule {
@@ -1640,11 +1885,17 @@ pub const fn etsi_869_high_power_subband(country: [u8; 2]) -> RegionalRfRule {
       {
         id: "svc-geo", row: 2, sz: "sz-svc", title: "Two-Tier OSM + .pmtiles", sub: "4,879 Polygons", status: "built",
         crate: "cairnengine-core::{geo_safety,osm_admin_rtree,pmtiles_admin}", file: "crates/cairnengine-core/src/geo_safety.rs (lines 167-175)",
+        primaryPath: "crates/cairnengine-core/src/geo_safety.rs",
+        links: [
+          { label: "geo_safety.rs", path: "crates/cairnengine-core/src/geo_safety.rs" },
+          { label: "osm_admin_rtree.rs", path: "crates/cairnengine-core/src/osm_admin_rtree.rs" },
+          { label: "pmtiles_admin.rs", path: "crates/cairnengine-core/src/pmtiles_admin.rs" }
+        ],
         plain: "Replaces rectangular boxes with a 2.78 MB STR R-tree of all 4,879 real OpenStreetMap ISO3166-1/2 administrative polygons (249 countries + 4,630 subdivisions, incl. Matsu & Vatican), automatically refined by zero-RAM local .pmtiles v3 MVT packs!",
         components: [
-          { t: "Bundled 4,879-Relation OSM R-Tree", s: "built", d: "Every country & subdivision works offline out of the box." },
-          { t: "Native .pmtiles v3 + MVT v2.1", s: "built", d: "Hilbert seeks into z12-z16 full-res borders on disk." },
-          { t: "Home Cloak & Military Preflight", s: "built", d: "200-500 m privacy zone + KR-ready military filter." }
+          { t: "Bundled 4,879-Relation OSM R-Tree", s: "built", d: "Every country & subdivision works offline out of the box.", path: "crates/cairnengine-core/src/osm_admin_rtree.rs" },
+          { t: "Native .pmtiles v3 + MVT v2.1", s: "built", d: "Hilbert seeks into z12-z16 full-res borders on disk.", path: "crates/cairnengine-core/src/pmtiles_admin.rs" },
+          { t: "Home Cloak & Military Preflight", s: "built", d: "200-500 m privacy zone + KR-ready military filter.", path: "crates/cairnengine-core/src/geo_safety.rs" }
         ],
         code: `// [PLAIN ENGLISH] Checks cached local .pmtiles v3 vector tiles FIRST for sub-meter accuracy,
 // then falls back in < 5 µs to the bundled 4,879-polygon global OSM STR R-tree!
@@ -1658,11 +1909,19 @@ pub fn resolve(&self, lat_deg: f64, lon_deg: f64) -> Option<OsmAdminResolution> 
       {
         id: "svc-tok-stud", row: 2, sz: "sz-svc", title: "Tokens, VRM & Flora", sub: "7-Target Sync + 3D Studios", status: "built",
         crate: "DESIGN_TOKENS + Studios", file: "scripts/sync-design-tokens.mjs",
+        primaryPath: "scripts/sync-design-tokens.mjs",
+        links: [
+          { label: "sync-design-tokens.mjs", path: "scripts/sync-design-tokens.mjs" },
+          { label: "DESIGN_TOKENS.json", path: "DESIGN_TOKENS.json" },
+          { label: "themes/", path: "themes/" },
+          { label: "synmesh/Umbau", path: "Umbau/" },
+          { label: "qr-sheet-studio", path: "cairntag/qr-sheet-studio/" }
+        ],
         plain: "Single-source DESIGN_TOKENS.json generates CSS, Hyprland, Waybar, SwiftUI, Kotlin Compose, Stramin tokens & this explorer—paired with Character Studio (VRM 1.0), Flora Studio, and QR Sheet Studio!",
         components: [
-          { t: "7-Target Token Sync Pipeline", s: "built", d: "Generates CSS, Hyprland, Waybar, SwiftUI, Compose & Stramin tokens." },
-          { t: "Auto-Synced Tokens + Theme Packs", s: "built", d: "Testable live inside Workspace 4 (Theme Pack Lab)." },
-          { t: "Character, Flora & QR Sheet Studios", s: "built", d: "<4 KB JSON recipes -> VRM 1.0, Solarpunk flora & vector QR sheets." }
+          { t: "7-Target Token Sync Pipeline", s: "built", d: "Generates CSS, Hyprland, Waybar, SwiftUI, Compose & Stramin tokens.", path: "scripts/sync-design-tokens.mjs" },
+          { t: "Auto-Synced Tokens + Theme Packs", s: "built", d: "Testable live inside Workspace 4 (Theme Pack Lab).", path: "themes/css/integrum-tokens.css" },
+          { t: "Character, Flora & QR Sheet Studios", s: "built", d: "<4 KB JSON recipes -> VRM 1.0, Solarpunk flora & vector QR sheets.", path: "Umbau/" }
         ],
         code: `// [PLAIN ENGLISH] Single-source DESIGN_TOKENS.json compiler generating CSS, Hyprland,
 // Waybar, SwiftUI, Compose, Stramin tokens & Architecture Explorer live telemetry!`
@@ -1672,10 +1931,17 @@ pub fn resolve(&self, lat_deg: f64, lon_deg: f64) -> Option<OsmAdminResolution> 
       {
         id: "app-anamnesis", row: 3, sz: "sz-app", title: "Anamnesis & World of Loci", sub: "247/247 Tests · Study", status: "built",
         crate: "Anamnesis/core", file: "Anamnesis/core/src/synmesh_bridge.rs (lines 100-112)",
+        primaryPath: "Anamnesis/core/src/synmesh_bridge.rs",
+        links: [
+          { label: "synmesh/Anamnesis", path: "Anamnesis/" },
+          { label: "Anamnesis/core/", path: "Anamnesis/core/" },
+          { label: "synmesh_bridge.rs", path: "Anamnesis/core/src/synmesh_bridge.rs" },
+          { label: "loci.rs", path: "Anamnesis/core/src/loci.rs" }
+        ],
         plain: "Lifelong learning archive, FSRS spaced repetition, Library of Loci 3D Memory Palaces, and local LLM language tutor—wired to Synmesh so real-world CairnTag & Data Mule relays fuel the 3rd 'Give Back' Flame!",
         components: [
-          { t: "synmesh_bridge.rs (App #1)", s: "built", d: "Auto-upgrades legacy anm_* identities into did:synmesh." },
-          { t: "org.anamnesis.loci Anchor Facet", s: "built", d: "Physical CairnTag taps trigger contextual FSRS reviews." }
+          { t: "synmesh_bridge.rs (App #1)", s: "built", d: "Auto-upgrades legacy anm_* identities into did:synmesh.", path: "Anamnesis/core/src/synmesh_bridge.rs" },
+          { t: "org.anamnesis.loci Anchor Facet", s: "built", d: "Physical CairnTag taps trigger contextual FSRS reviews.", path: "Anamnesis/core/src/loci.rs" }
         ],
         code: `// [PLAIN ENGLISH] Real-world Data Mule relays feed Anamnesis's 3rd 'Give Back' Flame!
 // Self-authored bundles earn 0 points so nobody can farm points in their bedroom.
@@ -1690,11 +1956,20 @@ pub fn build_data_mule_give_event(
       {
         id: "app-cairnengine", row: 3, sz: "sz-app", title: "CairnEngine", sub: "Territory · Mules · Dead-Zones", status: "built",
         crate: "crates/cairnengine-core", file: "crates/cairnengine-core/src/dead_zone.rs (lines 159-170)",
+        primaryPath: "crates/cairnengine-core/",
+        links: [
+          { label: "cairnengine-core/", path: "crates/cairnengine-core/" },
+          { label: "dead_zone.rs", path: "crates/cairnengine-core/src/dead_zone.rs" },
+          { label: "data_mule.rs", path: "crates/cairnengine-core/src/data_mule.rs" },
+          { label: "territory_and_cartridge.rs", path: "crates/cairnengine-core/src/territory_and_cartridge.rs" },
+          { label: "mobile_runtime.rs", path: "crates/cairnengine-core/src/mobile_runtime.rs" },
+          { label: "CairnEngine VISION.md", path: "docs/vision/CairnEngine/VISION.md" }
+        ],
         plain: "AGPL real-world GPS game toolkit: Priority Dead-Zone Atlas, QuietLeaf anti-slop repeater gate, 6-class encrypted Data Mule Courier game, 72h-rest-buffered Territory capture, and 4 default cartridges.",
         components: [
-          { t: "QuietLeaf Anti-Slop Gate", s: "built", d: "Mutes noisy basement repeaters so mesh stays fast." },
-          { t: "6-Class Data Mule Satchel", s: "built", d: "Carries LXMF, QNH weather, .pmtiles & civic logs." },
-          { t: "72h Rest-Buffered Territories", s: "built", d: "Inclusive mobility modes, zero punishing streaks." }
+          { t: "QuietLeaf Anti-Slop Gate", s: "built", d: "Mutes noisy basement repeaters so mesh stays fast.", path: "crates/cairnengine-core/src/dead_zone.rs" },
+          { t: "6-Class Data Mule Satchel", s: "built", d: "Carries LXMF, QNH weather, .pmtiles & civic logs.", path: "crates/cairnengine-core/src/data_mule.rs" },
+          { t: "72h Rest-Buffered Territories", s: "built", d: "Inclusive mobility modes, zero punishing streaks.", path: "crates/cairnengine-core/src/territory_and_cartridge.rs" }
         ],
         code: `// [PLAIN ENGLISH] Firmware auto-mutes low-quality or redundant repeaters to QuietLeafDoNotRepeat
 // so gamification ONLY ever improves real-world Reticulum coverage and bandwidth!
@@ -1707,12 +1982,20 @@ pub enum RecommendedNodeRole {
       {
         id: "app-stramin", row: 3, sz: "sz-app", title: "Stramin", sub: "Logos · Vector · Sites · i18n", status: "built",
         crate: "Stramin/src", file: "Stramin/src/core/engine.js",
+        primaryPath: "Stramin/",
+        links: [
+          { label: "synmesh/Stramin", path: "Stramin/" },
+          { label: "engine.js", path: "Stramin/src/core/engine.js" },
+          { label: "vector_engine.js", path: "Stramin/src/vector/vector_engine.js" },
+          { label: "dist/index.html", path: "Stramin/dist/index.html" },
+          { label: "desktop/README.md", path: "Stramin/desktop/README.md" }
+        ],
         plain: "Flagship open design studio unifying graphic, UI/UX, site & print workflows with Layer-1 simplicity globally and per-element progressive depth—100% offline single-file dist/index.html (28/28 tests), 8 surfaces + Project Overview, Vector Studio (Bézier curves, planar Booleans, magnetic snapping, drag-drop, Z-order, Color Harmony), Page & Graphic Variants, Collections + Gallery Lightbox, Shared Synmesh LLM Translation (syn.i18n.v1), Synmesh Kanban links (syn.link.v1), Freenet .html & Reticulum .mu publishing, and Rule #1 .flow.md handoff specs.",
         components: [
-          { t: "Vector, Booleans & Magnetic Snap", s: "built", d: "Bézier pen, planar Union/Subtract/Intersect/Exclude, icons, presets, drag-drop & Z-order." },
-          { t: "Unified Workspace, Variants & Collections", s: "built", d: "Mobile-ready 6-tab sidebar, Project Overview, Color Harmony, size/theme variants & lightbox." },
-          { t: "Synmesh LLM Translation (syn.i18n.v1) & Kanban Links", s: "built", d: "Loopback :47291/Ollama/llama.cpp Language Variants + synmesh://kanban task links." },
-          { t: "Desktop Wrapper & Spatial Panel Spread", s: "next", d: "Tauri + synmeshd shell and stretch goal expanding 1 page into 3D floating panels." }
+          { t: "Vector, Booleans & Magnetic Snap", s: "built", d: "Bézier pen, planar Union/Subtract/Intersect/Exclude, icons, presets, drag-drop & Z-order.", path: "Stramin/src/vector/vector_engine.js" },
+          { t: "Unified Workspace, Variants & Collections", s: "built", d: "Mobile-ready 6-tab sidebar, Project Overview, Color Harmony, size/theme variants & lightbox.", path: "Stramin/src/core/engine.js" },
+          { t: "Synmesh LLM Translation (syn.i18n.v1) & Kanban Links", s: "built", d: "Loopback :47291/Ollama/llama.cpp Language Variants + synmesh://kanban task links.", path: "Stramin/src/" },
+          { t: "Desktop Wrapper & Spatial Panel Spread", s: "next", d: "Tauri + synmeshd shell and stretch goal expanding 1 page into 3D floating panels.", path: "Stramin/desktop/README.md" }
         ],
         code: `// [PLAIN ENGLISH] Flagship Stramin studio (logos, vector, UI/UX, sites & print) with Layer-1
 // depth, Booleans, Synmesh LLM syn.i18n.v1 translation, Kanban links & Freenet/Reticulum export!`
@@ -1720,58 +2003,95 @@ pub enum RecommendedNodeRole {
       {
         id: "app-umbau", row: 3, sz: "sz-app", title: "Umbau (3D Studio)", sub: "Parametric 3D · Flora · VRM · Physics", status: "built",
         crate: "synmesh/Umbau (153 tests)", file: "Umbau/flora-studio/src/index.js",
+        primaryPath: "Umbau/",
+        links: [
+          { label: "synmesh/Umbau", path: "Umbau/" },
+          { label: "character-studio/", path: "Umbau/character-studio/" },
+          { label: "flora-studio/", path: "Umbau/flora-studio/" },
+          { label: "flora-studio/src/index.js", path: "Umbau/flora-studio/src/index.js" },
+          { label: "CHARACTER_CREATOR_SPEC.md", path: "Umbau/docs/CHARACTER_CREATOR_SPEC.md" },
+          { label: "FLORA_AND_GROVE_SPEC.md", path: "Umbau/docs/FLORA_AND_GROVE_SPEC.md" }
+        ],
         plain: "Unified parametric 3D creation studio powering Holovia, the 3D Map / Mimesis world, and architecture/design workflows with Layer-1 drag-and-drop simplicity and per-element progressive physical/material simulation depth on demand (143 Character Studio tests + 10 Flora Studio tests).",
         components: [
-          { t: "character-studio", s: "built", d: "Parametric VRM 1.0 avatars, hair lock grooming & 2D mm sewing patterns (143 tests)." },
-          { t: "flora-studio", s: "built", d: "2,277 botanical/fungi/rock presets, Solarpunk hybrids & VR splines (10 tests)." },
-          { t: "Unified Tauri + WebGPU Host & World Brushes", s: "next", d: "Single parametric 3D app wrapping Characters, Flora, Worlds & Buildings on synmesh-core." },
-          { t: "Progressive Physical Material & Simulation Lenses", s: "next", d: "Per-element physical cards (density, stiffness, R-value, acoustics, IOR, gsm) & opt-in sims." }
+          { t: "character-studio", s: "built", d: "Parametric VRM 1.0 avatars, hair lock grooming & 2D mm sewing patterns (143 tests).", path: "Umbau/character-studio/" },
+          { t: "flora-studio", s: "built", d: "2,277 botanical/fungi/rock presets, Solarpunk hybrids & VR splines (10 tests).", path: "Umbau/flora-studio/" },
+          { t: "Unified Tauri + WebGPU Host & World Brushes", s: "next", d: "Single parametric 3D app wrapping Characters, Flora, Worlds & Buildings on synmesh-core.", path: "Umbau/README.md" },
+          { t: "Progressive Physical Material & Simulation Lenses", s: "next", d: "Per-element physical cards (density, stiffness, R-value, acoustics, IOR, gsm) & opt-in sims.", path: "Umbau/docs/FLORA_AND_GROVE_SPEC.md" }
         ]
       },
       {
         id: "app-holovia", row: 3, sz: "sz-app", title: "Holovia & Comm / Social", sub: "3D Home · Threads · syn.emoji.v1", status: "next",
         crate: "Holovia + Neighborhood Comm", file: "docs/domains/IDENTITY_MAILBOX_AND_SOCIAL.md",
+        primaryPath: "docs/domains/IDENTITY_MAILBOX_AND_SOCIAL.md",
+        links: [
+          { label: "IDENTITY_MAILBOX_AND_SOCIAL.md", path: "docs/domains/IDENTITY_MAILBOX_AND_SOCIAL.md" },
+          { label: "Spec 06: Orgs & Depts", path: "specs/06-organizations-and-departments.md" },
+          { label: "PORTAL_AND_HANDOFF_SPEC.md", path: "specs/PORTAL_AND_HANDOFF_SPEC.md" },
+          { label: "emoji-pack.schema.json", path: "schemas/emoji-pack.schema.json" },
+          { label: "mailbox-envelope.schema.json", path: "schemas/mailbox-envelope.schema.json" }
+        ],
         plain: "Your 3D/VR Virtual Home, unified Neighborhood/Org switcher (fully featured out of the box), Holovia 2D<->3D Video/Spatial Call Bridge (VR/AR in-world + mobile/desktop viewing everyone in-world), default + per-Neighborhood display name & 3D VRM avatar overrides, Fluxer/Slack/Discord-style 2D messenger (zero homeservers, <30s QR join, Slack side-pane threads, syn.link.v1, LXMF offline), open human-drawn syn.emoji.v1 packs, and Party Portal spawner!",
         components: [
-          { t: "Mailbox, Slack Threads & syn.link.v1", s: "next", d: "Side-pane threads, Also-send-to-channel, Signal/SMS bridge & board links." },
-          { t: "2D<->3D Spatial Call Bridge & Overrides", s: "next", d: "VR/AR + mobile/desktop share calls; per-Neighborhood display name & 3D avatar." },
-          { t: "Portable syn.emoji.v1 Packs", s: "next", d: "Human-drawn, zero-paywall, open by default ([\"*\"]): 1st- & 3rd-party apps, Comm, Holovia & Social." },
-          { t: "Party Portal Handoff", s: "next", d: "Step into CairnEngine or 3rd-party games together." },
-          { t: "Native Solarpunk Style Pack", s: "built", d: "HoloviaToon/Painterly shaders + Flora Studio assets." }
+          { t: "Mailbox, Slack Threads & syn.link.v1", s: "next", d: "Side-pane threads, Also-send-to-channel, Signal/SMS bridge & board links.", path: "schemas/mailbox-envelope.schema.json" },
+          { t: "2D<->3D Spatial Call Bridge & Overrides", s: "next", d: "VR/AR + mobile/desktop share calls; per-Neighborhood display name & 3D avatar.", path: "specs/06-organizations-and-departments.md" },
+          { t: "Portable syn.emoji.v1 Packs", s: "next", d: "Human-drawn, zero-paywall, open by default ([\"*\"]): 1st- & 3rd-party apps, Comm, Holovia & Social.", path: "schemas/emoji-pack.schema.json" },
+          { t: "Party Portal Handoff", s: "next", d: "Step into CairnEngine or 3rd-party games together.", path: "specs/PORTAL_AND_HANDOFF_SPEC.md" },
+          { t: "Native Solarpunk Style Pack", s: "built", d: "HoloviaToon/Painterly shaders + Flora Studio assets.", path: "Umbau/flora-studio/" }
         ]
       },
       {
         id: "app-workspace", row: 3, sz: "sz-app", title: "Project & Workspace Hub", sub: "Action Sheet <-> Board · CRDT", status: "next",
         crate: "syn.project.v1 (Spec 07)", file: "schemas/project-workspace.schema.json",
+        primaryPath: "schemas/project-workspace.schema.json",
+        links: [
+          { label: "project-workspace.schema.json", path: "schemas/project-workspace.schema.json" },
+          { label: "Spec 07: Workspaces & Edge", path: "specs/07-collaborative-workspaces-and-edge-publishing.md" },
+          { label: "org-keylog-entry.schema.json", path: "schemas/org-keylog-entry.schema.json" }
+        ],
         plain: "Separate focused install (shared Vault) delivering unified Neighborhood/Org collaborative workspace bundles — replacing Google Drive sprawl and fragile homelab servers. One nested Loro CRDT Work Tree projects simultaneously into Action Sheet, Board (Stack Cards), Timeline, My Plate & 3D Holovia spatial panels — with dynamic rollups, browserPreview invite continuity, deterministic critical-path burn warnings (no AI-generated summaries), zero-guilt Pass-the-baton stale nudges, CRDT Notes/Rosters, sealed syn.form.v1 petition intake & extensible syn.link.v1 links.",
         components: [
-          { t: "Action Sheet <-> Board <-> Timeline", s: "next", d: "Per-user view lenses over one nested WorkNode tree + Playbook templates." },
-          { t: "Deterministic Slack & Burn Warnings", s: "next", d: "Critical-path math + Pass-the-baton stale nudges (no AI summaries)." },
-          { t: "Org/Dept CRDT Bundles & Sign-Offs", s: "next", d: "Plain .md/.csv projections, live iroh cursors & signed steward approvals." },
-          { t: "Sealed syn.form.v1 & syn.link.v1", s: "next", d: "Blind X25519 petition/RSVP rows + links to Stramin, threads & 3rd-party apps." }
+          { t: "Action Sheet <-> Board <-> Timeline", s: "next", d: "Per-user view lenses over one nested WorkNode tree + Playbook templates.", path: "schemas/project-workspace.schema.json" },
+          { t: "Deterministic Slack & Burn Warnings", s: "next", d: "Critical-path math + Pass-the-baton stale nudges (no AI summaries).", path: "specs/07-collaborative-workspaces-and-edge-publishing.md" },
+          { t: "Org/Dept CRDT Bundles & Sign-Offs", s: "next", d: "Plain .md/.csv projections, live iroh cursors & signed steward approvals.", path: "schemas/org-keylog-entry.schema.json" },
+          { t: "Sealed syn.form.v1 & syn.link.v1", s: "next", d: "Blind X25519 petition/RSVP rows + links to Stramin, threads & 3rd-party apps.", path: "specs/07-collaborative-workspaces-and-edge-publishing.md" }
         ],
         code: `// [PLAIN ENGLISH] Dynamic parent rollups + deterministic critical-path slack\n// (no AI-generated summaries of human work).`
       },
       {
         id: "app-navigator", row: 3, sz: "sz-app", title: "Multimodal Navigator", sub: "Walk · Bike · Transit · KR Local", status: "next",
         crate: "CairnEngine Routing", file: "ECOSYSTEM_MAP.md §3 (MOTIS v2 / Valhalla)",
+        primaryPath: "ECOSYSTEM_MAP.md",
+        links: [
+          { label: "ECOSYSTEM_MAP.md", path: "ECOSYSTEM_MAP.md" },
+          { label: "geo_safety.rs", path: "crates/cairnengine-core/src/geo_safety.rs" },
+          { label: "pmtiles_admin.rs", path: "crates/cairnengine-core/src/pmtiles_admin.rs" }
+        ],
         plain: "First-class walking, cycling, transit (GTFS/GTFS-RT/TAGO), and shared bike/car (GBFS/Ttareungi) router with a private pass wallet (TPASS, Deutschlandticket, Climate Card, Citi Bike) and 100% on-device South Korea legal offline routing.",
         components: [
-          { t: "Pass-Aware Marginal Cost", s: "next", d: "Private .synmesh-nosync wallet computes true $0/NT$0/₩0 legs." },
-          { t: "South Korea Offline Legal Stack", s: "next", d: "OSM + TAGO GTFS + Ttareungi + 0 foreign export of 1:5,000 NGII." },
-          { t: "On-Device ML Reranker", s: "next", d: "Learns hill/rain/lane prefs with gentle bike/transit prior." }
+          { t: "Pass-Aware Marginal Cost", s: "next", d: "Private .synmesh-nosync wallet computes true $0/NT$0/₩0 legs.", path: "ECOSYSTEM_MAP.md" },
+          { t: "South Korea Offline Legal Stack", s: "next", d: "OSM + TAGO GTFS + Ttareungi + 0 foreign export of 1:5,000 NGII.", path: "crates/cairnengine-core/src/geo_safety.rs" },
+          { t: "On-Device ML Reranker", s: "next", d: "Learns hill/rain/lane prefs with gentle bike/transit prior.", path: "ECOSYSTEM_MAP.md" }
         ]
       },
       {
         id: "app-web-mob", row: 3, sz: "sz-app", title: "Edge Mirrors & Mobile Shells", sub: "cairntag + synmesh-edge · NFC", status: "built",
         crate: "cairntag-edge + synmesh-edge + mobile/", file: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift (lines 61-90)",
+        primaryPath: "mobile/",
+        links: [
+          { label: "cairntag-edge/src/lib.rs", path: "crates/cairntag-edge/src/lib.rs" },
+          { label: "cairn-mobile-ffi/src/c_abi.rs", path: "crates/cairn-mobile-ffi/src/c_abi.rs" },
+          { label: "CairnCoreNfcProvisioner.swift", path: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift" },
+          { label: "CairnNfcAProvisioner.kt", path: "mobile/android/src/main/kotlin/org/integrum/cairn/bridge/CairnNfcAProvisioner.kt" },
+          { label: "mobile/well-known/", path: "mobile/well-known/" }
+        ],
         plain: "Zero-DB static edge hook giving strangers <10s browser magic (expanding into synmesh-edge for Stramin syn.site.v1 HTTPS mirrors & blind X25519 syn.form.v1 petition drop-boxes), paired with stock iPhone CoreNFC and Zero-GMS Android NfcA read-back-verified atomic coin sealing.",
         components: [
-          { t: "Static Edge + Stateless Drop-Box", s: "built", d: "Day-1 signed WaypointUpsert + Hashcash PoW 3-key maintenance." },
-          { t: "synmesh-edge Stramin Mirrors & Forms", s: "next", d: "Verified syn.site.v1 HTTPS pools + blind X25519 syn.form.v1 drop-box." },
-          { t: "Anti-Griefing Opt-Out Verifier", s: "built", d: "Public commons protected; private parcel needs raw on-chip r2 EEPROM proof." },
-          { t: ".well-known Universal/App Links", s: "built", d: "Excludes /v1/*, /ingest/*, /dispute/* from app hijacking." },
-          { t: "Atomic OTP Sealer + uidLineage", s: "built", d: "Read-Back Verify -> Blow OTP + signed damaged-chip rotation." }
+          { t: "Static Edge + Stateless Drop-Box", s: "built", d: "Day-1 signed WaypointUpsert + Hashcash PoW 3-key maintenance.", path: "crates/cairntag-edge/src/lib.rs" },
+          { t: "synmesh-edge Stramin Mirrors & Forms", s: "next", d: "Verified syn.site.v1 HTTPS pools + blind X25519 syn.form.v1 drop-box.", path: "specs/07-collaborative-workspaces-and-edge-publishing.md" },
+          { t: "Anti-Griefing Opt-Out Verifier", s: "built", d: "Public commons protected; private parcel needs raw on-chip r2 EEPROM proof.", path: "crates/cairntag-edge/src/lib.rs" },
+          { t: ".well-known Universal/App Links", s: "built", d: "Excludes /v1/*, /ingest/*, /dispute/* from app hijacking.", path: "mobile/well-known/" },
+          { t: "Atomic OTP Sealer + uidLineage", s: "built", d: "Read-Back Verify -> Blow OTP + signed damaged-chip rotation.", path: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift" }
         ],
         code: `// [PLAIN ENGLISH] Read-back safety gate before blowing irreversible OTP lock bits!
 for pkt in plan.dataPageWrites where pkt.page < plan.firstWritablePage {
@@ -1785,13 +2105,20 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       {
         id: "app-mimesis-w3d", row: 3, sz: "sz-app", title: "Mimesis & 360° World Engine", sub: "Parametric · Doors · Wear · Priors", status: "next",
         crate: "syn.world3d.v1 <-> Mimesis", file: "schemas/world3d-parametric.schema.json · ECOSYSTEM_MAP.md §3",
+        primaryPath: "schemas/world3d-parametric.schema.json",
+        links: [
+          { label: "world3d-parametric.schema.json", path: "schemas/world3d-parametric.schema.json" },
+          { label: "world-scene.schema.json", path: "schemas/world-scene.schema.json" },
+          { label: "WORLD_STUDIO_SPEC.md", path: "docs/domains/WORLD_STUDIO_SPEC.md" },
+          { label: "PROVE_IT_CHEAP.md", path: "docs/vision/Mimesis/PROVE_IT_CHEAP.md" }
+        ],
         plain: "Parametric-first 3D world like Flora Studio trees: Rung 1 solves continuous <1-6 KB JSON equations (buildings, prop_recipe.json lamps, brand:wikidata signs + 3D translation & Trademark-Safe swap); Rung 2 attaches .glb/.spz files ONLY when non-parametric (sculptures, reliefs); Rung 3 keeps real weathering/cracks (weathering=1.0). Infers KinematicDoorPortal physics (walkable interior scans or latched voids) + 4-tier epistemic priors for Pyongyang & wilderness!",
         components: [
-          { t: "Parametric-First Genomes (<1-6 KB)", s: "next", d: "Buildings, windows, lamps & brand:wikidata signs solved first; files only on RMSE fallback." },
-          { t: "KinematicDoorPortal & Orbit->Store", s: "next", d: "6-band f64->RTE zoom (10,000 km -> 10 cm) straight through hinged/sliding doors." },
-          { t: "Real Wear & 4D Crack Residuals", s: "next", d: "UV2 patina + crack/spall displacement deltas (weathering=1.0 on tier3 ground truth)." },
-          { t: "5-Rung Botany & 4-Tier Priors", s: "next", d: "Botanist Flora Studio recipes > cadastre > BioCLIP > Sentinel-2/Tallo > GBIF priors." },
-          { t: "Hybrid LOD-Light & WebGPU/WebXR", s: "next", d: "~80-100 KB 8k-12k .spz + <2 KB analytic lamp/neon emitters (<0.35 ms) + WebXR." }
+          { t: "Parametric-First Genomes (<1-6 KB)", s: "next", d: "Buildings, windows, lamps & brand:wikidata signs solved first; files only on RMSE fallback.", path: "schemas/world3d-parametric.schema.json" },
+          { t: "KinematicDoorPortal & Orbit->Store", s: "next", d: "6-band f64->RTE zoom (10,000 km -> 10 cm) straight through hinged/sliding doors.", path: "schemas/world3d-parametric.schema.json" },
+          { t: "Real Wear & 4D Crack Residuals", s: "next", d: "UV2 patina + crack/spall displacement deltas (weathering=1.0 on tier3 ground truth).", path: "schemas/world3d-parametric.schema.json" },
+          { t: "5-Rung Botany & 4-Tier Priors", s: "next", d: "Botanist Flora Studio recipes > cadastre > BioCLIP > Sentinel-2/Tallo > GBIF priors.", path: "schemas/flora-recipe.schema.json" },
+          { t: "Hybrid LOD-Light & WebGPU/WebXR", s: "next", d: "~80-100 KB 8k-12k .spz + <2 KB analytic lamp/neon emitters (<0.35 ms) + WebXR.", path: "docs/domains/WORLD_STUDIO_SPEC.md" }
         ]
       },
 
@@ -1799,34 +2126,58 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       {
         id: "out-knowledge-give", row: 4, sz: "sz-out", title: "Knowledge Points & Give Back Flame", sub: "Study + Field + Mesh Relays", status: "built",
         crate: "Cross-App Payoff", file: "Anamnesis/core/src/synmesh_bridge.rs",
+        primaryPath: "Anamnesis/core/src/synmesh_bridge.rs",
+        links: [
+          { label: "synmesh_bridge.rs", path: "Anamnesis/core/src/synmesh_bridge.rs" },
+          { label: "ACHIEVEMENTS_SPEC.md", path: "docs/domains/ACHIEVEMENTS_SPEC.md" },
+          { label: "territory_and_cartridge.rs", path: "crates/cairnengine-core/src/territory_and_cartridge.rs" }
+        ],
         plain: "Converges learning progress from Anamnesis, verified physical CairnTag check-ins, Data Mule deliveries, and OSM micro-surveys into one non-toxic, 72h-rest-buffered 'Give Back' Flame!",
         components: [
-          { t: "Verified Non-Self Relay Credit", s: "built", d: "Only relays committed to backbone count." },
-          { t: "Inclusive 72h Rest Buffer", s: "built", d: "Zero punishing daily streaks." }
+          { t: "Verified Non-Self Relay Credit", s: "built", d: "Only relays committed to backbone count.", path: "Anamnesis/core/src/synmesh_bridge.rs" },
+          { t: "Inclusive 72h Rest Buffer", s: "built", d: "Zero punishing daily streaks.", path: "crates/cairnengine-core/src/territory_and_cartridge.rs" }
         ]
       },
       {
         id: "out-fitness-atlas", row: 4, sz: "sz-out", title: "Unified Fitness & Stamp Atlas", sub: "249 Countries · 4,630 Subdivs", status: "built",
         crate: "Cross-App Payoff", file: "crates/synmesh-core/src/vault.rs",
+        primaryPath: "crates/synmesh-core/src/vault.rs",
+        links: [
+          { label: "vault.rs", path: "crates/synmesh-core/src/vault.rs" },
+          { label: "osm_admin_rtree.rs", path: "crates/cairnengine-core/src/osm_admin_rtree.rs" },
+          { label: "UNIFIED_ACTIVITY_AND_PROFILES.md", path: "docs/domains/UNIFIED_ACTIVITY_AND_PROFILES.md" }
+        ],
         plain: "Combines walks, rides, multimodal transit trips, and CairnTag taps (from browser or native app) into one private local fitness profile & worldwide offline Passport Stamp Atlas.",
         components: [
-          { t: "100% Offline OSM Stamp Verification", s: "built", d: "Includes Matsu, Vatican, KC State Line & every country." }
+          { t: "100% Offline OSM Stamp Verification", s: "built", d: "Includes Matsu, Vatican, KC State Line & every country.", path: "crates/cairnengine-core/src/osm_admin_rtree.rs" }
         ]
       },
       {
         id: "out-world3d-styles", row: 4, sz: "sz-out", title: "Multi-Style 3D World, Sims & Reflections", sub: "VR · CAD · Racing · Film", status: "next",
         crate: "Cross-App Payoff", file: "ECOSYSTEM_MAP.md §3",
+        primaryPath: "docs/domains/WORLD_STUDIO_SPEC.md",
+        links: [
+          { label: "WORLD_STUDIO_SPEC.md", path: "docs/domains/WORLD_STUDIO_SPEC.md" },
+          { label: "world3d-parametric.schema.json", path: "schemas/world3d-parametric.schema.json" },
+          { label: "synmesh/Umbau", path: "Umbau/" }
+        ],
         plain: "One crowdsourced P2P world (~15-25 MB/km) feeding 90-120 Hz stereo VR, racing/job/city sims, architecture/flood/solar CAD (OpenUSD, 3D Tiles, CityJSON, OpenDRIVE), filmmaking parallax reflections, and stylized Holovia neighborhoods!",
         components: [
-          { t: "Living Street Digital Echoes", s: "next", d: "Empty by default; stylized Solarpunk movers when ON." }
+          { t: "Living Street Digital Echoes", s: "next", d: "Empty by default; stylized Solarpunk movers when ON.", path: "docs/domains/WORLD_STUDIO_SPEC.md" }
         ]
       },
       {
         id: "out-mesh-commons", row: 4, sz: "sz-out", title: "Healthy Mesh, QNH Weather & Civic Care", sub: "Reticulum · Microclimate · Parks", status: "next",
         crate: "Cross-App Payoff", file: "ECOSYSTEM_MAP.md §1-3",
+        primaryPath: "crates/cairnengine-core/src/commons_ingest.rs",
+        links: [
+          { label: "commons_ingest.rs", path: "crates/cairnengine-core/src/commons_ingest.rs" },
+          { label: "dead_zone.rs", path: "crates/cairnengine-core/src/dead_zone.rs" },
+          { label: "wire_transports.rs", path: "crates/synmesh-net/src/wire_transports.rs" }
+        ],
         plain: "Every BaseCamp, TrailHead, and hiker improves real-world Reticulum coverage, crowdsourced barometric QNH/air-quality microclimate maps, and civic repair logs (fountains, bridges, bike lockers).",
         components: [
-          { t: "Upstream Public LXMF Commons", s: "built", d: "Opt-in slice giving capacity back to wider Reticulum." }
+          { t: "Upstream Public LXMF Commons", s: "built", d: "Opt-in slice giving capacity back to wider Reticulum.", path: "crates/synmesh-net/src/wire_transports.rs" }
         ]
       }
     ];
@@ -1887,53 +2238,53 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
 
     const KANBAN_CARDS = [
       // Stage 1: Moonshot & Open Hardware (5)
-      { col: "moon", tag: "3D World & Mimesis", title: "3-Layer syn.world3d.v1 + Decals + LOD-Light", meta: "~1.8-4.5 MB/blk", dagId: "app-mimesis-w3d" },
-      { col: "moon", tag: "3D World & Mimesis", title: "Parametric World, Doors & 4-Tier Priors", meta: "schema ready", dagId: "app-mimesis-w3d" },
-      { col: "moon", tag: "3D World & Mimesis", title: "Mimesis 360° Walk & Two-Phone Spike", meta: "PROVE_IT_CHEAP", dagId: "app-mimesis-w3d" },
-      { col: "moon", tag: "Design & Hardware", title: "RP2350 RISC-V TrailHead & BaseCamp", meta: "HaLow + LoRa", dagId: "dag-design-hw" },
-      { col: "moon", tag: "Design & Hardware", title: "CairnExplorer & RVA23 SeedBox Cube", meta: "CERN-OHL-S-2.0", dagId: "dag-design-hw" },
+      { col: "moon", tag: "3D World & Mimesis", title: "3-Layer syn.world3d.v1 + Decals + LOD-Light", meta: "~1.8-4.5 MB/blk", dagId: "app-mimesis-w3d", path: "docs/domains/WORLD_STUDIO_SPEC.md" },
+      { col: "moon", tag: "3D World & Mimesis", title: "Parametric World, Doors & 4-Tier Priors", meta: "schema ready", dagId: "app-mimesis-w3d", path: "schemas/world3d-parametric.schema.json" },
+      { col: "moon", tag: "3D World & Mimesis", title: "Mimesis 360° Walk & Two-Phone Spike", meta: "PROVE_IT_CHEAP", dagId: "app-mimesis-w3d", path: "docs/vision/Mimesis/PROVE_IT_CHEAP.md" },
+      { col: "moon", tag: "Design & Hardware", title: "RP2350 RISC-V TrailHead & BaseCamp", meta: "HaLow + LoRa", dagId: "dag-design-hw", path: "cairntag/FIXED_TIERS_SPEC.md" },
+      { col: "moon", tag: "Design & Hardware", title: "CairnExplorer & RVA23 SeedBox Cube", meta: "CERN-OHL-S-2.0", dagId: "dag-design-hw", path: "cairntag/EXPLORER_GEN1_BUILD_GUIDE.md" },
 
-      // Stage 2: Next-Wave Core Engineering (6)
-      { col: "next", tag: "Synmesh", title: "Unified synmeshd LLM (Anamnesis + Translate)", meta: "1 mmap + 14B BC", dagId: "svc-llm" },
-      { col: "next", tag: "CairnEngine & Maps", title: "MOTIS v2 / Valhalla Pass-Aware Router", meta: "TPASS/D-Ticket", dagId: "app-navigator" },
-      { col: "next", tag: "CairnEngine & Maps", title: "South Korea Offline OSM + TAGO + Ttareungi", meta: "KR 100% local", dagId: "app-navigator" },
-      { col: "next", tag: "Synmesh", title: "Live Freenet syn.* Contracts & Seed Node", meta: "syn.i18n.v1", dagId: "svc-net" },
-      { col: "next", tag: "Synmesh", title: "Org Quorum & Dept MLS (Spec 06)", meta: "org-keylog.jsonl", dagId: "svc-id" },
-      { col: "next", tag: "Synmesh", title: "synmesh-edge Stramin Mirrors & Sealed Forms", meta: "syn.site/form.v1", dagId: "app-web-mob" },
-      { col: "next", tag: "Synmesh", title: "Project & Workspace Hub (Spec 07, det. math)", meta: "syn.project.v1", dagId: "app-workspace" },
-      { col: "next", tag: "Anamnesis & Holovia", title: "Portable Custom Emojis (Comm/Holovia/Social)", meta: "syn.emoji.v1", dagId: "app-holovia" },
-      { col: "next", tag: "Design & Hardware", title: "Ecosystem Rice Studio + .integrum-theme.json Loader", meta: "Stramin + Apps", dagId: "app-stramin" },
-      { col: "next", tag: "3D World & Mimesis", title: "Panoramax STAC Bridge (panoramax.osm.tw)", meta: "CC-BY-SA seed", dagId: "app-mimesis-w3d" },
+      // Stage 2: Next-Wave Core Engineering (10)
+      { col: "next", tag: "Synmesh", title: "Unified synmeshd LLM (Anamnesis + Translate)", meta: "1 mmap + 14B BC", dagId: "svc-llm", path: "ECOSYSTEM_MAP.md" },
+      { col: "next", tag: "CairnEngine & Maps", title: "MOTIS v2 / Valhalla Pass-Aware Router", meta: "TPASS/D-Ticket", dagId: "app-navigator", path: "ECOSYSTEM_MAP.md" },
+      { col: "next", tag: "CairnEngine & Maps", title: "South Korea Offline OSM + TAGO + Ttareungi", meta: "KR 100% local", dagId: "app-navigator", path: "crates/cairnengine-core/src/geo_safety.rs" },
+      { col: "next", tag: "Synmesh", title: "Live Freenet syn.* Contracts & Seed Node", meta: "syn.i18n.v1", dagId: "svc-net", path: "crates/synmesh-net/src/wire_transports.rs" },
+      { col: "next", tag: "Synmesh", title: "Org Quorum & Dept MLS (Spec 06)", meta: "org-keylog.jsonl", dagId: "svc-id", path: "specs/06-organizations-and-departments.md" },
+      { col: "next", tag: "Synmesh", title: "synmesh-edge Stramin Mirrors & Sealed Forms", meta: "syn.site/form.v1", dagId: "app-web-mob", path: "specs/07-collaborative-workspaces-and-edge-publishing.md" },
+      { col: "next", tag: "Synmesh", title: "Project & Workspace Hub (Spec 07, det. math)", meta: "syn.project.v1", dagId: "app-workspace", path: "schemas/project-workspace.schema.json" },
+      { col: "next", tag: "Anamnesis & Holovia", title: "Portable Custom Emojis (Comm/Holovia/Social)", meta: "syn.emoji.v1", dagId: "app-holovia", path: "schemas/emoji-pack.schema.json" },
+      { col: "next", tag: "Design & Hardware", title: "Ecosystem Rice Studio + .integrum-theme.json Loader", meta: "Stramin + Apps", dagId: "app-stramin", path: "DESIGN_TOKENS.json" },
+      { col: "next", tag: "3D World & Mimesis", title: "Panoramax STAC Bridge (panoramax.osm.tw)", meta: "CC-BY-SA seed", dagId: "app-mimesis-w3d", path: "docs/domains/WORLD_STUDIO_SPEC.md" },
 
-      // Stage 3: Awaits Human UI / Field Seeding (4)
-      { col: "await", tag: "CairnTag", title: "cairntag.org/<id> <10s Spot Card UI Sketch", meta: "Rule #1 human", dagId: "app-web-mob" },
-      { col: "await", tag: "CairnEngine & Maps", title: "CairnEngine Mobile Field-Seal & Map Sketch", meta: "Stramin", dagId: "app-cairnengine" },
-      { col: "await", tag: "CairnTag", title: "Founding 100 TW / KC / Chicago / MPLS Seed", meta: "UV-resin coins", dagId: "svc-nfc" },
-      { col: "await", tag: "CairnEngine & Maps", title: "Multimodal Navigator Card & Slider Sketch", meta: "Rule #1 human", dagId: "app-navigator" },
-      { col: "await", tag: "Synmesh", title: "Workspace Hub & Action Sheet UI Flow Sketch", meta: "Rule #1 human", dagId: "app-workspace" },
+      // Stage 3: Awaits Human UI / Field Seeding (5)
+      { col: "await", tag: "CairnTag", title: "cairntag.org/<id> <10s Spot Card UI Sketch", meta: "Rule #1 human", dagId: "app-web-mob", path: "specs/05-waypoints-and-web-handoff.md" },
+      { col: "await", tag: "CairnEngine & Maps", title: "CairnEngine Mobile Field-Seal & Map Sketch", meta: "Stramin", dagId: "app-cairnengine", path: "docs/vision/CairnEngine/VISION.md" },
+      { col: "await", tag: "CairnTag", title: "Founding 100 TW / KC / Chicago / MPLS Seed", meta: "UV-resin coins", dagId: "svc-nfc", path: "cairntag/FOUNDING_100_TAIPEI_FIELD_GUIDE.md" },
+      { col: "await", tag: "CairnEngine & Maps", title: "Multimodal Navigator Card & Slider Sketch", meta: "Rule #1 human", dagId: "app-navigator", path: "ECOSYSTEM_MAP.md" },
+      { col: "await", tag: "Synmesh", title: "Workspace Hub & Action Sheet UI Flow Sketch", meta: "Rule #1 human", dagId: "app-workspace", path: "schemas/project-workspace.schema.json" },
 
-      // Stage 4: Built & Passing Tests (14)
-      { col: "built", tag: "CairnTag", title: "cairntag-core (#![no_std])", meta: "16/16 tests", dagId: "svc-nfc" },
-      { col: "built", tag: "CairnTag", title: "114 B 0xC2 Anchor + Self-Heal Ring", meta: "885/888 B", dagId: "svc-nfc" },
-      { col: "built", tag: "CairnTag", title: "CairnGrid RANSAC 3D Pos + QNH Guard", meta: "positioning.rs", dagId: "svc-pos" },
-      { col: "built", tag: "CairnTag", title: "Global RF Law Gov (TW/DE/US/JP/CN)", meta: "RX-only boot", dagId: "svc-rf" },
-      { col: "built", tag: "Synmesh", title: "synmesh-core (did:synmesh, Vault, Trust)", meta: "7/7 tests ok", dagId: "svc-id" },
-      { col: "built", tag: "Synmesh", title: "synmesh-net (iroh Gate, Stadium, Modem)", meta: "3/3 tests ok", dagId: "svc-net" },
-      { col: "built", tag: "Synmesh", title: "synmesh-host & synmesh-client (Daemon)", meta: "2/2 suites ok", dagId: "svc-ipc" },
-      { col: "built", tag: "Synmesh", title: "Live RNS HDLC/KISS, P2P X25519+AEAD & Freenet HTTP", meta: "wire_transports.rs", dagId: "svc-net" },
-      { col: "built", tag: "CairnEngine & Maps", title: "Mobile Battery Gov (0%/hr idle) & .pmtiles Slicer", meta: "mobile_runtime.rs", dagId: "app-cairnengine" },
-      { col: "built", tag: "Synmesh", title: "Day-1 Solo Drawer-Coin (98 B) & QR Recovery Kit", meta: "solo_recovery.rs", dagId: "svc-id" },
-      { col: "built", tag: "CairnTag", title: "Stateless Edge Drop-Box & Anti-Griefing Opt-Out", meta: "PoW + r2 EEPROM", dagId: "app-web-mob" },
-      { col: "built", tag: "CairnTag", title: "uidLineage Rotation, Root Slug Guard & Global RF", meta: "Worldwide Day-1", dagId: "svc-nfc" },
-      { col: "built", tag: "CairnTag", title: "cairntag-edge (Zero-DB Static Projector)", meta: "AASA + assetlinks", dagId: "app-web-mob" },
-      { col: "built", tag: "CairnEngine & Maps", title: "Two-Tier 100% OSM R-Tree (4,879 Polygons)", meta: "2.78 MB offline", dagId: "svc-geo" },
-      { col: "built", tag: "CairnEngine & Maps", title: "Native .pmtiles v3 Hilbert + MVT v2.1", meta: "z12-z16 refiner", dagId: "svc-geo" },
-      { col: "built", tag: "CairnEngine & Maps", title: "Dead-Zone Atlas, QuietLeaf & Data Mule", meta: "7/7 suites ok", dagId: "app-cairnengine" },
-      { col: "built", tag: "CairnTag", title: "cairn-mobile-ffi + iOS CoreNFC & NfcA", meta: "2/2 suites ok", dagId: "app-web-mob" },
-      { col: "built", tag: "Anamnesis & Holovia", title: "anamnesis-core + synmesh_bridge.rs", meta: "247/247 ok", dagId: "app-anamnesis" },
-      { col: "built", tag: "Design & Hardware", title: "DESIGN_TOKENS Pipeline + AGPLv3 §7 Shield", meta: "7 targets sync", dagId: "svc-tok-stud" },
-      { col: "built", tag: "Design & Hardware", title: "Stramin Flagship Studio (Vector + Sites + i18n + Links)", meta: "28/28 tests ok", dagId: "app-stramin" },
-      { col: "built", tag: "Design & Hardware", title: "Umbau Parametric 3D Studio (Character + Flora)", meta: "153/153 tests ok", dagId: "app-umbau" }
+      // Stage 4: Built & Passing Tests (21)
+      { col: "built", tag: "CairnTag", title: "cairntag-core (#![no_std])", meta: "16/16 tests", dagId: "svc-nfc", path: "crates/cairntag-core/" },
+      { col: "built", tag: "CairnTag", title: "114 B 0xC2 Anchor + Self-Heal Ring", meta: "885/888 B", dagId: "svc-nfc", path: "crates/cairntag-core/src/ndef_layout.rs" },
+      { col: "built", tag: "CairnTag", title: "CairnGrid RANSAC 3D Pos + QNH Guard", meta: "positioning.rs", dagId: "svc-pos", path: "crates/cairntag-core/src/positioning.rs" },
+      { col: "built", tag: "CairnTag", title: "Global RF Law Gov (TW/DE/US/JP/CN)", meta: "RX-only boot", dagId: "svc-rf", path: "crates/cairntag-core/src/rf_regulations.rs" },
+      { col: "built", tag: "Synmesh", title: "synmesh-core (did:synmesh, Vault, Trust)", meta: "7/7 tests ok", dagId: "svc-id", path: "crates/synmesh-core/" },
+      { col: "built", tag: "Synmesh", title: "synmesh-net (iroh Gate, Stadium, Modem)", meta: "3/3 tests ok", dagId: "svc-net", path: "crates/synmesh-net/src/lib.rs" },
+      { col: "built", tag: "Synmesh", title: "synmesh-host & synmesh-client (Daemon)", meta: "2/2 suites ok", dagId: "svc-ipc", path: "crates/synmesh-host/" },
+      { col: "built", tag: "Synmesh", title: "Live RNS HDLC/KISS, P2P X25519+AEAD & Freenet HTTP", meta: "wire_transports.rs", dagId: "svc-net", path: "crates/synmesh-net/src/wire_transports.rs" },
+      { col: "built", tag: "CairnEngine & Maps", title: "Mobile Battery Gov (0%/hr idle) & .pmtiles Slicer", meta: "mobile_runtime.rs", dagId: "app-cairnengine", path: "crates/cairnengine-core/src/mobile_runtime.rs" },
+      { col: "built", tag: "Synmesh", title: "Day-1 Solo Drawer-Coin (98 B) & QR Recovery Kit", meta: "solo_recovery.rs", dagId: "svc-id", path: "crates/synmesh-core/src/solo_recovery.rs" },
+      { col: "built", tag: "CairnTag", title: "Stateless Edge Drop-Box & Anti-Griefing Opt-Out", meta: "PoW + r2 EEPROM", dagId: "app-web-mob", path: "crates/cairntag-edge/src/lib.rs" },
+      { col: "built", tag: "CairnTag", title: "uidLineage Rotation, Root Slug Guard & Global RF", meta: "Worldwide Day-1", dagId: "svc-nfc", path: "crates/cairntag-core/src/lib.rs" },
+      { col: "built", tag: "CairnTag", title: "cairntag-edge (Zero-DB Static Projector)", meta: "AASA + assetlinks", dagId: "app-web-mob", path: "crates/cairntag-edge/" },
+      { col: "built", tag: "CairnEngine & Maps", title: "Two-Tier 100% OSM R-Tree (4,879 Polygons)", meta: "2.78 MB offline", dagId: "svc-geo", path: "crates/cairnengine-core/src/osm_admin_rtree.rs" },
+      { col: "built", tag: "CairnEngine & Maps", title: "Native .pmtiles v3 Hilbert + MVT v2.1", meta: "z12-z16 refiner", dagId: "svc-geo", path: "crates/cairnengine-core/src/pmtiles_admin.rs" },
+      { col: "built", tag: "CairnEngine & Maps", title: "Dead-Zone Atlas, QuietLeaf & Data Mule", meta: "7/7 suites ok", dagId: "app-cairnengine", path: "crates/cairnengine-core/src/dead_zone.rs" },
+      { col: "built", tag: "CairnTag", title: "cairn-mobile-ffi + iOS CoreNFC & NfcA", meta: "2/2 suites ok", dagId: "app-web-mob", path: "crates/cairn-mobile-ffi/" },
+      { col: "built", tag: "Anamnesis & Holovia", title: "anamnesis-core + synmesh_bridge.rs", meta: "247/247 ok", dagId: "app-anamnesis", path: "Anamnesis/core/src/synmesh_bridge.rs" },
+      { col: "built", tag: "Design & Hardware", title: "DESIGN_TOKENS Pipeline + AGPLv3 §7 Shield", meta: "7 targets sync", dagId: "svc-tok-stud", path: "scripts/sync-design-tokens.mjs" },
+      { col: "built", tag: "Design & Hardware", title: "Stramin Flagship Studio (Vector + Sites + i18n + Links)", meta: "28/28 tests ok", dagId: "app-stramin", path: "Stramin/" },
+      { col: "built", tag: "Design & Hardware", title: "Umbau Parametric 3D Studio (Character + Flora)", meta: "153/153 tests ok", dagId: "app-umbau", path: "Umbau/" }
     ];
 
     // =========================================================================
@@ -1945,9 +2296,9 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         label: "Trace A · Seal & Tap a CairnTag",
         summary: "From blank coin + GPS fix -> offline OSM polygon lookup -> atomic CoreNFC OTP seal -> zero-DB stranger tap continuity.",
         steps: [
-          { n: "01", s: "built", c: "cairnengine-core", f: "crates/cairnengine-core/src/geo_safety.rs", t: "Two-Tier Offline OSM Resolution", inD: "(22.6273, 120.3014)", outD: "TW-KHH (osm_id: 2127079)", code: `// [PLAIN ENGLISH] Checks cached local .pmtiles FIRST, then bundled 4,879 OSM R-tree!\npub fn resolve(&self, lat_deg: f64, lon_deg: f64) -> Option<OsmAdminResolution> {\n    if let Some(full_res) = self.pmtiles_cache.resolve_full_res(lat_deg, lon_deg) {\n        return Some(full_res);\n    }\n    self.bundled_rtree.resolve(lat_deg, lon_deg)\n}` },
-          { n: "02", s: "built", c: "cairntag-core", f: "crates/cairntag-core/src/ndef_layout.rs", t: "UID-Bound Ed25519 Slot & Anchor", inD: "Uid7B + TagId + secret", outD: "885/888 B NTAG216 image", code: `// [PLAIN ENGLISH] Domain-separated signature binds data to this exact 7-byte silicon UID!\nlet m_len = build_log_slot_transcript(uid, tag_id, &raw[0..36], &mut msg);\nlet sig = sign_ed25519(visitor_secret_seed, &msg[..m_len]);\nraw[36..100].copy_from_slice(&sig);` },
-          { n: "03", s: "built", c: "mobile/ios + android", f: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift", t: "Read-Back Verify Before OTP Blow", inD: "0xA2 write frames", outD: "Hardware-locked coin", code: `// [PLAIN ENGLISH] Aborts BEFORE blowing OTP fuses if a single byte disagrees!\nfor pkt in plan.dataPageWrites where pkt.page < plan.firstWritablePage {\n    let block16 = try await readFourPages(tag, startPage: pkt.page)\n    if Array(block16.prefix(4)) != Array(pkt.cmdBytes[2..<6]) {\n        throw CoreNfcSealError.readBackVerificationFailed(page: pkt.page)\n    }\n}` }
+          { n: "01", s: "built", c: "cairnengine-core", f: "crates/cairnengine-core/src/geo_safety.rs", path: "crates/cairnengine-core/src/geo_safety.rs", t: "Two-Tier Offline OSM Resolution", inD: "(22.6273, 120.3014)", outD: "TW-KHH (osm_id: 2127079)", code: `// [PLAIN ENGLISH] Checks cached local .pmtiles FIRST, then bundled 4,879 OSM R-tree!\npub fn resolve(&self, lat_deg: f64, lon_deg: f64) -> Option<OsmAdminResolution> {\n    if let Some(full_res) = self.pmtiles_cache.resolve_full_res(lat_deg, lon_deg) {\n        return Some(full_res);\n    }\n    self.bundled_rtree.resolve(lat_deg, lon_deg)\n}` },
+          { n: "02", s: "built", c: "cairntag-core", f: "crates/cairntag-core/src/ndef_layout.rs", path: "crates/cairntag-core/src/ndef_layout.rs", t: "UID-Bound Ed25519 Slot & Anchor", inD: "Uid7B + TagId + secret", outD: "885/888 B NTAG216 image", code: `// [PLAIN ENGLISH] Domain-separated signature binds data to this exact 7-byte silicon UID!\nlet m_len = build_log_slot_transcript(uid, tag_id, &raw[0..36], &mut msg);\nlet sig = sign_ed25519(visitor_secret_seed, &msg[..m_len]);\nraw[36..100].copy_from_slice(&sig);` },
+          { n: "03", s: "built", c: "mobile/ios + android", f: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift", path: "mobile/ios/Sources/CairnCoreNfcProvisioner.swift", t: "Read-Back Verify Before OTP Blow", inD: "0xA2 write frames", outD: "Hardware-locked coin", code: `// [PLAIN ENGLISH] Aborts BEFORE blowing OTP fuses if a single byte disagrees!\nfor pkt in plan.dataPageWrites where pkt.page < plan.firstWritablePage {\n    let block16 = try await readFourPages(tag, startPage: pkt.page)\n    if Array(block16.prefix(4)) != Array(pkt.cmdBytes[2..<6]) {\n        throw CoreNfcSealError.readBackVerificationFailed(page: pkt.page)\n    }\n}` }
         ]
       },
       {
@@ -1955,9 +2306,9 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         label: "Trace B · 360° Walk -> Multi-Style 3D World + Light Splats",
         summary: "Walk a town with a 360° camera -> isolate clean PBR meshes & procedural World Studio generators -> deduplicate streetlamps + stickers -> pack ~100 KB LOD-Light reflection splats.",
         steps: [
-          { n: "01", s: "next", c: "360° Capture + VGGT", f: "ECOSYSTEM_MAP.md §3 (syn.world3d.v1)", t: "One-Pass 360° Keyframes + Walker Removal", inD: "360° walk video + IMU + QNH", outD: "Metric poses + clean sky/ground", code: `// [PLAIN ENGLISH] 360° cameras capture BOTH sidewalks + sky dome in one pass!\n// IMU sharpness picks only crisp keyframes; SpotLessSplats erases you & passersby.` },
-          { n: "02", s: "next", c: "Parametric + Doors", f: "schemas/world3d-parametric.schema.json", t: "Parametric Genomes, Kinematic Doors, Real Wear & 4-Tier Priors", inD: "Ground / Tourist / Aerial / GEDI", outD: "<1-6 KB recipe + doors + wear", code: `// [PLAIN ENGLISH] Rung 1 solves continuous equations (buildings, lamps, signs — like Flora trees!).\n// Rung 2 attaches .glb/.spz files ONLY when non-parametric. Rung 3 keeps weathering=1.0 deltas!\n// Infers KinematicDoorPortal (hinge/sliding/latched) + tier1 priors for Pyongyang & wilderness.` },
-          { n: "03", s: "next", c: "LOD-Light + 6-Band Zoom", f: "schemas/world3d-parametric.schema.json", t: "Hybrid LOD-Light Proxy & Seamless Orbit -> Store Interior", inD: "band0..band5 ECEF f64 cells", outD: "~80-100 KB .spz + analytic lights (<0.35 ms)", code: `// [PLAIN ENGLISH] Keeps ~8-12k coarse .spz radiance splats for true 3D parallax reflections\n// + <2 KB parametric lamp/neon emitters for dynamic day-to-night relighting!\n// f64->RTE f32 zooms 10,000 km -> inside a store through KinematicDoorPortal with 0 loads.` }
+          { n: "01", s: "next", c: "360° Capture + VGGT", f: "ECOSYSTEM_MAP.md §3 (syn.world3d.v1)", path: "ECOSYSTEM_MAP.md", t: "One-Pass 360° Keyframes + Walker Removal", inD: "360° walk video + IMU + QNH", outD: "Metric poses + clean sky/ground", code: `// [PLAIN ENGLISH] 360° cameras capture BOTH sidewalks + sky dome in one pass!\n// IMU sharpness picks only crisp keyframes; SpotLessSplats erases you & passersby.` },
+          { n: "02", s: "next", c: "Parametric + Doors", f: "schemas/world3d-parametric.schema.json", path: "schemas/world3d-parametric.schema.json", t: "Parametric Genomes, Kinematic Doors, Real Wear & 4-Tier Priors", inD: "Ground / Tourist / Aerial / GEDI", outD: "<1-6 KB recipe + doors + wear", code: `// [PLAIN ENGLISH] Rung 1 solves continuous equations (buildings, lamps, signs — like Flora trees!).\n// Rung 2 attaches .glb/.spz files ONLY when non-parametric. Rung 3 keeps weathering=1.0 deltas!\n// Infers KinematicDoorPortal (hinge/sliding/latched) + tier1 priors for Pyongyang & wilderness.` },
+          { n: "03", s: "next", c: "LOD-Light + 6-Band Zoom", f: "schemas/world3d-parametric.schema.json", path: "schemas/world3d-parametric.schema.json", t: "Hybrid LOD-Light Proxy & Seamless Orbit -> Store Interior", inD: "band0..band5 ECEF f64 cells", outD: "~80-100 KB .spz + analytic lights (<0.35 ms)", code: `// [PLAIN ENGLISH] Keeps ~8-12k coarse .spz radiance splats for true 3D parallax reflections\n// + <2 KB parametric lamp/neon emitters for dynamic day-to-night relighting!\n// f64->RTE f32 zooms 10,000 km -> inside a store through KinematicDoorPortal with 0 loads.` }
         ]
       },
       {
@@ -1965,8 +2316,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         label: "Trace C · Shared LLM (Anamnesis + Translation + BaseCamp)",
         summary: "One mmap'd 3B-4B model in synmeshd serves Anamnesis & Translation with zero duplicate RAM, boosted by BaseCamp 14B public caches.",
         steps: [
-          { n: "01", s: "next", c: "synmeshd", f: "ECOSYSTEM_MAP.md §3 (syn.i18n.v1)", t: "Rung 0 OSM + Freenet Public Cache Check", inD: "(\"TW-KHH Spot Note\", zh->en)", outD: "0 ms hit OR miss", code: `// [PLAIN ENGLISH] HumanQuorum > BaseCamp14BRegionalGlossary > Local3B.\n// Private DMs & Anamnesis chats stay 100% local!` },
-          { n: "02", s: "next", c: "synmeshd", f: "ECOSYSTEM_MAP.md §3 (synmesh.llm.local)", t: "Single Shared mmap 3B-4B Scheduler", inD: "Anamnesis tutor OR translate.local", outD: "Streamed tokens (0 dup RAM)", code: `// [PLAIN ENGLISH] ONE Qwen-3 / Gemma-3 (3B-4B) lives in <vaultRoot>/models/llm/.\n// Foreground interactive requests preempt background Tier-3 structuring!` }
+          { n: "01", s: "next", c: "synmeshd", f: "ECOSYSTEM_MAP.md §3 (syn.i18n.v1)", path: "ECOSYSTEM_MAP.md", t: "Rung 0 OSM + Freenet Public Cache Check", inD: "(\"TW-KHH Spot Note\", zh->en)", outD: "0 ms hit OR miss", code: `// [PLAIN ENGLISH] HumanQuorum > BaseCamp14BRegionalGlossary > Local3B.\n// Private DMs & Anamnesis chats stay 100% local!` },
+          { n: "02", s: "next", c: "synmeshd", f: "ECOSYSTEM_MAP.md §3 (synmesh.llm.local)", path: "ECOSYSTEM_MAP.md", t: "Single Shared mmap 3B-4B Scheduler", inD: "Anamnesis tutor OR translate.local", outD: "Streamed tokens (0 dup RAM)", code: `// [PLAIN ENGLISH] ONE Qwen-3 / Gemma-3 (3B-4B) lives in <vaultRoot>/models/llm/.\n// Foreground interactive requests preempt background Tier-3 structuring!` }
         ]
       },
       {
@@ -1974,18 +2325,48 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         label: "Trace D · Stramin QR -> synmesh-edge -> Sealed Petition -> Action Bundle",
         summary: "A non-Freenet phone scans a breakroom flyer QR -> <10s verified static HTML mirror -> in-browser X25519 seals PII -> blind drop-box relays to Department Roster table.",
         steps: [
-          { n: "01", s: "next", c: "Stramin -> syn.site.v1", f: "specs/07-collaborative-workspaces-and-edge-publishing.md §5", t: "2-Hop Org-Signed Single-File Bundle", inD: "Flyer + Petition + i18n", outD: "<150 KB signed HTML + Freenet CID", code: `// [PLAIN ENGLISH] Org keylog delegates Action Team; Lead signs single-file HTML.\n// Any untrusted static mirror serves it safely with zero database or CDNs!` },
-          { n: "02", s: "next", c: "synmesh-edge Mirror", f: "specs/07-collaborative-workspaces-and-edge-publishing.md §5.2", t: "<10s HTTPS QR Scan + WebCrypto Seal", inD: "Phone browser scan + form input", outD: "Opaque X25519 ciphertext (offline queue)", code: `// [PLAIN ENGLISH] Name/phone/shift encrypts in-browser to Dept intakePublicKey\n// BEFORE leaving the phone. Subterranean bus garages queue safely in localStorage!` },
-          { n: "03", s: "next", c: "Workspace Hub", f: "schemas/project-workspace.schema.json", t: "Blind Drop-Box -> Action Bundle Table", inD: "syn.form.v1 ciphertext envelope", outD: "Private Roster row + live Slack link", code: `// [PLAIN ENGLISH] Static hosts & drop-boxes cannot read signer identities.\n// Only authorized Department stewards decrypt rows inside the Action Bundle!` }
+          { n: "01", s: "next", c: "Stramin -> syn.site.v1", f: "specs/07-collaborative-workspaces-and-edge-publishing.md §5", path: "specs/07-collaborative-workspaces-and-edge-publishing.md", t: "2-Hop Org-Signed Single-File Bundle", inD: "Flyer + Petition + i18n", outD: "<150 KB signed HTML + Freenet CID", code: `// [PLAIN ENGLISH] Org keylog delegates Action Team; Lead signs single-file HTML.\n// Any untrusted static mirror serves it safely with zero database or CDNs!` },
+          { n: "02", s: "next", c: "synmesh-edge Mirror", f: "specs/07-collaborative-workspaces-and-edge-publishing.md §5.2", path: "specs/07-collaborative-workspaces-and-edge-publishing.md", t: "<10s HTTPS QR Scan + WebCrypto Seal", inD: "Phone browser scan + form input", outD: "Opaque X25519 ciphertext (offline queue)", code: `// [PLAIN ENGLISH] Name/phone/shift encrypts in-browser to Dept intakePublicKey\n// BEFORE leaving the phone. Subterranean bus garages queue safely in localStorage!` },
+          { n: "03", s: "next", c: "Workspace Hub", f: "schemas/project-workspace.schema.json", path: "schemas/project-workspace.schema.json", t: "Blind Drop-Box -> Action Bundle Table", inD: "syn.form.v1 ciphertext envelope", outD: "Private Roster row + live Slack link", code: `// [PLAIN ENGLISH] Static hosts & drop-boxes cannot read signer identities.\n// Only authorized Department stewards decrypt rows inside the Action Bundle!` }
         ]
       }
     ];
 
     const LADDER = [
-      { rung: "Rung 1 · Local (< 1 ms)", title: "NFC Silicon + Local Vault + Bundled OSM R-Tree", status: "Built", desc: "Zero radios needed: verifies Ed25519 CairnTag anchors, resolves 4,879 real OSM polygons (+ local .pmtiles), writes plain JSONL Vault." },
-      { rung: "Rung 2 · Radio Mesh", title: "Capability-Verified Reticulum (RNS / LXMF) + Data Mules", status: "Built", desc: "Routes over LoRa, HaLow & BLE Courier Satchels strictly when peers advertise verified data/storage capability bits under local RF laws." },
-      { rung: "Rung 3 · Serverless P2P", title: "Freenet Contracts (syn.*) + iroh QUIC / iroh-blobs", status: "Contracts Built", desc: "Bootstraps from 1 Founder seed node on Day 1; small manifests & syn.i18n.v1 translations live in Freenet, bulk .pmtiles & 3D .spz blobs swarm via iroh-blobs." },
-      { rung: "Rung 4 · Day-1 Fallback", title: "Static HTTPS Edge (cairntag.org/<id>)", status: "Projector Built", desc: "Serves identical Ed25519-signed static JSON for <10s zero-app stranger magic, fading naturally into a mirror as peer density grows." }
+      {
+        rung: "Rung 1 · Local (< 1 ms)", title: "NFC Silicon + Local Vault + Bundled OSM R-Tree", status: "Built",
+        desc: "Zero radios needed: verifies Ed25519 CairnTag anchors, resolves 4,879 real OSM polygons (+ local .pmtiles), writes plain JSONL Vault.",
+        links: [
+          { label: "cairntag-core/ndef_layout.rs", path: "crates/cairntag-core/src/ndef_layout.rs" },
+          { label: "synmesh-core/vault.rs", path: "crates/synmesh-core/src/vault.rs" },
+          { label: "osm_admin_rtree.rs", path: "crates/cairnengine-core/src/osm_admin_rtree.rs" }
+        ]
+      },
+      {
+        rung: "Rung 2 · Radio Mesh", title: "Capability-Verified Reticulum (RNS / LXMF) + Data Mules", status: "Built",
+        desc: "Routes over LoRa, HaLow & BLE Courier Satchels strictly when peers advertise verified data/storage capability bits under local RF laws.",
+        links: [
+          { label: "wire_transports.rs", path: "crates/synmesh-net/src/wire_transports.rs" },
+          { label: "data_mule.rs", path: "crates/cairnengine-core/src/data_mule.rs" },
+          { label: "rf_regulations.rs", path: "crates/cairntag-core/src/rf_regulations.rs" }
+        ]
+      },
+      {
+        rung: "Rung 3 · Serverless P2P", title: "Freenet Contracts (syn.*) + iroh QUIC / iroh-blobs", status: "Contracts Built",
+        desc: "Bootstraps from 1 Founder seed node on Day 1; small manifests & syn.i18n.v1 translations live in Freenet, bulk .pmtiles & 3D .spz blobs swarm via iroh-blobs.",
+        links: [
+          { label: "resolver.rs", path: "crates/synmesh-core/src/resolver.rs" },
+          { label: "synmesh-net/lib.rs", path: "crates/synmesh-net/src/lib.rs" }
+        ]
+      },
+      {
+        rung: "Rung 4 · Day-1 Fallback", title: "Static HTTPS Edge (cairntag.org/<id>)", status: "Projector Built",
+        desc: "Serves identical Ed25519-signed static JSON for <10s zero-app stranger magic, fading naturally into a mirror as peer density grows.",
+        links: [
+          { label: "cairntag-edge/lib.rs", path: "crates/cairntag-edge/src/lib.rs" },
+          { label: "specs/05-waypoints-and-web-handoff.md", path: "specs/05-waypoints-and-web-handoff.md" }
+        ]
+      }
     ];
 
     const THEME_PRESETS = [
@@ -1995,20 +2376,14 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         id: "tw-moss", name: "Taiwan Mountain Moss & Lantern", mode: "dark",
         vars: {
           "--bg": "#08120e", "--card": "rgba(14, 30, 23, 0.80)", "--card-active": "rgba(18, 39, 30, 0.90)",
-          "--waybar-surface": "rgba(9, 22, 17, 0.82)", "--cyan": "#4be3b2", "--purple": "#e6b84c", "--magenta": "#ff8f5c", "--accent": "#4be3b2",
-          "--grad-brand": "linear-gradient(135deg, #4be3b2 0%, #e6b84c 55%, #ff8f5c 100%)",
-          "--grad-bar": "linear-gradient(90deg, #4be3b2 0%, #e6b84c 55%, #ff8f5c 100%)",
-          "--grad-border-active": "linear-gradient(45deg, rgba(75,227,178,0.95) 0%, rgba(230,184,76,0.92) 52%, rgba(255,143,92,0.95) 100%)"
+          "--waybar-surface": "rgba(9, 22, 17, 0.82)", "--cyan": "#4be3b2", "--purple": "#e6b84c", "--magenta": "#ff8f5c", "--accent": "#4be3b2"
         }
       },
       {
         id: "stuttgart-amber", name: "Stuttgart Cyber-Amber Night", mode: "dark",
         vars: {
           "--bg": "#110b08", "--card": "rgba(30, 20, 14, 0.82)", "--card-active": "rgba(38, 25, 18, 0.90)",
-          "--waybar-surface": "rgba(22, 14, 10, 0.84)", "--cyan": "#ffb347", "--purple": "#ff6b6b", "--magenta": "#4ecdc4", "--accent": "#ffb347",
-          "--grad-brand": "linear-gradient(135deg, #ffb347 0%, #ff6b6b 55%, #4ecdc4 100%)",
-          "--grad-bar": "linear-gradient(90deg, #ffb347 0%, #ff6b6b 55%, #4ecdc4 100%)",
-          "--grad-border-active": "linear-gradient(45deg, rgba(255,179,71,0.96) 0%, rgba(255,107,107,0.92) 52%, rgba(78,205,196,0.96) 100%)"
+          "--waybar-surface": "rgba(22, 14, 10, 0.84)", "--cyan": "#ffb347", "--purple": "#ff6b6b", "--magenta": "#4ecdc4", "--accent": "#ffb347"
         }
       }
     ];
@@ -2048,7 +2423,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         "ndef_layout.rs",
         "positioning.rs",
         "rf_regulations.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/cairntag-core"
     },
     "synmesh-core": {
       "name": "synmesh-core",
@@ -2068,7 +2444,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         "solo_recovery.rs",
         "trust.rs",
         "vault.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/synmesh-core"
     },
     "synmesh-net": {
       "name": "synmesh-net",
@@ -2083,7 +2460,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       "modules": [
         "lib.rs",
         "wire_transports.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/synmesh-net"
     },
     "synmesh-host": {
       "name": "synmesh-host",
@@ -2098,7 +2476,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       "modules": [
         "lib.rs",
         "main.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/synmesh-host"
     },
     "synmesh-client": {
       "name": "synmesh-client",
@@ -2112,7 +2491,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       "forbidUnsafe": true,
       "modules": [
         "lib.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/synmesh-client"
     },
     "cairntag-edge": {
       "name": "cairntag-edge",
@@ -2126,7 +2506,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       "forbidUnsafe": true,
       "modules": [
         "lib.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/cairntag-edge"
     },
     "cairnengine-core": {
       "name": "cairnengine-core",
@@ -2148,7 +2529,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         "osm_admin_rtree.rs",
         "pmtiles_admin.rs",
         "territory_and_cartridge.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/cairnengine-core"
     },
     "cairn-mobile-ffi": {
       "name": "cairn-mobile-ffi",
@@ -2163,7 +2545,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       "modules": [
         "c_abi.rs",
         "lib.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/core/tree/main/crates/cairn-mobile-ffi"
     },
     "anamnesis-core": {
       "name": "core",
@@ -2212,7 +2595,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         "updater.rs",
         "vtt.rs",
         "worksheet.rs"
-      ]
+      ],
+      "githubUrl": "https://github.com/synmesh/Anamnesis/tree/main/core"
     }
   },
   "nodeOverrides": {
@@ -2225,77 +2609,164 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
     "svc-id": {
       "telemetryLabel": "7 .rs · 2,821 LOC · 9 #[test] · #![no_std] · identity.rs",
       "file": "crates/synmesh-core/src/identity.rs (lines 92-105)",
+      "filePath": "crates/synmesh-core/src/identity.rs",
+      "startLine": 92,
+      "endLine": 105,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/synmesh-core/src/identity.rs#L92-L105",
       "code": "// [PLAIN ENGLISH] Every device gets its own delegated key under your permanent did:synmesh.\n// If your phone is stolen, rotate_root() revokes the lost key in keylog.jsonl — zero central server!\npub struct DelegatedDevice {\n    pub device_id: String,\n    pub label: String,\n    pub role: DeviceRole,\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub surface: Option<DeviceSurface>,\n    /// Base64url Ed25519 device signing public key (non-exportable in OS keystore).\n    pub signing_key: String,\n    /// Base64url X25519 device public key for sealed Mailbox / MLS envelopes.\n    pub encryption_key: String,\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub iroh_node_id: Option<String>,\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub wakeup_push_url: Option<String>,"
     },
     "svc-vault": {
       "telemetryLabel": "7 .rs · 2,821 LOC · 9 #[test] · #![no_std] · vault.rs",
       "file": "crates/synmesh-core/src/vault.rs (lines 292-296)",
+      "filePath": "crates/synmesh-core/src/vault.rs",
+      "startLine": 292,
+      "endLine": 296,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/synmesh-core/src/vault.rs#L292-L296",
       "code": "// [PLAIN ENGLISH] Before any PhysicalEvent leaves your device over Synmesh, this strips\n// local_biometrics (heart rate, cadence, raw trace) to None so private data never leaks!\npub fn stripped_for_external_sync(&self) -> Self {\n    let mut copy = self.clone();\n    copy.local_biometrics = None;\n    copy\n}"
     },
     "svc-ipc": {
       "telemetryLabel": "3 .rs · 1,756 LOC · 2 #[test] · no unsafe",
       "file": "crates/synmesh-host/src/lib.rs (lines 133-141)",
+      "filePath": "crates/synmesh-host/src/lib.rs",
+      "startLine": 133,
+      "endLine": 141,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/synmesh-host/src/lib.rs#L133-L141",
       "code": "// [PLAIN ENGLISH] Each app receives only a narrow, revocable CapabilityGrant for exact Vault slices.\n// Localhost :47291 rejects non-loopback Host headers with HTTP 421 to defeat DNS-rebinding!\npub struct CapabilityGrant {\n    pub cap_id: String,\n    pub bearer_token: String,\n    pub app_id: String,\n    pub scopes: BTreeSet<CapabilityScope>,\n    /// Required if requests carry a browser `Origin` header (e.g. `moz-extension://...`).\n    pub allowed_origin: Option<String>,\n    pub revoked: bool,\n}"
     },
     "svc-net": {
       "telemetryLabel": "9 .rs · 4,525 LOC · 15 #[test] · #![no_std]",
       "file": "crates/synmesh-core/src/resolver.rs (lines 106-121)",
+      "filePath": "crates/synmesh-core/src/resolver.rs",
+      "startLine": 106,
+      "endLine": 121,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/synmesh-core/src/resolver.rs#L106-L121",
       "code": "// [PLAIN ENGLISH] Before spending scarce LoRa airtime querying a Reticulum node,\n// verify it advertises synmesh.waypoint.v1 and actually reaches or caches the target waypoint!\npub fn can_serve_waypoint_read(\n    &self,\n    waypoint_hash: &WaypointHash,\n    hint_geohash: Option<&str>,\n) -> bool {\n    if self.egress_mode == RnsEgressMode::TransportOnly\n        || !self.supports_aspect(\"synmesh.waypoint.v1\")\n    {\n        return false;\n    }\n    if self.egress_mode == RnsEgressMode::BackboneGateway {\n        return true;\n    }\n    if self.waypoint_bloom.might_contain(waypoint_hash) {\n        return true;\n    }"
     },
     "svc-nfc": {
       "telemetryLabel": "6 .rs · 4,935 LOC · 21 #[test] · #![no_std] · ndef_layout.rs",
       "file": "crates/cairntag-core/src/ndef_layout.rs (lines 60-77)",
+      "filePath": "crates/cairntag-core/src/ndef_layout.rs",
+      "startLine": 60,
+      "endLine": 77,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/cairntag-core/src/ndef_layout.rs#L60-L77",
       "code": "// [PLAIN ENGLISH] Signs a 100-byte visitor check-in slot bound to THIS chip's 7-byte silicon UID.\n// verify_slot() catches Flipper Zero graffiti and self-healing overwrites tampered slots first!\npub fn sign_slot(\n    visitor_secret_seed: &[u8; 32],\n    uid: &Uid7B,\n    tag_id: &TagId,\n    day_utc: u16,\n    status: CommunityStatus,\n    activity_flags: u8,\n) -> Result<([u8; COMMUNITY_LOG_SLOT_BYTES], Self), CairnTagError> {\n    if day_utc < 20_000 {\n        return Err(CairnTagError::OutOfRangeDay);\n    }\n    let visitor_pubkey = ed25519_public_key(visitor_secret_seed);\n    let mut raw = [0u8; COMMUNITY_LOG_SLOT_BYTES];\n    raw[0..2].copy_from_slice(&day_utc.to_be_bytes());\n    raw[2] = status as u8;\n    raw[3] = activity_flags;\n    raw[4..36].copy_from_slice(&visitor_pubkey);\n"
     },
     "svc-pos": {
       "telemetryLabel": "6 .rs · 4,935 LOC · 21 #[test] · #![no_std] · positioning.rs",
       "file": "crates/cairntag-core/src/positioning.rs (lines 274-282)",
+      "filePath": "crates/cairntag-core/src/positioning.rs",
+      "startLine": 274,
+      "endLine": 282,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/cairntag-core/src/positioning.rs#L274-L282",
       "code": "// [PLAIN ENGLISH] Fuses RF slant ranges (BT 6.0 CS, UWB, Wi-Fi FTM) with barometric altitude\n// so 3 honest anchors produce a full 3D fix even with zero GPS satellites overhead!\npub struct TerrestrialFusionPriors {\n    /// Barometric altitude `(altitude_m, sigma_m)` derived from onboard `BMP390` + local `QNH`.\n    /// Locking `Z` reduces 4-anchor 3D trilateration down to 3 anchors (or 2 anchors + prior hint!).\n    pub barometric_z_m: Option<(f64, f64)>,\n    /// Optional dead-reckoning prior `(lat_deg, lon_deg, sigma_horiz_m)` to break 2-anchor mirror symmetry.\n    pub dead_reckoning_hint: Option<(f64, f64, f64)>,\n    /// Maximum acceptable normalized RMS residual before flagging spoofed/multipath ranges (`default ~4.0`).\n    pub max_normalized_rms: Option<f64>,\n}"
     },
     "svc-rf": {
       "telemetryLabel": "6 .rs · 4,935 LOC · 21 #[test] · #![no_std] · rf_regulations.rs",
       "file": "crates/cairntag-core/src/rf_regulations.rs (lines 245-258)",
+      "filePath": "crates/cairntag-core/src/rf_regulations.rs",
+      "startLine": 245,
+      "endLine": 258,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/cairntag-core/src/rf_regulations.rs#L245-L258",
       "code": "// [PLAIN ENGLISH] Legal German/EU ETSI EN 300 220 sub-band (869.40-869.65 MHz, 500 mW, 10% duty)!\n// RX-only boot lockout prevents transmitting anywhere until country rules are locked.\npub const fn etsi_869_high_power_subband(country: [u8; 2]) -> RegionalRfRule {\n    RegionalRfRule {\n        country,\n        subghz_min_khz: 869_400,\n        subghz_max_khz: 869_650,\n        max_eirp_dbm: 27,\n        max_duty_per_mille: 100, // 10.0% (360s/hr)\n        max_packet_dwell_ms: 2000,\n        requires_lbt: false,\n        halow_80211ah_permitted: false,\n        outdoor_6ghz_vlp_permitted: true,\n        airborne_balloon_subghz_permitted: false,\n    }\n}"
     },
     "svc-geo": {
       "telemetryLabel": "9 .rs · 4,581 LOC · 10 #[test] · no unsafe · 2.78 MB R-tree",
       "file": "crates/cairnengine-core/src/geo_safety.rs (lines 169-174)",
+      "filePath": "crates/cairnengine-core/src/geo_safety.rs",
+      "startLine": 169,
+      "endLine": 174,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/cairnengine-core/src/geo_safety.rs#L169-L174",
       "code": "// [PLAIN ENGLISH] Checks cached local .pmtiles v3 vector tiles FIRST for sub-meter accuracy,\n// then falls back in < 5 µs to the bundled 4,879-polygon global OSM STR R-tree!\npub fn resolve(&self, lat_deg: f64, lon_deg: f64) -> Option<OsmAdminResolution> {\n    if let Some(full_res) = self.pmtiles_cache.resolve_full_res(lat_deg, lon_deg) {\n        return Some(full_res);\n    }\n    self.bundled_rtree.resolve(lat_deg, lon_deg)\n}"
     },
     "app-anamnesis": {
       "telemetryLabel": "36 .rs · 63,434 LOC · 247 #[test]",
       "file": "Anamnesis/core/src/synmesh_bridge.rs (lines 102-115)",
+      "filePath": "Anamnesis/core/src/synmesh_bridge.rs",
+      "startLine": 102,
+      "endLine": 115,
+      "githubUrl": "https://github.com/synmesh/Anamnesis/blob/main/core/src/synmesh_bridge.rs#L102-L115",
       "code": "// [PLAIN ENGLISH] Real-world Data Mule relays feed Anamnesis's 3rd \"Give Back\" Flame!\n// Self-authored bundles earn 0 points so nobody can farm points in their bedroom.\npub fn build_data_mule_give_event(\n    mule_did: &str,\n    batch_id: &str,\n    committed_bundles: &[(&str, &str)], // (bundle_author_did, origin_geohash5)\n    timestamp_iso: &str,\n) -> Option<LearningEvent> {\n    let points = compute_data_mule_give_back_points(mule_did, committed_bundles);\n    if points == 0 {\n        return None;\n    }\n    Some(LearningEvent {\n        id: format!(\"ev_mule_{batch_id}\"),\n        timestamp: timestamp_iso.to_string(),\n        client: \"org.integrum.cairn\".to_string(),"
     },
     "app-cairnengine": {
       "telemetryLabel": "9 .rs · 4,581 LOC · 10 #[test] · no unsafe",
       "file": "crates/cairnengine-core/src/dead_zone.rs (lines 161-169)",
+      "filePath": "crates/cairnengine-core/src/dead_zone.rs",
+      "startLine": 161,
+      "endLine": 169,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/cairnengine-core/src/dead_zone.rs#L161-L169",
       "code": "// [PLAIN ENGLISH] Firmware auto-mutes noisy or redundant repeaters to QuietLeafDoNotRepeat\n// so gamification ONLY ever improves real-world Reticulum coverage and bandwidth!\npub enum RecommendedNodeRole {\n    /// Auto-muted from repeating! Serves its owner locally as an endpoint (`Leaf`) without rebroadcasting\n    /// other peers' mesh traffic onto congested or poorly coupled sub-GHz airtime.\n    QuietLeafDoNotRepeat,\n    /// Offloads bulk `.pmtiles`/packs over `802.11ah` Wi-Fi HaLow while keeping LoRa quiet in busy cells.\n    HaLowOffloadOnlyMuteLoraRepeat,\n    /// Clean, high-goodput Reticulum + Synmesh transport bridge genuinely expanding mesh reach!\n    ActiveMeshBridgeRelay,\n}"
     },
     "app-web-mob": {
       "telemetryLabel": "3 .rs · 2,139 LOC · 5 #[test] · no unsafe · 3 Swift · 2 Kt",
       "file": "mobile/ios/Sources/CairnCoreNfcProvisioner.swift (lines 77-84)",
+      "filePath": "mobile/ios/Sources/CairnCoreNfcProvisioner.swift",
+      "startLine": 77,
+      "endLine": 84,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/mobile/ios/Sources/CairnCoreNfcProvisioner.swift#L77-L84",
       "code": "// [PLAIN ENGLISH] Atomic read-back verification gate BEFORE blowing irreversible OTP lock bits!\nfor pkt in plan.dataPageWrites where pkt.page < plan.firstWritablePage {\n    let block16 = try await readFourPages(tag, startPage: pkt.page)\n    let expected4 = Array(pkt.cmdBytes[2..<6])\n    let actual4 = Array(block16.prefix(4))\n    if actual4 != expected4 {\n        throw CoreNfcSealError.readBackVerificationFailed(page: pkt.page)\n    }\n}"
     },
     "app-mimesis-w3d": {
       "file": "schemas/world3d-parametric.schema.json (lines 77-96)",
+      "filePath": "schemas/world3d-parametric.schema.json",
+      "startLine": 77,
+      "endLine": 96,
+      "githubUrl": "https://github.com/synmesh/ecosystem/blob/main/schemas/world3d-parametric.schema.json#L77-L96",
       "code": "// [PLAIN ENGLISH] Parametric-first buildings/props/signs (files only when non-parametric!),\n// procedural KinematicDoorPortal mechanics (walkable interiors or latched voids) & 4-tier priors!\n\"KinematicDoorPortal\": {\n  \"type\": \"object\",\n  \"description\": \"Procedurally inferred door mechanics (<300 B) coupled to walkable interior sub-cells. Exports 1:1 to OpenUSD UsdPhysics, Godot HingeJoint3D/SliderJoint3D, and WebXR physics.\",\n  \"required\": [\"portal_id\", \"opening_size_m\", \"pose_6dof_m\", \"joint_kind\", \"privacy_scope\"],\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"portal_id\": { \"type\": \"string\", \"minLength\": 1 },\n    \"opening_size_m\": {\n      \"type\": \"array\",\n      \"description\": \"[width_m, height_m, frame_depth_m]\",\n      \"items\": { \"type\": \"number\", \"exclusiveMinimum\": 0 },\n      \"minItems\": 3,\n      \"maxItems\": 3\n    },\n    \"pose_6dof_m\": { \"$ref\": \"#/$defs/Pose6DoF\" },\n    \"joint_kind\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"hinge_revolute\",\n        \"sliding_prismatic\","
     },
     "svc-tok-stud": {
       "file": "scripts/sync-design-tokens.mjs (lines 43-56)",
+      "filePath": "scripts/sync-design-tokens.mjs",
+      "startLine": 43,
+      "endLine": 56,
+      "githubUrl": "https://github.com/synmesh/ecosystem/blob/main/scripts/sync-design-tokens.mjs#L43-L56",
       "code": "// [PLAIN ENGLISH] Single-source DESIGN_TOKENS.json compiler generating CSS, Hyprland,\n// Waybar, SwiftUI, Compose, Stramin tokens & Architecture Explorer live telemetry!\nconst brand = tokens.palette.brand;\nconst dark = tokens.palette.themes.dark;\nconst light = tokens.palette.themes.light;\nconst tiling = tokens.tiling;\nconst motion = tokens.motion;\n\nconst cyanHex = stripHash(brand.cyan.dark);\nconst purpleHex = stripHash(brand.purple.dark);\nconst magentaHex = stripHash(brand.magenta.dark);\nconst bgHex = stripHash(dark.bg);\nconst inkHex = stripHash(brand.ink.dark);\nconst textHex = stripHash(dark.text);\nconst mutedHex = stripHash(dark.muted);\nconst okHex = stripHash(dark.ok);"
     },
     "app-stramin": {
       "file": "Stramin/src/core/engine.js (lines 3394-3409)",
+      "filePath": "Stramin/src/core/engine.js",
+      "startLine": 3394,
+      "endLine": 3409,
+      "githubUrl": "https://github.com/synmesh/Stramin/blob/main/src/core/engine.js#L3394-L3409",
       "code": "// [PLAIN ENGLISH] Flagship Stramin studio (logos, vector, UI/UX, sites & print) with Layer-1\n// depth, Booleans, Synmesh LLM syn.i18n.v1 translation, Kanban links & Freenet/Reticulum export!\nfunction auditMockupBoard(doc, opts) {\n  const warnings = [];\n  const frames = Array.isArray(doc && doc.frames) ? doc.frames : [];\n  const flows = Array.isArray(doc && doc.flows) ? doc.flows : [];\n  if (opts && opts.paletteOverrides) {\n    const bg = opts.paletteOverrides.bg || \"#0b0c10\";\n    const fg = opts.paletteOverrides.text || \"#f0f2f7\";\n    const cr = contrastRatio(fg, bg);\n    if (cr < 4.5) {\n      warnings.push({\n        code: \"LOW_CONTRAST_THEME\",\n        severity: \"warn\",\n        frameId: frames[0] ? frames[0].id : null,\n        frameTitle: \"Global Theme\",\n        message:\n          \"Active theme text/background contrast is \" +"
     },
     "app-umbau": {
       "file": "Umbau/flora-studio/src/index.js (lines 3-3)",
+      "filePath": "Umbau/flora-studio/src/index.js",
+      "startLine": 3,
+      "endLine": 3,
+      "githubUrl": "https://github.com/synmesh/Umbau/blob/main/flora-studio/src/index.js#L3",
       "code": "// [PLAIN ENGLISH] Flagship Umbau parametric 3D studio (Characters, Flora, Worlds & Architecture)\n// with Layer-1 drag-and-drop simplicity and per-element progressive physical/material depth!\nexport { simulateGrowth } from './growth.js'"
     },
     "app-workspace": {
       "file": "schemas/project-workspace.schema.json (lines 238-251)",
+      "filePath": "schemas/project-workspace.schema.json",
+      "startLine": 238,
+      "endLine": 251,
+      "githubUrl": "https://github.com/synmesh/ecosystem/blob/main/schemas/project-workspace.schema.json#L238-L251",
       "code": "// [PLAIN ENGLISH] Org/Department-owned Loro CRDT workspace bundle (Action Sheet <-> Board <->\n// Timeline) with dynamic parent rollups & deterministic critical-path math (no AI summaries).\n\"rollupPolicy\": {\n  \"type\": \"object\",\n  \"properties\": {\n    \"progressMode\": {\n      \"type\": \"string\",\n      \"enum\": [\"equal_weight\", \"effort_weighted\"],\n      \"default\": \"equal_weight\"\n    },\n    \"autoPromoteOnStart\": { \"type\": \"boolean\", \"default\": true },\n    \"bubbleNeedsHelp\": { \"type\": \"boolean\", \"default\": true },\n    \"completeTarget\": {\n      \"type\": \"string\",\n      \"enum\": [\"ready_to_check\", \"done\"],\n      \"default\": \"ready_to_check\""
+    }
+  },
+  "traceStepOverrides": {
+    "seal-tap:01": {
+      "file": "crates/cairnengine-core/src/geo_safety.rs (lines 169-174)",
+      "filePath": "crates/cairnengine-core/src/geo_safety.rs",
+      "startLine": 169,
+      "endLine": 174,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/cairnengine-core/src/geo_safety.rs#L169-L174"
+    },
+    "seal-tap:02": {
+      "file": "crates/cairntag-core/src/ndef_layout.rs (lines 60-77)",
+      "filePath": "crates/cairntag-core/src/ndef_layout.rs",
+      "startLine": 60,
+      "endLine": 77,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/crates/cairntag-core/src/ndef_layout.rs#L60-L77"
+    },
+    "seal-tap:03": {
+      "file": "mobile/ios/Sources/CairnCoreNfcProvisioner.swift (lines 77-84)",
+      "filePath": "mobile/ios/Sources/CairnCoreNfcProvisioner.swift",
+      "startLine": 77,
+      "endLine": 84,
+      "githubUrl": "https://github.com/synmesh/core/blob/main/mobile/ios/Sources/CairnCoreNfcProvisioner.swift#L77-L84"
     }
   }
 };
@@ -2308,13 +2779,30 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         if (ov.telemetryLabel) n.telemetryLabel = ov.telemetryLabel;
         if (ov.detectedStatus) n.status = ov.detectedStatus;
         if (ov.file) n.file = ov.file;
+        if (ov.filePath) n.filePath = ov.filePath;
+        if (ov.startLine) n.startLine = ov.startLine;
+        if (ov.endLine) n.endLine = ov.endLine;
+        if (ov.githubUrl) n.snippetUrl = ov.githubUrl;
         if (ov.code) n.code = ov.code;
+      }
+      if (LIVE_REPO_TELEMETRY.traceStepOverrides) {
+        for (const tr of TRACES) {
+          for (const st of tr.steps) {
+            const ov = LIVE_REPO_TELEMETRY.traceStepOverrides[`${tr.id}:${st.n}`];
+            if (!ov) continue;
+            if (ov.file) st.f = ov.file;
+            if (ov.filePath) st.path = ov.filePath;
+            if (ov.startLine) st.startLine = ov.startLine;
+            if (ov.endLine) st.endLine = ov.endLine;
+            if (ov.githubUrl) st.githubUrl = ov.githubUrl;
+          }
+        }
       }
       const ws = LIVE_REPO_TELEMETRY.workspace;
       const pill = document.getElementById("waybarTelemetryPill");
       if (ws && pill) {
         pill.textContent = `● ${ws.crateCount} crates · ${ws.rootLoc.toLocaleString("en-US")} LOC · ${ws.rootTestFns}+${ws.anamnesisTestFns} Tests`;
-        pill.title = `Auto-synced via scripts/sync-architecture-explorer.mjs (${ws.rootRsFiles} .rs · ${ws.iosFiles} Swift · ${ws.androidFiles} Kotlin)`;
+        pill.title = `Open synmesh/core/crates on GitHub · Auto-synced via scripts/sync-architecture-explorer.mjs (${ws.rootRsFiles} .rs · ${ws.iosFiles} Swift · ${ws.androidFiles} Kotlin)`;
       }
     }
 
@@ -2590,17 +3078,26 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
     function buildInlineNodeDrawer(n) {
       const directUp = DAG_EDGES.filter(([, t]) => t === n.id).map(([f]) => nodeById(f)).filter(Boolean);
       const directDown = DAG_EDGES.filter(([f]) => f === n.id).map(([, t]) => nodeById(t)).filter(Boolean);
+      const primaryTarget = resolveGhTarget(n.primaryPath || n.file);
+      const codeTargetUrl = n.snippetUrl || primaryTarget.url;
+      const codeTargetLabel = n.snippetUrl ? resolveGhTarget(n.filePath || n.file, { startLine: n.startLine, endLine: n.endLine }).shortLabel : primaryTarget.shortLabel;
       return `
         <div class="ig-dag-inline-drawer" data-drawer-for="${n.id}">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">
             ${badgeFor(n.status)}
-            <span class="ig-badge" style="color:var(--text);">${esc(n.crate)}</span>
+            ${ghAnchorHtml(primaryTarget.url, n.crate, { cls: "ig-badge", title: `Open on GitHub: ${primaryTarget.shortLabel}` }).replace('class="ig-badge"', 'class="ig-badge" style="color:var(--text);"')}
             ${n.telemetryLabel ? `<span class="ig-badge ig-badge-built">${esc(n.telemetryLabel)}</span>` : ""}
           </div>
-          <div class="ig-mono" style="font-size:11px;color:var(--muted);word-break:break-word;">[file] ${esc(n.file)}</div>
+          <div class="ig-mono" style="font-size:11px;color:var(--muted);word-break:break-word;">[file] ${ghAnchorHtml(codeTargetUrl, `${n.file} ↗`, { title: `Open on GitHub: ${codeTargetLabel}` })}</div>
           <div style="padding:8px 10px;border-radius:var(--radius-md);background:var(--accent-soft);border:1px solid var(--border);font-size:12px;line-height:1.45;">
             <strong style="color:var(--cyan);">Plain English:</strong> ${esc(n.plain)}
           </div>
+          ${n.links && n.links.length ? `
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div class="ig-mono" style="font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;">Source on GitHub</div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;">${renderGhChips(n.links)}</div>
+            </div>
+          ` : ""}
           <div style="display:flex;flex-direction:column;gap:4px;">
             <div class="ig-mono" style="font-size:10.5px;font-weight:700;color:var(--cyan);text-transform:uppercase;">▲ Calls On (${directUp.length})</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px;">
@@ -2617,15 +3114,19 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
             <div style="display:flex;flex-direction:column;gap:4px;">
               <div class="ig-mono" style="font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;">Internal Sub-Components</div>
               <div class="ig-comp-grid">
-                ${n.components.map((c) => `
-                  <div class="ig-comp-card" style="padding:7px 8px;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                      <strong style="font-size:11.5px;">${esc(c.t)}</strong>
-                      ${badgeFor(c.s)}
+                ${n.components.map((c) => {
+                  const ct = c.path ? resolveGhTarget(c.path) : null;
+                  return `
+                    <div class="ig-comp-card" style="padding:7px 8px;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <strong style="font-size:11.5px;">${esc(c.t)}</strong>
+                        ${badgeFor(c.s)}
+                      </div>
+                      <div style="font-size:11px;color:var(--muted);line-height:1.3;">${esc(c.d)}</div>
+                      ${ct ? ghAnchorHtml(ct.url, `${ct.shortLabel} ↗`, { cls: "ig-comp-gh", title: `Open on GitHub: ${ct.shortLabel}` }) : ""}
                     </div>
-                    <div style="font-size:11px;color:var(--muted);line-height:1.3;">${esc(c.d)}</div>
-                  </div>
-                `).join("")}
+                  `;
+                }).join("")}
               </div>
             </div>
           ` : ""}
@@ -2633,7 +3134,10 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
             <div class="ig-code-panel">
               <div class="ig-code-header" style="font-size:10.5px;padding-bottom:5px;margin-bottom:6px;">
                 <span>VERBATIM + ANNOTATED</span>
-                <button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(n.code)}">[copy]</button>
+                <span style="display:inline-flex;align-items:center;gap:5px;">
+                  ${ghAnchorHtml(codeTargetUrl, "[github ↗]", { cls: "ig-btn-xs", title: `Open on GitHub: ${codeTargetLabel}` }).replace('class="ig-btn-xs"', 'class="ig-btn-xs" style="color:var(--cyan);"')}
+                  <button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(n.code)}">[copy]</button>
+                </span>
               </div>
               <pre><code>${fmtCode(n.code)}</code></pre>
             </div>
@@ -2654,6 +3158,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         html += `<div class="ig-dag-row"><div class="ig-dag-row-label">${esc(DAG_ROW_LABELS[r])}</div>`;
         nodes.forEach((n) => {
           const isExp = expandedDagIds.has(n.id);
+          const ghTarget = resolveGhTarget(n.primaryPath || n.file);
           let cls = "hypr-tile ig-dag-node " + n.sz;
           if (isExp) cls += " is-expanded";
           let rolePill = "";
@@ -2679,7 +3184,10 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
                   <span style="width:7px;height:7px;border-radius:999px;background:${dotColor};flex-shrink:0;" title="${n.status === "built" ? "Built on disk" : "Next wave"}"></span>
                   ${rolePill}
                 </div>
-                <button type="button" class="ig-dag-expand-btn ${isExp ? "is-open" : ""}" data-dag-expand="${n.id}" aria-expanded="${isExp}" aria-label="${isExp ? "Collapse" : "Expand"} ${esc(n.title)} details" title="${isExp ? "Collapse details" : "Expand details & source code inside this box"}">${isExp ? "▾" : "▸"}</button>
+                <div style="display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">
+                  <a href="${esc(ghTarget.url)}" target="_blank" rel="noopener noreferrer" class="ig-dag-gh-btn" title="Open on GitHub: ${esc(ghTarget.shortLabel)}" aria-label="Open ${esc(n.title)} on GitHub">&#8599;</a>
+                  <button type="button" class="ig-dag-expand-btn ${isExp ? "is-open" : ""}" data-dag-expand="${n.id}" aria-expanded="${isExp}" aria-label="${isExp ? "Collapse" : "Expand"} ${esc(n.title)} details" title="${isExp ? "Collapse details" : "Expand details & source code inside this box"}">${isExp ? "▾" : "▸"}</button>
+                </div>
               </div>
               <div class="ig-dag-title">${esc(n.title)}</div>
               <div class="ig-dag-sub">${esc(n.sub)}</div>
@@ -2692,7 +3200,8 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       canvas.innerHTML = html;
 
       canvas.querySelectorAll("[data-dag-id]").forEach((el) => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
           const id = el.dataset.dagId;
           selectedDagId = selectedDagId === id ? null : id;
           renderDag();
@@ -2708,6 +3217,10 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
             renderInspector();
           }
         });
+      });
+
+      canvas.querySelectorAll("a.ig-dag-gh-btn").forEach((a) => {
+        a.addEventListener("click", (e) => e.stopPropagation());
       });
 
       canvas.querySelectorAll("button[data-dag-expand]").forEach((btn) => {
@@ -3146,15 +3659,21 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
             </button>
             ${open ? `
               <div class="ig-tree-branch" style="margin-top:8px;">
-                ${nodes.map((n) => `
-                  <button type="button" data-mnode="${n.id}" class="hypr-tile ig-node-card ${selectedDagId === n.id ? "tile-active" : ""}">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                      <strong style="font-size:13px;">${esc(n.title)}</strong>
-                      ${badgeFor(n.status)}
+                ${nodes.map((n) => {
+                  const mt = resolveGhTarget(n.primaryPath || n.file);
+                  return `
+                    <div role="button" tabindex="0" data-mnode="${n.id}" class="hypr-tile ig-node-card ${selectedDagId === n.id ? "tile-active" : ""}">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <strong style="font-size:13px;">${esc(n.title)}</strong>
+                        <span style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
+                          ${badgeFor(n.status)}
+                          ${ghAnchorHtml(mt.url, "GitHub ↗", { cls: "ig-btn-xs", title: `Open on GitHub: ${mt.shortLabel}` }).replace('class="ig-btn-xs"', 'class="ig-btn-xs" style="color:var(--cyan);"')}
+                        </span>
+                      </div>
+                      <span class="ig-mono" style="font-size:11px;color:var(--muted);">${esc(n.sub)}</span>
                     </div>
-                    <span class="ig-mono" style="font-size:11px;color:var(--muted);">${esc(n.sub)}</span>
-                  </button>
-                `).join("")}
+                  `;
+                }).join("")}
               </div>
             ` : ""}
           </div>
@@ -3170,12 +3689,23 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           renderMobileTree();
         });
       });
-      box.querySelectorAll("button[data-mnode]").forEach((b) => {
-        b.addEventListener("click", () => {
+      box.querySelectorAll("[data-mnode]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
           selectedDagId = b.dataset.mnode;
           renderMobileTree();
           renderInspector();
           document.getElementById("nodeInspectorDock").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        b.addEventListener("keydown", (e) => {
+          if (e.target !== b) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectedDagId = b.dataset.mnode;
+            renderMobileTree();
+            renderInspector();
+            document.getElementById("nodeInspectorDock").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
         });
       });
     }
@@ -3189,6 +3719,13 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         dock.innerHTML = `
           <div style="font-size:14px;font-weight:600;color:var(--cyan);">Showing Full Ecosystem Map</div>
           <div style="font-size:13px;color:var(--muted);">Click any box above (for example, <strong>Identity &amp; Keylog</strong>, <strong>CairnEngine</strong>, <strong>Two-Tier OSM + .pmtiles</strong>, or <strong>Mimesis &amp; 360° World Engine</strong>) to animate its exact call paths and inspect its components &amp; verbatim source code.</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="ig-mono" style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">GitHub Org Repositories</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${ghAnchorHtml(GITHUB_ORG, "github.com/synmesh ↗", { cls: "ig-gh-chip", title: "Open synmesh GitHub Organization" })}
+              ${GITHUB_REPOS.map((r) => ghAnchorHtml(r.url, `${r.label} ↗`, { cls: "ig-gh-chip", title: `Open ${r.label} on GitHub` })).join("")}
+            </div>
+          </div>
         `;
         return;
       }
@@ -3197,16 +3734,19 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       if (!n) return;
       const directUp = DAG_EDGES.filter(([, t]) => t === n.id).map(([f]) => nodeById(f)).filter(Boolean);
       const directDown = DAG_EDGES.filter(([f]) => f === n.id).map(([, t]) => nodeById(t)).filter(Boolean);
+      const primaryTarget = resolveGhTarget(n.primaryPath || n.file);
+      const codeTargetUrl = n.snippetUrl || primaryTarget.url;
+      const codeTargetLabel = n.snippetUrl ? resolveGhTarget(n.filePath || n.file, { startLine: n.startLine, endLine: n.endLine }).shortLabel : primaryTarget.shortLabel;
 
       dock.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
             <span class="ig-mono" style="font-size:11px;font-weight:700;color:var(--cyan);text-transform:uppercase;">Node Inspector &amp; Call Graph</span>
             ${badgeFor(n.status)}
-            <span class="ig-badge" style="color:var(--text);">${esc(n.crate)}</span>
+            ${ghAnchorHtml(primaryTarget.url, n.crate, { cls: "ig-badge", title: `Open on GitHub: ${primaryTarget.shortLabel}` }).replace('class="ig-badge"', 'class="ig-badge" style="color:var(--text);"')}
             ${n.telemetryLabel ? `<span class="ig-badge ig-badge-built">${esc(n.telemetryLabel)}</span>` : ""}
           </div>
-          <span class="ig-mono" style="font-size:11px;color:var(--muted);">[file] ${esc(n.file)}</span>
+          <span class="ig-mono" style="font-size:11px;color:var(--muted);">[file] ${ghAnchorHtml(codeTargetUrl, `${n.file} ↗`, { title: `Open on GitHub: ${codeTargetLabel}` })}</span>
         </div>
 
         <div style="font-size:17px;font-weight:700;">${esc(n.title)} <span style="font-weight:400;color:var(--muted);font-size:13px;">— ${esc(n.sub)}</span></div>
@@ -3214,6 +3754,13 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         <div style="padding:10px 12px;border-radius:var(--radius-md);background:var(--accent-soft);border:1px solid var(--border);font-size:13px;">
           <strong style="color:var(--cyan);">Plain English:</strong> ${esc(n.plain)}
         </div>
+
+        ${n.links && n.links.length ? `
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="ig-mono" style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Source on GitHub</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${renderGhChips(n.links)}</div>
+          </div>
+        ` : ""}
 
         <div class="ig-grid-2">
           <div style="display:flex;flex-direction:column;gap:5px;">
@@ -3234,15 +3781,19 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           <div style="display:flex;flex-direction:column;gap:6px;">
             <div class="ig-mono" style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Internal Sub-Components</div>
             <div class="ig-comp-grid">
-              ${n.components.map((c) => `
-                <div class="ig-comp-card">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                    <strong style="font-size:12px;">${esc(c.t)}</strong>
-                    ${badgeFor(c.s)}
+              ${n.components.map((c) => {
+                const ct = c.path ? resolveGhTarget(c.path) : null;
+                return `
+                  <div class="ig-comp-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                      <strong style="font-size:12px;">${esc(c.t)}</strong>
+                      ${badgeFor(c.s)}
+                    </div>
+                    <div style="font-size:11px;color:var(--muted);line-height:1.35;">${esc(c.d)}</div>
+                    ${ct ? ghAnchorHtml(ct.url, `${ct.shortLabel} ↗`, { cls: "ig-comp-gh", title: `Open on GitHub: ${ct.shortLabel}` }) : ""}
                   </div>
-                  <div style="font-size:11px;color:var(--muted);line-height:1.35;">${esc(c.d)}</div>
-                </div>
-              `).join("")}
+                `;
+              }).join("")}
             </div>
           </div>
         ` : ""}
@@ -3250,9 +3801,10 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
         ${n.code ? `
           <div class="ig-code-panel">
             <div class="ig-code-header">
-              <span>[file] ${esc(n.file)}</span>
+              <span>[file] ${ghAnchorHtml(codeTargetUrl, n.file, { title: `Open on GitHub: ${codeTargetLabel}` })}</span>
               <span style="display:inline-flex;align-items:center;gap:6px;">
                 <span>VERBATIM + ANNOTATED</span>
+                ${ghAnchorHtml(codeTargetUrl, "[github ↗]", { cls: "ig-btn-xs", title: `Open on GitHub: ${codeTargetLabel}` }).replace('class="ig-btn-xs"', 'class="ig-btn-xs" style="color:var(--cyan);"')}
                 <button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(n.code)}">[copy]</button>
               </span>
             </div>
@@ -3311,18 +3863,25 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
               <span style="font-size:13px;font-weight:700;">${esc(col.title)}</span>
               <span class="ig-badge ${col.badgeClass}">${items.length}</span>
             </div>
-            ${items.map((c) => `
-              <div class="ig-kcard">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                  <span class="ig-mono" style="font-size:11px;color:var(--cyan);">${esc(c.tag)}</span>
-                  <span class="ig-mono" style="font-size:11px;color:var(--muted);">${esc(c.meta)}</span>
+            ${items.map((c) => {
+              const dagNode = nodeById(c.dagId);
+              const kt = resolveGhTarget(c.path || (dagNode && dagNode.primaryPath) || "ECOSYSTEM_MAP.md");
+              return `
+                <div class="ig-kcard">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span class="ig-mono" style="font-size:11px;color:var(--cyan);">${esc(c.tag)}</span>
+                    <span class="ig-mono" style="font-size:11px;color:var(--muted);">${esc(c.meta)}</span>
+                  </div>
+                  <div style="font-size:13px;font-weight:600;line-height:1.35;">${esc(c.title)}</div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                    <button type="button" data-jump-dag="${c.dagId}" class="ig-btn-sm">
+                      Trace on Flowchart &amp; Code &rarr;
+                    </button>
+                    ${ghAnchorHtml(kt.url, "GitHub ↗", { cls: "ig-btn-sm", title: `Open on GitHub: ${kt.shortLabel}` }).replace('class="ig-btn-sm"', 'class="ig-btn-sm" style="color:var(--cyan);"')}
+                  </div>
                 </div>
-                <div style="font-size:13px;font-weight:600;line-height:1.35;">${esc(c.title)}</div>
-                <button type="button" data-jump-dag="${c.dagId}" class="ig-btn-sm" style="align-self:flex-start;">
-                  Trace on Flowchart &amp; Code &rarr;
-                </button>
-              </div>
-            `).join("")}
+              `;
+            }).join("")}
           </div>
           ${idx < KANBAN_COLS.length - 1 ? `<div class="ig-kcol-sep" aria-hidden="true">&rarr;</div>` : ""}
         `;
@@ -3374,32 +3933,59 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
       const box = document.getElementById("traceSteps");
       box.innerHTML = tr.steps.map((st, idx) => {
         const open = expandedTraceSteps.has(st.n);
+        const target = resolveGhTarget(st.path || st.f, { startLine: st.startLine, endLine: st.endLine });
+        const stepUrl = st.githubUrl || target.url;
         return `
           <div class="hypr-tile ${open ? "tile-active" : ""} ig-tile-pad" style="display:flex;flex-direction:column;gap:8px;">
-            <button type="button" data-st="${st.n}" style="width:100%;text-align:left;background:none;border:none;color:var(--text);cursor:pointer;padding:0;display:flex;flex-direction:column;gap:6px;">
+            <div role="button" tabindex="0" data-st="${st.n}" style="width:100%;text-align:left;background:none;border:none;color:var(--text);cursor:pointer;padding:0;display:flex;flex-direction:column;gap:6px;">
               <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
                   <span class="ig-pill active" style="padding:2px 9px;">STEP ${st.n}</span>
                   ${badgeFor(st.s)}
-                  <span class="ig-badge" style="color:var(--cyan);">${esc(st.c)}</span>
+                  ${ghAnchorHtml(stepUrl, st.c, { cls: "ig-badge", title: `Open on GitHub: ${target.shortLabel}` }).replace('class="ig-badge"', 'class="ig-badge" style="color:var(--cyan);"')}
                 </div>
-                <span class="ig-mono" style="font-size:12px;color:var(--cyan);">${open ? "▾ Hide Code" : "▸ View Code"}</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  ${ghAnchorHtml(stepUrl, "GitHub ↗", { cls: "ig-gh-chip", title: `Open on GitHub: ${target.shortLabel}` })}
+                  <span class="ig-mono" style="font-size:12px;color:var(--cyan);">${open ? "▾ Hide Code" : "▸ View Code"}</span>
+                </span>
               </div>
               <div style="font-size:15px;font-weight:700;">${esc(st.t)}</div>
               <div class="ig-mono" style="font-size:12px;color:var(--muted);">IN: ${esc(st.inD)} &rarr; OUT: ${esc(st.outD)}</div>
-            </button>
-            ${open ? `<div class="ig-code-panel"><div class="ig-code-header"><span>[file] ${esc(st.f)}</span><button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(st.code)}">[copy]</button></div><pre><code>${fmtCode(st.code)}</code></pre></div>` : ""}
+            </div>
+            ${open ? `
+              <div class="ig-code-panel">
+                <div class="ig-code-header">
+                  <span>[file] ${ghAnchorHtml(stepUrl, st.f, { title: `Open on GitHub: ${target.shortLabel}` })}</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">
+                    ${ghAnchorHtml(stepUrl, "[github ↗]", { cls: "ig-btn-xs", title: `Open on GitHub: ${target.shortLabel}` }).replace('class="ig-btn-xs"', 'class="ig-btn-xs" style="color:var(--cyan);"')}
+                    <button type="button" class="ig-btn-xs" data-copy-id="${registerCopyText(st.code)}">[copy]</button>
+                  </span>
+                </div>
+                <pre><code>${fmtCode(st.code)}</code></pre>
+              </div>
+            ` : ""}
           </div>
           ${idx < tr.steps.length - 1 ? `<div class="ig-flow-wire">&darr; Passes <strong style="color:var(--text);">${esc(st.outD)}</strong> into Step ${tr.steps[idx + 1].n}</div>` : ""}
         `;
       }).join("");
 
-      box.querySelectorAll("button[data-st]").forEach((b) => {
-        b.addEventListener("click", () => {
+      box.querySelectorAll("[data-st]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
           const id = b.dataset.st;
           if (expandedTraceSteps.has(id)) expandedTraceSteps.delete(id);
           else expandedTraceSteps.add(id);
           renderTraces();
+        });
+        b.addEventListener("keydown", (e) => {
+          if (e.target !== b) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            const id = b.dataset.st;
+            if (expandedTraceSteps.has(id)) expandedTraceSteps.delete(id);
+            else expandedTraceSteps.add(id);
+            renderTraces();
+          }
         });
       });
       attachCopyHandlers(box);
@@ -3417,6 +4003,7 @@ for lockPkt in plan.otpLockWrites { _ = try await transceive(tag, lockPkt.cmdByt
           </div>
           <div style="font-size:14px;font-weight:700;">${esc(r.title)}</div>
           <div style="font-size:12px;color:var(--muted);">${esc(r.desc)}</div>
+          ${r.links && r.links.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;">${renderGhChips(r.links)}</div>` : ""}
         </div>
       `).join("");
 

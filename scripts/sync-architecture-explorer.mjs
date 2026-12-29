@@ -35,6 +35,43 @@ const STRAMIN_DIR = process.env.STRAMIN_DIR
 const UMBAU_DIR = process.env.UMBAU_DIR
   ? path.resolve(process.env.UMBAU_DIR)
   : path.resolve(ROOT, '..', 'Umbau');
+const CAIRNTAG_DIR = process.env.CAIRNTAG_DIR
+  ? path.resolve(process.env.CAIRNTAG_DIR)
+  : path.resolve(ROOT, '..', 'cairntag');
+
+const GITHUB_ORG = 'https://github.com/synmesh';
+const GITHUB_BRANCH = 'main';
+
+function toGitHubUrl(relPath, { startLine, endLine, isDir } = {}) {
+  const clean = String(relPath || '').replace(/^\/+/, '');
+  let repo = 'ecosystem';
+  let repoPath = clean;
+  if (clean.startsWith('crates/') || clean.startsWith('mobile/')) {
+    repo = 'core';
+  } else if (clean === 'Anamnesis' || clean.startsWith('Anamnesis/')) {
+    repo = 'Anamnesis';
+    repoPath = clean === 'Anamnesis' ? '' : clean.slice('Anamnesis/'.length);
+  } else if (clean === 'Stramin' || clean.startsWith('Stramin/')) {
+    repo = 'Stramin';
+    repoPath = clean === 'Stramin' ? '' : clean.slice('Stramin/'.length);
+  } else if (clean === 'Umbau' || clean.startsWith('Umbau/')) {
+    repo = 'Umbau';
+    repoPath = clean === 'Umbau' ? '' : clean.slice('Umbau/'.length);
+  } else if (clean === 'cairntag' || clean.startsWith('cairntag/')) {
+    repo = 'cairntag';
+    repoPath = clean === 'cairntag' ? '' : clean.slice('cairntag/'.length);
+  }
+  const trimmed = repoPath.replace(/^\/+|\/+$/g, '');
+  if (!trimmed) {
+    return `${GITHUB_ORG}/${repo}`;
+  }
+  const dirFlag = Boolean(isDir || clean.endsWith('/'));
+  let url = `${GITHUB_ORG}/${repo}/${dirFlag ? 'tree' : 'blob'}/${GITHUB_BRANCH}/${trimmed}`;
+  if (!dirFlag && startLine) {
+    url += endLine && endLine !== startLine ? `#L${startLine}-L${endLine}` : `#L${startLine}`;
+  }
+  return url;
+}
 
 function resolveWorkspacePath(relPath) {
   if (relPath.startsWith('crates/') || relPath.startsWith('mobile/')) {
@@ -48,6 +85,9 @@ function resolveWorkspacePath(relPath) {
   }
   if (relPath.startsWith('Umbau/')) {
     return path.join(UMBAU_DIR, relPath.slice('Umbau/'.length));
+  }
+  if (relPath.startsWith('cairntag/')) {
+    return path.join(CAIRNTAG_DIR, relPath.slice('cairntag/'.length));
   }
   return path.join(ROOT, relPath);
 }
@@ -168,11 +208,17 @@ function extractSnippet({ relPath, anchor, headerComment, startOffset = 0, maxLi
     endIdx = startIdx + maxLines - 1;
   }
 
+  const startLine = startIdx + 1;
+  const endLine = endIdx + 1;
   const body = dedent(lines.slice(startIdx, endIdx + 1));
   const code = headerComment ? `${headerComment}\n${body}` : body;
   return {
     ok: true,
-    file: `${relPath} (lines ${startIdx + 1}-${endIdx + 1})`,
+    file: `${relPath} (lines ${startLine}-${endLine})`,
+    filePath: relPath,
+    startLine,
+    endLine,
+    githubUrl: toGitHubUrl(relPath, { startLine, endLine }),
     code,
   };
 }
@@ -326,6 +372,25 @@ const SNIPPET_SPECS = {
   },
 };
 
+const TRACE_SNIPPET_SPECS = {
+  'seal-tap:01': {
+    relPath: 'crates/cairnengine-core/src/geo_safety.rs',
+    anchor: 'pub fn resolve(',
+    maxLines: 10,
+  },
+  'seal-tap:02': {
+    relPath: 'crates/cairntag-core/src/ndef_layout.rs',
+    anchor: 'pub fn sign_slot',
+    maxLines: 18,
+  },
+  'seal-tap:03': {
+    relPath: 'mobile/ios/Sources/CairnCoreNfcProvisioner.swift',
+    anchor: 'let block16 = try await readFourPages',
+    startOffset: -1,
+    maxLines: 14,
+  },
+};
+
 // Planned crate/module watch paths: auto-flips node status from "next" -> "built" on disk arrival!
 const AUTO_BUILT_WATCHERS = {
   'svc-llm': ['crates/synmesh-llm', 'crates/synmesh-translate'],
@@ -358,11 +423,17 @@ export function syncArchitectureExplorer({ silent = false } = {}) {
   const crateStats = {};
   for (const rel of members) {
     const info = scanCrate(CORE_DIR, rel);
-    if (info) crateStats[info.name] = info;
+    if (info) {
+      info.githubUrl = toGitHubUrl(rel, { isDir: true });
+      crateStats[info.name] = info;
+    }
   }
 
   const anamnesisInfo = scanCrate(ANAMNESIS_DIR, 'core');
-  if (anamnesisInfo) crateStats['anamnesis-core'] = anamnesisInfo;
+  if (anamnesisInfo) {
+    anamnesisInfo.githubUrl = toGitHubUrl('Anamnesis/core/', { isDir: true });
+    crateStats['anamnesis-core'] = anamnesisInfo;
+  }
 
   const iosStats = scanMobileDir('mobile/ios', ['.swift']);
   const androidStats = scanMobileDir('mobile/android', ['.kt', '.java']);
@@ -429,7 +500,29 @@ export function syncArchitectureExplorer({ silent = false } = {}) {
     nodeOverrides[nodeId] = {
       ...(nodeOverrides[nodeId] || {}),
       file: res.file,
+      filePath: res.filePath,
+      startLine: res.startLine,
+      endLine: res.endLine,
+      githubUrl: res.githubUrl,
       code: res.code,
+    };
+  }
+
+  const traceStepOverrides = {};
+  for (const [traceKey, spec] of Object.entries(TRACE_SNIPPET_SPECS)) {
+    snippetChecked++;
+    const res = extractSnippet(spec);
+    if (!res.ok) {
+      snippetFailures++;
+      console.error(`  ✗ [${traceKey}] ${res.error}`);
+      continue;
+    }
+    traceStepOverrides[traceKey] = {
+      file: res.file,
+      filePath: res.filePath,
+      startLine: res.startLine,
+      endLine: res.endLine,
+      githubUrl: res.githubUrl,
     };
   }
 
@@ -457,6 +550,7 @@ export function syncArchitectureExplorer({ silent = false } = {}) {
     },
     crateStats,
     nodeOverrides,
+    traceStepOverrides,
   };
 
   const explorerPath = path.join(ROOT, 'docs', 'architecture-explorer', 'index.html');
